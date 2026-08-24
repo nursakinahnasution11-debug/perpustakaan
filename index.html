@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+Kunjungan Perpustakaan
+</title>
+
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+
+body{
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:
+  linear-gradient(
+    135deg,
+    #eff6ff,
+    #dbeafe
+  );
+
+  color:#1e293b;
+
+}
+
+
+header{
+
+  background:
+  linear-gradient(
+    135deg,
+    #1e3a8a,
+    #2563eb
+  );
+
+  color:white;
+
+  padding:20px;
+
+  text-align:center;
+
+}
+
+
+header h1{
+
+  margin:0;
+
+}
+
+
+header p{
+
+  margin:5px 0 0;
+
+}
+
+
+.container{
+
+  width:95%;
+
+  max-width:1100px;
+
+  margin:auto;
+
+  padding:25px;
+
+}
+
+
+.scanner{
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:20px;
+
+  box-shadow:
+  0 8px 30px
+  rgba(0,0,0,.12);
+
+}
+
+
+.scanner h2{
+
+  text-align:center;
+
+  color:#1e3a8a;
+
+}
+
+
+#reader{
+
+  width:100%;
+
+  max-width:600px;
+
+  margin:auto;
+
+}
+
+
+.buttons{
+
+  text-align:center;
+
+  margin-top:20px;
+
+}
+
+
+button{
+
+  padding:14px 25px;
+
+  border:none;
+
+  border-radius:10px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  margin:5px;
+
+}
+
+
+.start{
+
+  background:#16a34a;
+
+  color:white;
+
+}
+
+
+.stop{
+
+  background:#dc2626;
+
+  color:white;
+
+}
+
+
+#status{
+
+  text-align:center;
+
+  margin-top:15px;
+
+  padding:12px;
+
+  border-radius:10px;
+
+  background:#f1f5f9;
+
+}
+
+
+.student{
+
+  display:none;
+
+  background:white;
+
+  margin-top:25px;
+
+  padding:30px;
+
+  border-radius:20px;
+
+  box-shadow:
+  0 8px 30px
+  rgba(0,0,0,.12);
+
+}
+
+
+.student.show{
+
+  display:block;
+
+}
+
+
+.profile{
+
+  display:flex;
+
+  gap:30px;
+
+  align-items:center;
+
+}
+
+
+.photo{
+
+  width:200px;
+
+  height:250px;
+
+  background:#e2e8f0;
+
+  border-radius:15px;
+
+  overflow:hidden;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+}
+
+
+.photo img{
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+
+}
+
+
+.no-photo{
+
+  font-size:70px;
+
+}
+
+
+.welcome{
+
+  color:#16a34a;
+
+  font-weight:bold;
+
+}
+
+
+.name{
+
+  font-size:35px;
+
+  font-weight:bold;
+
+  color:#1e3a8a;
+
+  margin:10px 0 20px;
+
+}
+
+
+.row{
+
+  display:flex;
+
+  padding:9px 0;
+
+  border-bottom:
+  1px solid #e2e8f0;
+
+}
+
+
+.label{
+
+  width:130px;
+
+  color:#64748b;
+
+}
+
+
+.value{
+
+  font-weight:bold;
+
+}
+
+
+.visit{
+
+  display:flex;
+
+  gap:15px;
+
+  margin-top:20px;
+
+}
+
+
+.visit div{
+
+  flex:1;
+
+  text-align:center;
+
+  background:#eff6ff;
+
+  padding:12px;
+
+  border-radius:10px;
+
+}
+
+
+@media(max-width:700px){
+
+  .profile{
+
+    flex-direction:column;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>
+📚 PERPUSTAKAAN SEKOLAH
+</h1>
+
+<p>
+SMA NEGERI 1 SIMPANGEMPAT
+</p>
+
+</header>
+
+
+<div class="container">
+
+
+<div class="scanner">
+
+<h2>
+📷 SCAN QR KARTU SISWA
+</h2>
+
+
+<div id="reader"></div>
+
+
+<div class="buttons">
+
+<button
+class="start"
+onclick="startScanner()">
+
+▶ MULAI KAMERA
+
+</button>
+
+
+<button
+class="stop"
+onclick="stopScanner()">
+
+■ STOP
+
+</button>
+
+</div>
+
+
+<div id="status">
+
+Kamera belum aktif.
+
+</div>
+
+</div>
+
+
+
+<div
+id="student"
+class="student">
+
+
+<div class="profile">
+
+
+<div
+id="photo"
+class="photo">
+
+<div class="no-photo">
+👤
+</div>
+
+</div>
+
+
+<div style="flex:1">
+
+
+<div class="welcome">
+
+✓ KUNJUNGAN BERHASIL
+
+</div>
+
+
+<div
+id="name"
+class="name">
+</div>
+
+
+<div class="row">
+
+<div class="label">
+NISN
+</div>
+
+<div
+id="nisn"
+class="value">
+</div>
+
+</div>
+
+
+<div class="row">
+
+<div class="label">
+Kelas
+</div>
+
+<div
+id="kelas"
+class="value">
+</div>
+
+</div>
+
+
+<div class="row">
+
+<div class="label">
+Jenis Kelamin
+</div>
+
+<div
+id="jk"
+class="value">
+</div>
+
+</div>
+
+
+<div class="visit">
+
+
+<div>
+
+Tanggal
+
+<strong
+id="tanggal">
+</strong>
+
+</div>
+
+
+<div>
+
+Jam
+
+<strong
+id="jam">
+</strong>
+
+</div>
+
+
+<div>
+
+Kunjungan
+
+<strong
+id="total">
+</strong>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   URL APPS SCRIPT
+===================================================== */
+
+const API_URL =
+"const API_URL =
+"https://script.google.com/macros/s/AKfycbym2CvVVPbUnl659Fe3zi3k0uno4HWktClMq9LT6EB_V7w6ZsLzhJxuN-sPGcOxP2BA/exec";";
+
+
+/*
+   GANTI XXXXXXXXX DENGAN
+   URL DEPLOYMENT APPS SCRIPT
+*/
+
+
+/* =====================================================
+   VARIABLE
+===================================================== */
+
+let scanner = null;
+
+let running = false;
+
+let lastCode = "";
+
+let lastScan = 0;
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function status(text){
+
+  document.getElementById(
+    "status"
+  ).textContent =
+    text;
+
+}
+
+
+/* =====================================================
+   START
+===================================================== */
+
+async function startScanner(){
+
+  if(running){
+
+    return;
+
+  }
+
+
+  try{
+
+    /*
+     * Minta izin kamera
+     */
+
+    const stream =
+      await navigator.mediaDevices
+      .getUserMedia({
+
+        video:true,
+
+        audio:false
+
+      });
+
+
+    /*
+     * Matikan stream percobaan
+     */
+
+    stream
+    .getTracks()
+    .forEach(
+      track =>
+      track.stop()
+    );
+
+
+    scanner =
+      new Html5Qrcode(
+        "reader"
+      );
+
+
+    await scanner.start(
+
+      {
+        facingMode:"environment"
+      },
+
+      {
+
+        fps:10,
+
+        qrbox:{
+          width:280,
+          height:280
+        }
+
+      },
+
+      onScanSuccess,
+
+      function(){}
+
+    );
+
+
+    running =
+      true;
+
+
+    status(
+      "✅ Kamera aktif. Arahkan QR ke kamera."
+    );
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+
+    status(
+      "❌ Kamera gagal: " +
+      error.name
+    );
+
+
+    alert(
+      "Kamera gagal dibuka.\n\n" +
+      error.name +
+      "\n" +
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   STOP
+===================================================== */
+
+async function stopScanner(){
+
+  if(
+    scanner &&
+    running
+  ){
+
+    try{
+
+      await scanner.stop();
+
+      scanner.clear();
+
+    }
+
+    catch(error){
+
+      console.log(error);
+
+    }
+
+  }
+
+
+  scanner =
+    null;
+
+  running =
+    false;
+
+
+  status(
+    "Kamera berhenti."
+  );
+
+}
+
+
+/* =====================================================
+   QR SUCCESS
+===================================================== */
+
+function onScanSuccess(code){
+
+  code =
+    String(code || "")
+    .trim();
+
+
+  if(!code){
+
+    return;
+
+  }
+
+
+  const now =
+    Date.now();
+
+
+  if(
+    code === lastCode &&
+    now - lastScan < 5000
+  ){
+
+    return;
+
+  }
+
+
+  lastCode =
+    code;
+
+  lastScan =
+    now;
+
+
+  stopScanner();
+
+
+  status(
+    "⏳ Membaca data siswa..."
+  );
+
+
+  /*
+   * Gunakan JSONP
+   * agar halaman eksternal
+   * tidak terkena masalah CORS.
+   */
+
+  const callback =
+    "callback_" +
+    Date.now();
+
+
+  window[callback] =
+    function(result){
+
+      delete window[callback];
+
+
+      if(
+        script.parentNode
+      ){
+
+        script.parentNode
+        .removeChild(
+          script
+        );
+
+      }
+
+
+      processResult(
+        result
+      );
+
+    };
+
+
+  const script =
+    document.createElement(
+      "script"
+    );
+
+
+  script.src =
+    API_URL +
+    "?action=scan" +
+    "&code=" +
+    encodeURIComponent(code) +
+    "&callback=" +
+    callback;
+
+
+  document.body.appendChild(
+    script
+  );
+
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+function processResult(result){
+
+  if(
+    !result ||
+    !result.success
+  ){
+
+    status(
+      "❌ " +
+      (
+        result &&
+        result.message
+        ?
+        result.message
+        :
+        "Siswa tidak ditemukan."
+      )
+    );
+
+
+    setTimeout(
+      startScanner,
+      2000
+    );
+
+
+    return;
+
+  }
+
+
+  const s =
+    result.student;
+
+
+  document.getElementById(
+    "name"
+  ).textContent =
+    s.nama;
+
+
+  document.getElementById(
+    "nisn"
+  ).textContent =
+    s.nisn;
+
+
+  document.getElementById(
+    "kelas"
+  ).textContent =
+    s.kelas;
+
+
+  document.getElementById(
+    "jk"
+  ).textContent =
+    s.jk;
+
+
+  document.getElementById(
+    "tanggal"
+  ).textContent =
+    result.tanggal;
+
+
+  document.getElementById(
+    "jam"
+  ).textContent =
+    result.jam;
+
+
+  document.getElementById(
+    "total"
+  ).textContent =
+    result.totalKunjungan;
+
+
+  const photo =
+    document.getElementById(
+      "photo"
+    );
+
+
+  photo.innerHTML =
+    '<div class="no-photo">👤</div>';
+
+
+  if(s.foto){
+
+    const img =
+      document.createElement(
+        "img"
+      );
+
+
+    img.src =
+      convertPhoto(
+        s.foto
+      );
+
+
+    img.onload =
+      function(){
+
+        photo.innerHTML =
+          "";
+
+        photo.appendChild(
+          img
+        );
+
+      };
+
+  }
+
+
+  document.getElementById(
+    "student"
+  )
+  .classList
+  .add(
+    "show"
+  );
+
+
+  status(
+    "✅ Selamat datang " +
+    s.nama
+  );
+
+
+  /*
+   * Suara
+   */
+
+  if(
+    "speechSynthesis" in window
+  ){
+
+    const speech =
+      new SpeechSynthesisUtterance(
+        "Selamat datang " +
+        s.nama
+      );
+
+
+    speech.lang =
+      "id-ID";
+
+
+    speechSynthesis.speak(
+      speech
+    );
+
+  }
+
+
+  /*
+   * Kembali scanner
+   */
+
+  setTimeout(
+    function(){
+
+      document.getElementById(
+        "student"
+      )
+      .classList
+      .remove(
+        "show"
+      );
+
+
+      lastCode =
+        "";
+
+
+      startScanner();
+
+    },
+    5000
+  );
+
+}
+
+
+/* =====================================================
+   FOTO DRIVE
+===================================================== */
+
+function convertPhoto(url){
+
+  url =
+    String(url || "")
+    .trim();
+
+
+  const match =
+    url.match(
+      /\/d\/([a-zA-Z0-9_-]+)/
+    );
+
+
+  if(match){
+
+    return (
+      "https://drive.google.com/thumbnail?id=" +
+      match[1] +
+      "&sz=w600"
+    );
+
+  }
+
+
+  return url;
+
+}
+
+</script>
+
+</body>
+
+</html>
