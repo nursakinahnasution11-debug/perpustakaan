@@ -8,59 +8,480 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>Test Kamera Perpustakaan</title>
+<title>TES QR KARTU PERPUSTAKAAN</title>
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+<!-- =====================================================
+     HTML5 QR CODE
+===================================================== -->
+
+<script
+  src="https://unpkg.com/html5-qrcode"
+  type="text/javascript">
+</script>
+
 
 <style>
 
-body{
-  font-family:Arial,sans-serif;
-  background:#eff6ff;
-  text-align:center;
-  padding:30px;
+/* =====================================================
+   DASAR
+===================================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-h1{
-  color:#1e3a8a;
+body {
+
+  margin: 0;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #dbeafe
+    );
+
+  color: #1e293b;
+
 }
 
-#reader{
-  width:500px;
-  max-width:95%;
-  margin:20px auto;
-  background:white;
-  padding:10px;
-  border-radius:15px;
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+  background:
+    linear-gradient(
+      135deg,
+      #1e3a8a,
+      #2563eb
+    );
+
+  color: white;
+
+  padding: 20px;
+
+  text-align: center;
+
+  box-shadow:
+    0 4px 15px
+    rgba(0,0,0,.15);
+
 }
 
-button{
-  padding:15px 30px;
-  margin:5px;
-  border:0;
-  border-radius:10px;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
+
+.header h1 {
+
+  margin: 0;
+
+  font-size: 28px;
+
 }
 
-.start{
-  background:#16a34a;
-  color:white;
+
+.header p {
+
+  margin:
+    7px 0 0;
+
+  opacity: .9;
+
 }
 
-.stop{
-  background:#dc2626;
-  color:white;
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.container {
+
+  width: 100%;
+
+  max-width: 900px;
+
+  margin: auto;
+
+  padding: 25px;
+
 }
 
-#status{
-  margin:20px auto;
-  padding:15px;
-  max-width:600px;
-  background:white;
-  border-radius:10px;
-  font-weight:bold;
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  margin-bottom: 20px;
+
+  box-shadow:
+    0 8px 30px
+    rgba(0,0,0,.10);
+
+}
+
+
+/* =====================================================
+   JUDUL
+===================================================== */
+
+.title {
+
+  text-align: center;
+
+  color: #1e3a8a;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  margin-bottom: 20px;
+
+}
+
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+.camera-container {
+
+  width: 100%;
+
+  max-width: 650px;
+
+  margin: auto;
+
+  position: relative;
+
+}
+
+
+#reader {
+
+  width: 100%;
+
+  min-height: 350px;
+
+  background: #0f172a;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+}
+
+
+/* =====================================================
+   CAMERA SELECT
+===================================================== */
+
+.camera-select {
+
+  margin-top: 18px;
+
+}
+
+
+.camera-select label {
+
+  display: block;
+
+  font-weight: bold;
+
+  margin-bottom: 7px;
+
+}
+
+
+#cameraSelect {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  border: 1px solid #cbd5e1;
+
+  font-size: 15px;
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.buttons {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 20px;
+
+}
+
+
+button {
+
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 13px 22px;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: .2s;
+
+}
+
+
+button:hover {
+
+  opacity: .88;
+
+  transform:
+    translateY(-1px);
+
+}
+
+
+.btn-camera {
+
+  background: #16a34a;
+
+  color: white;
+
+}
+
+
+.btn-qr {
+
+  background: #2563eb;
+
+  color: white;
+
+}
+
+
+.btn-stop {
+
+  background: #dc2626;
+
+  color: white;
+
+}
+
+
+.btn-clear {
+
+  background: #64748b;
+
+  color: white;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+
+  margin-top: 20px;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  background: #eff6ff;
+
+  color: #1e3a8a;
+
+  font-weight: bold;
+
+}
+
+
+.status.success {
+
+  background: #dcfce7;
+
+  color: #166534;
+
+}
+
+
+.status.error {
+
+  background: #fee2e2;
+
+  color: #991b1b;
+
+}
+
+
+/* =====================================================
+   HASIL QR
+===================================================== */
+
+.result {
+
+  display: none;
+
+}
+
+
+.result.show {
+
+  display: block;
+
+}
+
+
+.result-title {
+
+  text-align: center;
+
+  color: #16a34a;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  margin-bottom: 15px;
+
+}
+
+
+.qr-content {
+
+  background: #f8fafc;
+
+  border:
+    2px dashed
+    #2563eb;
+
+  border-radius: 15px;
+
+  padding: 25px;
+
+  text-align: center;
+
+  word-break: break-all;
+
+}
+
+
+.qr-label {
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  margin-bottom: 10px;
+
+}
+
+
+.qr-value {
+
+  font-size: 25px;
+
+  font-weight: bold;
+
+  color: #1e3a8a;
+
+}
+
+
+/* =====================================================
+   PETUNJUK
+===================================================== */
+
+.help {
+
+  background: #f8fafc;
+
+  border-radius: 15px;
+
+  padding: 20px;
+
+}
+
+
+.help h3 {
+
+  margin-top: 0;
+
+  color: #1e3a8a;
+
+}
+
+
+.help ol {
+
+  line-height: 1.8;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:600px) {
+
+  .container {
+
+    padding: 12px;
+
+  }
+
+  .header h1 {
+
+    font-size: 22px;
+
+  }
+
+  #reader {
+
+    min-height: 300px;
+
+  }
+
+  .qr-value {
+
+    font-size: 20px;
+
+  }
+
 }
 
 </style>
@@ -70,68 +491,329 @@ button{
 
 <body>
 
-<h1>📚 TEST KAMERA PERPUSTAKAAN</h1>
 
-<p>
-Klik tombol di bawah untuk mengaktifkan kamera PC.
-</p>
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
+<div class="header">
 
-<div id="reader"></div>
+  <h1>
+    📚 PERPUSTAKAAN
+  </h1>
 
+  <p>
+    TES SCANNER QR KARTU SISWA
+  </p>
 
-<button
-class="start"
-onclick="startCamera()">
-
-▶ MULAI KAMERA
-
-</button>
-
-
-<button
-class="stop"
-onclick="stopCamera()">
-
-■ STOP KAMERA
-
-</button>
+</div>
 
 
-<div id="status">
+<!-- =====================================================
+     CONTAINER
+===================================================== -->
 
-Kamera belum dijalankan.
+<div class="container">
+
+
+  <!-- ===================================================
+       SCANNER CARD
+  ==================================================== -->
+
+  <div class="card">
+
+    <div class="title">
+
+      📷 SCANNER QR KARTU PERPUSTAKAAN
+
+    </div>
+
+
+    <div class="camera-container">
+
+      <div id="reader"></div>
+
+    </div>
+
+
+    <!-- ================================================
+         PILIH KAMERA
+    ================================================= -->
+
+    <div class="camera-select">
+
+      <label for="cameraSelect">
+
+        Kamera PC:
+
+      </label>
+
+
+      <select id="cameraSelect">
+
+        <option value="">
+
+          Klik "Tes Kamera" untuk mencari kamera
+
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- ================================================
+         BUTTON
+    ================================================= -->
+
+    <div class="buttons">
+
+
+      <button
+        class="btn-camera"
+        onclick="testCamera()">
+
+        🎥 TES KAMERA
+
+      </button>
+
+
+      <button
+        class="btn-qr"
+        onclick="startQRScanner()">
+
+        🔳 TES QR KARTU
+
+      </button>
+
+
+      <button
+        class="btn-stop"
+        onclick="stopScanner()">
+
+        ■ STOP
+
+      </button>
+
+
+      <button
+        class="btn-clear"
+        onclick="clearResult()">
+
+        🗑 HAPUS HASIL
+
+      </button>
+
+
+    </div>
+
+
+    <!-- ================================================
+         STATUS
+    ================================================= -->
+
+    <div
+      id="status"
+      class="status">
+
+      Silakan klik
+      <b>TES KAMERA</b>
+      terlebih dahulu.
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================
+       HASIL QR
+  ==================================================== -->
+
+  <div
+    id="resultCard"
+    class="card result">
+
+
+    <div class="result-title">
+
+      ✅ QR BERHASIL DIBACA
+
+    </div>
+
+
+    <div class="qr-content">
+
+      <div class="qr-label">
+
+        ISI QR CODE KARTU:
+
+      </div>
+
+
+      <div
+        id="qrValue"
+        class="qr-value">
+
+        -
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- ===================================================
+       PETUNJUK
+  ==================================================== -->
+
+  <div class="card help">
+
+    <h3>
+      📌 Cara Tes QR Kartu
+    </h3>
+
+
+    <ol>
+
+      <li>
+        Pastikan halaman ini dibuka melalui
+        <b>GitHub Pages HTTPS</b>.
+      </li>
+
+      <li>
+        Klik
+        <b>🎥 TES KAMERA</b>.
+      </li>
+
+      <li>
+        Izinkan kamera jika Chrome meminta izin.
+      </li>
+
+      <li>
+        Pilih kamera PC yang ingin digunakan.
+      </li>
+
+      <li>
+        Klik
+        <b>🔳 TES QR KARTU</b>.
+      </li>
+
+      <li>
+        Pegang kartu perpustakaan di depan kamera.
+      </li>
+
+      <li>
+        Arahkan QR Code tepat ke kotak scanner.
+      </li>
+
+      <li>
+        Tunggu sampai QR terbaca.
+      </li>
+
+    </ol>
+
+
+    <p>
+
+      💡 Jarak yang disarankan:
+      <b>20–40 cm</b> dari kamera.
+
+    </p>
+
+  </div>
+
 
 </div>
 
 
 <script>
 
-let scanner = null;
+/* =====================================================
+   VARIABLE
+===================================================== */
 
-let running = false;
+let qrScanner = null;
 
-
-/* ==========================================
-   MULAI KAMERA
-========================================== */
-
-async function startCamera(){
-
-  console.log("TOMBOL KAMERA DIKLIK");
-
-  document.getElementById("status").innerText =
-    "⏳ Meminta izin kamera...";
+let scannerRunning = false;
 
 
-  try{
+/* =====================================================
+   ELEMENT
+===================================================== */
 
-    /* TEST BROWSER */
+const statusElement =
+  document.getElementById(
+    "status"
+  );
 
-    if(
+
+const cameraSelect =
+  document.getElementById(
+    "cameraSelect"
+  );
+
+
+const resultCard =
+  document.getElementById(
+    "resultCard"
+  );
+
+
+const qrValue =
+  document.getElementById(
+    "qrValue"
+  );
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+function showStatus(
+  message,
+  type = ""
+) {
+
+  statusElement.innerHTML =
+    message;
+
+  statusElement.className =
+    "status";
+
+  if (type) {
+
+    statusElement.classList.add(
+      type
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   TES KAMERA
+===================================================== */
+
+async function testCamera() {
+
+  try {
+
+    showStatus(
+      "⏳ Memeriksa kamera PC..."
+    );
+
+
+    /* ================================================
+       PERIKSA API KAMERA
+    ================================================= */
+
+    if (
       !navigator.mediaDevices ||
       !navigator.mediaDevices.getUserMedia
-    ){
+    ) {
 
       throw new Error(
         "Browser tidak mendukung akses kamera."
@@ -140,130 +822,155 @@ async function startCamera(){
     }
 
 
-    /* MINTA IZIN KAMERA */
+    /* ================================================
+       MINTA IZIN KAMERA
+    ================================================= */
 
     const stream =
       await navigator.mediaDevices.getUserMedia({
 
-        video:true,
-
-        audio:false
+        video: true
 
       });
 
 
-    console.log(
-      "IZIN KAMERA BERHASIL"
-    );
-
-
-    /* MATIKAN STREAM TEST */
+    /* ================================================
+       MATIKAN STREAM SEMENTARA
+    ================================================= */
 
     stream
       .getTracks()
       .forEach(
-        track => track.stop()
+        function(track) {
+
+          track.stop();
+
+        }
       );
 
 
-    /* PASTIKAN LIBRARY ADA */
+    /* ================================================
+       AMBIL DAFTAR KAMERA
+    ================================================= */
 
-    if(
-      typeof Html5Qrcode ===
-      "undefined"
-    ){
+    const cameras =
+      await Html5Qrcode.getCameras();
+
+
+    if (
+      !cameras ||
+      cameras.length === 0
+    ) {
 
       throw new Error(
-        "Library QR Scanner gagal dimuat."
+        "Kamera PC tidak ditemukan."
       );
 
     }
 
 
-    scanner =
-      new Html5Qrcode(
-        "reader"
-      );
+    /* ================================================
+       ISI DROPDOWN KAMERA
+    ================================================= */
+
+    cameraSelect.innerHTML =
+      "";
 
 
-    /* MULAI QR SCANNER */
+    cameras.forEach(
+      function(camera, index) {
 
-    await scanner.start(
+        const option =
+          document.createElement(
+            "option"
+          );
 
-      {
-        facingMode:"user"
-      },
 
-      {
+        option.value =
+          camera.id;
 
-        fps:10,
 
-        qrbox:{
-          width:250,
-          height:250
-        }
+        option.textContent =
+          camera.label ||
+          "Kamera " +
+          (index + 1);
 
-      },
 
-      function(decodedText){
-
-        console.log(
-          "QR:",
-          decodedText
+        cameraSelect.appendChild(
+          option
         );
 
-
-        document.getElementById(
-          "status"
-        ).innerText =
-          "✅ QR TERBACA: " +
-          decodedText;
-
-      },
-
-      function(error){
-
-        /* Jangan tampilkan error scan */
-
       }
-
     );
 
 
-    running = true;
+    /* ================================================
+       STATUS BERHASIL
+    ================================================= */
 
-
-    document.getElementById(
-      "status"
-    ).innerText =
-      "✅ KAMERA AKTIF — ARAHKAN QR CODE";
-
+    showStatus(
+      "✅ KAMERA BERHASIL DIAKSES. " +
+      cameras.length +
+      " kamera ditemukan.",
+      "success"
+    );
 
   }
 
-  catch(error){
+  catch(error) {
 
     console.error(
-      "ERROR:",
+      "ERROR KAMERA:",
       error
     );
 
 
-    document.getElementById(
-      "status"
-    ).innerText =
-      "❌ KAMERA GAGAL: " +
-      error.name +
-      " — " +
-      error.message;
+    let message =
+      "❌ KAMERA GAGAL DIBUKA";
 
 
-    alert(
-      "KAMERA GAGAL\n\n" +
-      "Kode: " +
-      error.name +
-      "\n\n" +
-      error.message
+    if (
+      error.name ===
+      "NotAllowedError"
+    ) {
+
+      message +=
+        "<br>Izin kamera ditolak.";
+
+    }
+
+    else if (
+      error.name ===
+      "NotFoundError"
+    ) {
+
+      message +=
+        "<br>Webcam tidak ditemukan.";
+
+    }
+
+    else if (
+      error.name ===
+      "NotReadableError"
+    ) {
+
+      message +=
+        "<br>Kamera sedang digunakan aplikasi lain.";
+
+    }
+
+    else {
+
+      message +=
+        "<br>" +
+        error.message;
+
+    }
+
+
+    showStatus(
+      message,
+      "error"
     );
 
   }
@@ -271,26 +978,217 @@ async function startCamera(){
 }
 
 
-/* ==========================================
-   STOP
-========================================== */
+/* =====================================================
+   MULAI SCANNER QR
+===================================================== */
 
-async function stopCamera(){
+async function startQRScanner() {
 
-  if(
-    scanner &&
-    running
-  ){
+  try {
 
-    try{
+    /* ================================================
+       CEK LIBRARY
+    ================================================= */
 
-      await scanner.stop();
+    if (
+      typeof Html5Qrcode ===
+      "undefined"
+    ) {
 
-      scanner.clear();
+      throw new Error(
+        "Library html5-qrcode belum dimuat."
+      );
 
     }
 
-    catch(error){
+
+    /* ================================================
+       STOP SCANNER LAMA
+    ================================================= */
+
+    await stopScanner();
+
+
+    /* ================================================
+       CEK KAMERA
+    ================================================= */
+
+    const cameras =
+      await Html5Qrcode.getCameras();
+
+
+    if (
+      !cameras ||
+      cameras.length === 0
+    ) {
+
+      throw new Error(
+        "Kamera tidak ditemukan."
+      );
+
+    }
+
+
+    /* ================================================
+       PILIH KAMERA
+    ================================================= */
+
+    let cameraId =
+      cameraSelect.value;
+
+
+    if (!cameraId) {
+
+      cameraId =
+        cameras[0].id;
+
+    }
+
+
+    /* ================================================
+       BUAT SCANNER
+    ================================================= */
+
+    qrScanner =
+      new Html5Qrcode(
+        "reader"
+      );
+
+
+    /* ================================================
+       KONFIGURASI
+    ================================================= */
+
+    const config = {
+
+      fps: 10,
+
+      qrbox: {
+
+        width: 280,
+
+        height: 280
+
+      },
+
+      aspectRatio: 1.0
+
+    };
+
+
+    /* ================================================
+       MULAI KAMERA QR
+    ================================================= */
+
+    await qrScanner.start(
+
+      cameraId,
+
+      config,
+
+      onQRSuccess,
+
+      onQRFailure
+
+    );
+
+
+    scannerRunning =
+      true;
+
+
+    showStatus(
+      "🔳 SCANNER AKTIF. Arahkan QR kartu ke kamera.",
+      "success"
+    );
+
+  }
+
+  catch(error) {
+
+    console.error(
+      "ERROR SCANNER:",
+      error
+    );
+
+
+    showStatus(
+      "❌ SCANNER GAGAL: " +
+      error.message,
+      "error"
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   QR BERHASIL
+===================================================== */
+
+async function onQRSuccess(
+  decodedText,
+  decodedResult
+) {
+
+  console.log(
+    "QR TERBACA:",
+    decodedText
+  );
+
+
+  /* ================================================
+     TAMPILKAN HASIL
+  ================================================= */
+
+  qrValue.textContent =
+    decodedText;
+
+
+  resultCard.classList.add(
+    "show"
+  );
+
+
+  showStatus(
+    "✅ QR KARTU BERHASIL DIBACA!",
+    "success"
+  );
+
+
+  /* ================================================
+     STOP SCANNER
+  ================================================= */
+
+  await stopScanner();
+
+
+  /* ================================================
+     SUARA
+  ================================================= */
+
+  if (
+    "speechSynthesis" in window
+  ) {
+
+    try {
+
+      const speech =
+        new SpeechSynthesisUtterance(
+          "QR berhasil dibaca"
+        );
+
+      speech.lang =
+        "id-ID";
+
+      window.speechSynthesis.speak(
+        speech
+      );
+
+    }
+
+    catch(error) {
 
       console.log(error);
 
@@ -298,20 +1196,117 @@ async function stopCamera(){
 
   }
 
-
-  scanner = null;
-
-  running = false;
+}
 
 
-  document.getElementById(
-    "status"
-  ).innerText =
-    "Kamera berhenti.";
+/* =====================================================
+   QR GAGAL
+===================================================== */
+
+function onQRFailure(
+  errorMessage
+) {
+
+  /*
+   * Jangan menampilkan error.
+   *
+   * Fungsi ini dipanggil terus-menerus
+   * selama kamera belum menemukan QR.
+   */
 
 }
 
+
+/* =====================================================
+   STOP SCANNER
+===================================================== */
+
+async function stopScanner() {
+
+  if (
+    qrScanner &&
+    scannerRunning
+  ) {
+
+    try {
+
+      await qrScanner.stop();
+
+    }
+
+    catch(error) {
+
+      console.log(
+        "Stop scanner:",
+        error
+      );
+
+    }
+
+
+    try {
+
+      qrScanner.clear();
+
+    }
+
+    catch(error) {
+
+      console.log(
+        "Clear scanner:",
+        error
+      );
+
+    }
+
+  }
+
+
+  scannerRunning =
+    false;
+
+}
+
+
+/* =====================================================
+   HAPUS HASIL
+===================================================== */
+
+function clearResult() {
+
+  qrValue.textContent =
+    "-";
+
+
+  resultCard.classList.remove(
+    "show"
+  );
+
+
+  showStatus(
+    "Hasil QR telah dihapus."
+  );
+
+}
+
+
+/* =====================================================
+   SAAT HALAMAN DIBUKA
+===================================================== */
+
+window.addEventListener(
+  "load",
+  function() {
+
+    showStatus(
+      "Halaman siap. Klik 🎥 TES KAMERA."
+    );
+
+  }
+);
+
 </script>
+
 
 </body>
 
