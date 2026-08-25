@@ -552,7 +552,54 @@ id="status">
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbw5X8g0i-ccBykYef9a8FF_ALIr9yTR70v-WiSs8bDVLRO8h-EpiY4Uq6sre0Sg0Zsp/exec";
+async function tesAPI(){
 
+  try {
+
+    const response = await fetch(API_URL);
+
+    const text = await response.text();
+
+    console.log("RESPON API:", text);
+
+    if (!response.ok) {
+      throw new Error(
+        "HTTP " + response.status
+      );
+    }
+
+    const data = JSON.parse(text);
+
+    if (data.success) {
+
+      alert(
+        "KONEKSI BERHASIL!\n\n" +
+        data.message
+      );
+
+    } else {
+
+      alert(
+        "API merespons tetapi gagal."
+      );
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "ERROR API:",
+      error
+    );
+
+    alert(
+      "GAGAL TERHUBUNG KE SERVER\n\n" +
+      error.message
+    );
+
+  }
+
+}
 
 /* =====================================================
    VARIABLE
@@ -1439,3 +1486,16 @@ window.addEventListener(
 
 </body>
 </html>
+<button
+  onclick="tesAPI()"
+  style="
+    background:#7c3aed;
+    color:white;
+    border:none;
+    padding:13px 22px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+  ">
+  🔌 TES API
+</button>
