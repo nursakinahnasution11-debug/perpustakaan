@@ -1,91 +1,43 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>TES SCANNER QR PERPUSTAKAAN</title>
+<title>TES QR PERPUSTAKAAN</title>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <style>
-
-*{
-  box-sizing:border-box;
-}
-
 body{
-  margin:0;
-  font-family:Arial, sans-serif;
+  font-family:Arial;
   background:#eef4ff;
-  color:#1e293b;
-}
-
-.header{
-  background:#1d4ed8;
-  color:white;
-  padding:20px;
   text-align:center;
-}
-
-.header h1{
   margin:0;
-  font-size:28px;
+  padding:30px;
 }
 
-.header p{
-  margin:8px 0 0;
-}
-
-.container{
-  max-width:800px;
-  margin:30px auto;
-  padding:20px;
-}
-
-.card{
-  background:white;
-  border-radius:20px;
-  padding:25px;
-  box-shadow:0 5px 25px rgba(0,0,0,.12);
-}
-
-.title{
-  text-align:center;
-  font-size:22px;
-  font-weight:bold;
-  margin-bottom:20px;
-  color:#1e3a8a;
+h1{
+  color:#1d4ed8;
 }
 
 #reader{
-  width:100%;
-  max-width:600px;
-  margin:auto;
+  width:600px;
+  max-width:95%;
+  margin:20px auto;
+  background:#111;
   border-radius:15px;
   overflow:hidden;
-  background:#111827;
-}
-
-.buttons{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  margin-top:20px;
-  flex-wrap:wrap;
 }
 
 button{
-  border:none;
-  padding:14px 25px;
+  padding:15px 25px;
+  margin:8px;
+  border:0;
   border-radius:10px;
-  cursor:pointer;
   font-size:16px;
   font-weight:bold;
+  cursor:pointer;
 }
 
 .start{
@@ -98,642 +50,229 @@ button{
   color:white;
 }
 
-.result{
-  margin-top:25px;
-  padding:20px;
-  border-radius:15px;
-  background:#f0fdf4;
-  border:2px solid #22c55e;
+#status{
+  margin:20px;
+  padding:15px;
+  font-weight:bold;
+}
+
+#hasil{
   display:none;
-}
-
-.result.show{
-  display:block;
-}
-
-.result-title{
-  color:#15803d;
-  font-size:20px;
-  font-weight:bold;
-  margin-bottom:10px;
-}
-
-.qr-code{
   background:white;
-  padding:15px;
-  border-radius:10px;
-  word-break:break-all;
-  font-size:18px;
-  font-weight:bold;
-}
-
-.status{
-  margin-top:20px;
-  text-align:center;
-  padding:15px;
-  border-radius:10px;
-  background:#eff6ff;
-  color:#1d4ed8;
-  font-weight:bold;
-}
-
-.instructions{
-  margin-top:20px;
-  background:#f8fafc;
-  padding:20px;
+  padding:25px;
   border-radius:15px;
-  line-height:1.7;
+  max-width:600px;
+  margin:20px auto;
+  box-shadow:0 5px 20px #bbb;
 }
 
-.instructions strong{
+#kode{
+  font-size:25px;
+  font-weight:bold;
   color:#1d4ed8;
+  word-break:break-all;
 }
-
 </style>
-
 </head>
 
 <body>
 
+<h1>📚 TES SCANNER QR</h1>
 
-<div class="header">
-
-<h1>📚 PERPUSTAKAAN</h1>
-
-<p>TES SCANNER QR KARTU SISWA</p>
-
-</div>
-
-
-<div class="container">
-
-<div class="card">
-
-<div class="title">
-
-📷 SCAN QR CODE
-
-</div>
-
+<p>Arahkan QR Code kartu siswa ke kamera</p>
 
 <div id="reader"></div>
 
-
-<div class="buttons">
-
-<button
-class="start"
-onclick="startCamera()">
-
+<button class="start" onclick="mulaiKamera()">
 ▶ MULAI KAMERA
-
 </button>
 
-
-<button
-class="stop"
-onclick="stopCamera()">
-
+<button class="stop" onclick="stopKamera()">
 ■ STOP KAMERA
-
 </button>
 
+<div id="status">
+Kamera belum dimulai.
 </div>
 
+<div id="hasil">
 
-<div
-id="status"
-class="status">
-
-Kamera belum dijalankan.
-
-</div>
-
-
-<div
-id="result"
-class="result">
-
-<div class="result-title">
-
-✓ QR CODE BERHASIL DIBACA
-
-</div>
+<h2>✅ QR BERHASIL DIBACA</h2>
 
 <p>Isi QR Code:</p>
 
-<div
-id="qrValue"
-class="qr-code">
+<div id="kode"></div>
 
 </div>
-
-</div>
-
-
-<div class="instructions">
-
-<strong>Cara melakukan tes:</strong>
-
-<br>
-
-1. Klik <b>MULAI KAMERA</b>.
-
-<br>
-
-2. Izinkan kamera jika Chrome meminta izin.
-
-<br>
-
-3. Arahkan QR Code kartu siswa ke kamera.
-
-<br>
-
-4. Posisikan QR Code di tengah kotak scanner.
-
-<br>
-
-5. Tunggu sampai muncul tulisan
-<b>QR CODE BERHASIL DIBACA</b>.
-
-<br>
-
-6. Jika QR terbaca, isi QR akan muncul di bawah kamera.
-
-</div>
-
-</div>
-
-</div>
-
 
 <script>
 
 let scanner = null;
-
-let running = false;
-
-let lastCode = "";
-
-let lastTime = 0;
+let kameraAktif = false;
 
 
-/* =====================================================
+/* ==========================================
    MULAI KAMERA
-===================================================== */
+========================================== */
 
-async function startCamera(){
+async function mulaiKamera(){
 
-  if(running){
-
+  if(kameraAktif){
     return;
-
   }
-
 
   try{
 
-    setStatus(
-      "⏳ Memeriksa kamera..."
-    );
+    document.getElementById("status").innerText =
+      "⏳ Membuka kamera...";
 
 
-    /* -----------------------------------------------
-       TES AKSES KAMERA
-    ------------------------------------------------ */
-
-    const stream =
-      await navigator.mediaDevices.getUserMedia({
-
-        video:{
-          facingMode:"environment"
-        }
-
-      });
+    scanner = new Html5Qrcode("reader");
 
 
-    stream
-      .getTracks()
-      .forEach(
-        track => track.stop()
-      );
-
-
-    /* -----------------------------------------------
-       PASTIKAN LIBRARY ADA
-    ------------------------------------------------ */
-
-    if(
-      typeof Html5Qrcode ===
-      "undefined"
-    ){
-
-      throw new Error(
-        "Library QR Scanner tidak dimuat."
-      );
-
-    }
-
-
-    /* -----------------------------------------------
-       BUAT SCANNER
-    ------------------------------------------------ */
-
-    scanner =
-      new Html5Qrcode(
-        "reader"
-      );
-
-
-    const cameras =
+    const kamera =
       await Html5Qrcode.getCameras();
 
 
-    if(
-      !cameras ||
-      cameras.length === 0
-    ){
+    if(!kamera || kamera.length === 0){
 
       throw new Error(
-        "Kamera tidak ditemukan."
+        "Kamera PC tidak ditemukan."
       );
 
     }
 
 
-    console.log(
-      "DAFTAR KAMERA:",
-      cameras
-    );
+    console.log("KAMERA:", kamera);
 
 
     /*
-       Cari kamera belakang terlebih dahulu.
+      Gunakan kamera pertama
     */
 
-    let cameraId =
-      cameras[0].id;
+    const cameraId =
+      kamera[0].id;
 
-
-    for(
-      let i = 0;
-      i < cameras.length;
-      i++
-    ){
-
-      const label =
-        (
-          cameras[i].label ||
-          ""
-        ).toLowerCase();
-
-
-      if(
-        label.includes("back") ||
-        label.includes("rear") ||
-        label.includes("environment")
-      ){
-
-        cameraId =
-          cameras[i].id;
-
-        break;
-
-      }
-
-    }
-
-
-    /* -----------------------------------------------
-       KONFIGURASI QR
-    ------------------------------------------------ */
-
-    const config = {
-
-      fps:10,
-
-      qrbox:function(
-        viewfinderWidth,
-        viewfinderHeight
-      ){
-
-        let size =
-          Math.min(
-            viewfinderWidth,
-            viewfinderHeight
-          ) * 0.70;
-
-
-        size =
-          Math.min(
-            size,
-            400
-          );
-
-
-        size =
-          Math.max(
-            size,
-            200
-          );
-
-
-        return {
-
-          width:size,
-
-          height:size
-
-        };
-
-      },
-
-      aspectRatio:1.0,
-
-      rememberLastUsedCamera:true,
-
-      showTorchButtonIfSupported:true
-
-    };
-
-
-    /* -----------------------------------------------
-       JALANKAN SCANNER
-    ------------------------------------------------ */
 
     await scanner.start(
 
       cameraId,
 
-      config,
+      {
+        fps:10,
 
-      qrSuccess,
+        qrbox:{
+          width:300,
+          height:300
+        }
 
-      qrFailure
+      },
+
+      function(decodedText){
+
+        console.log(
+          "QR TERBACA:",
+          decodedText
+        );
+
+
+        document.getElementById(
+          "kode"
+        ).innerText =
+          decodedText;
+
+
+        document.getElementById(
+          "hasil"
+        ).style.display =
+          "block";
+
+
+        document.getElementById(
+          "status"
+        ).innerText =
+          "✅ QR Code berhasil dibaca!";
+
+      },
+
+      function(errorMessage){
+
+        /*
+          Jangan tampilkan error.
+          Ini normal ketika QR belum ditemukan.
+        */
+
+      }
 
     );
 
 
-    running = true;
+    kameraAktif = true;
 
 
-    setStatus(
-      "🟢 Kamera aktif — arahkan QR Code ke kotak scanner."
-    );
+    document.getElementById(
+      "status"
+    ).innerText =
+      "🟢 Kamera aktif. Arahkan QR Code ke kamera.";
 
 
   }
-
   catch(error){
 
-    console.error(
-      "ERROR KAMERA:",
-      error
-    );
+    console.error(error);
 
 
-    setStatus(
-      "❌ Kamera gagal dibuka: " +
+    document.getElementById(
+      "status"
+    ).innerText =
+      "❌ Kamera gagal: " +
       error.name +
       " - " +
-      error.message
-    );
+      error.message;
 
   }
 
 }
 
 
-/* =====================================================
-   QR BERHASIL
-===================================================== */
+/* ==========================================
+   STOP KAMERA
+========================================== */
 
-function qrSuccess(
- decodedText,
- decodedResult
-){
-
-  const code =
-    String(
-      decodedText || ""
-    ).trim();
-
-
-  if(!code){
-
-    return;
-
-  }
-
-
-  const now =
-    Date.now();
-
-
-  /*
-     Jangan tampilkan QR yang sama
-     berkali-kali.
-  */
-
-  if(
-    code === lastCode &&
-    now - lastTime < 3000
-  ){
-
-    return;
-
-  }
-
-
-  lastCode =
-    code;
-
-  lastTime =
-    now;
-
-
-  console.log(
-    "QR TERBACA:",
-    code
-  );
-
-
-  /* -----------------------------------------------
-     TAMPILKAN HASIL
-  ------------------------------------------------ */
-
-  document.getElementById(
-    "qrValue"
-  ).textContent =
-    code;
-
-
-  document.getElementById(
-    "result"
-  ).classList.add(
-    "show"
-  );
-
-
-  setStatus(
-    "✅ QR Code berhasil dibaca!"
-  );
-
-
-  /*
-     Suara
-  */
-
-  speak(
-    "QR Code berhasil dibaca"
-  );
-
-
-  /*
-     Getarkan HP jika tersedia.
-     Tidak berpengaruh pada PC.
-  */
-
-  if(
-    navigator.vibrate
-  ){
-
-    navigator.vibrate(200);
-
-  }
-
-}
-
-
-/* =====================================================
-   QR GAGAL
-===================================================== */
-
-function qrFailure(error){
-
-  /*
-     Jangan tampilkan error.
-     Fungsi ini dipanggil terus-menerus
-     selama scanner mencari QR.
-  */
-
-}
-
-
-/* =====================================================
-   STOP
-===================================================== */
-
-async function stopCamera(){
+async function stopKamera(){
 
   if(
     scanner &&
-    running
+    kameraAktif
   ){
 
     try{
 
       await scanner.stop();
 
-    }
-
-    catch(error){
-
-      console.error(error);
-
-    }
-
-
-    try{
-
       scanner.clear();
 
     }
-
     catch(error){
 
       console.error(error);
 
     }
 
-
-    running =
-      false;
-
-
-    setStatus(
-      "🔴 Kamera dihentikan."
-    );
-
   }
 
-}
 
+  kameraAktif = false;
 
-/* =====================================================
-   STATUS
-===================================================== */
-
-function setStatus(text){
 
   document.getElementById(
     "status"
-  ).textContent =
-    text;
-
-}
-
-
-/* =====================================================
-   SUARA
-===================================================== */
-
-function speak(text){
-
-  if(
-    !("speechSynthesis" in window)
-  ){
-
-    return;
-
-  }
-
-
-  try{
-
-    window.speechSynthesis.cancel();
-
-
-    const speech =
-      new SpeechSynthesisUtterance(
-        text
-      );
-
-
-    speech.lang =
-      "id-ID";
-
-
-    speech.rate =
-      0.9;
-
-
-    window.speechSynthesis.speak(
-      speech
-    );
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-  }
+  ).innerText =
+    "🔴 Kamera dihentikan.";
 
 }
 
 </script>
 
 </body>
-
 </html>
