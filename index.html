@@ -923,53 +923,59 @@ window.addEventListener(
    TES API
 ===================================================== */
 
+/* =====================================================
+   TES API
+===================================================== */
+
 async function tesAPI(){
 
-  const box =
-    document.getElementById(
-      "apiBox"
+  const box = document.getElementById("apiBox");
+
+  box.classList.add("show");
+
+  box.textContent = "⏳ TES API DIMULAI...";
+
+  console.log("TES API DIKLIK");
+
+  try {
+
+    const response = await fetch(
+      API_URL + "?test=" + Date.now(),
+      {
+        method: "GET",
+        cache: "no-store"
+      }
     );
 
-  box.classList.add(
-    "show"
-  );
+    console.log("STATUS:", response.status);
 
-  box.textContent =
-    "⏳ Menghubungkan ke server...";
+    const text = await response.text();
 
-  try{
+    console.log("RESPON API:", text);
 
-    const response =
-      await fetch(
-        API_URL,
-        {
-          method:"GET"
-        }
-      );
-
-    const text =
-      await response.text();
-
-    console.log(
-      "RESPON API:",
-      text
-    );
-
-    if(!response.ok){
+    if (!response.ok) {
 
       throw new Error(
-        "HTTP " +
-        response.status
+        "HTTP " + response.status
       );
 
     }
 
-    const data =
-      JSON.parse(
-        text
+    let data;
+
+    try {
+
+      data = JSON.parse(text);
+
+    } catch(e) {
+
+      throw new Error(
+        "Respons server bukan JSON: " + text
       );
 
-    if(data.success){
+    }
+
+    if (data.success) {
 
       box.textContent =
         "✓ KONEKSI BERHASIL — " +
@@ -980,10 +986,11 @@ async function tesAPI(){
         false
       );
 
-    }else{
+    } else {
 
       box.textContent =
-        "✕ API merespons tetapi gagal.";
+        "✕ API merespons tetapi gagal: " +
+        (data.message || "Tidak diketahui");
 
       showStatus(
         "API gagal",
@@ -993,22 +1000,25 @@ async function tesAPI(){
     }
 
   }
-  catch(error){
+  catch(error) {
 
-  console.error("ERROR API:", error);
+    console.error(
+      "ERROR TES API:",
+      error
+    );
 
-  box.textContent =
-    "✕ ERROR: " +
-    error.name +
-    " | " +
-    error.message;
+    box.textContent =
+      "✕ GAGAL: " +
+      error.name +
+      " | " +
+      error.message;
 
-  showStatus(
-    "Error: " + error.message,
-    true
-  );
+    showStatus(
+      "Gagal terhubung ke API",
+      true
+    );
 
-}
+  }
 
 }
 /* =====================================================
