@@ -996,107 +996,71 @@ loadDashboard,
    TES API
 ===================================================== */
 
-async function tesAPI(){
+async function tesAPI() {
 
-const box =
-document.getElementById(
-"apiBox"
-);
+  const box = document.getElementById("apiBox");
 
+  box.style.display = "block";
+  box.textContent = "⏳ Menguji koneksi API...";
 
-box.classList.add(
-"show"
-);
+  try {
 
+    const url = API_URL + "?action=test";
 
-box.textContent =
-"⏳ Menghubungkan ke server...";
+    const response = await fetch(url, {
+      method: "GET",
+      cache: "no-cache"
+    });
 
+    const text = await response.text();
 
-try{
+    console.log("RESPON API:", text);
 
-const response =
-await fetch(
-API_URL +
-"?action=test",
-{
-method:"GET",
-cache:"no-store"
-}
-);
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
 
+    const data = JSON.parse(text);
 
-if(!response.ok){
+    if (data.success) {
 
-throw new Error(
-"HTTP " +
-response.status
-);
+      box.textContent =
+        "✓ API BERHASIL TERHUBUNG — " +
+        data.message;
 
-}
+      showStatus(
+        "✓ API berhasil terhubung",
+        false
+      );
 
+    } else {
 
-const text =
-await response.text();
+      box.textContent =
+        "✕ API gagal: " +
+        (data.message || "Tidak diketahui");
 
+      showStatus(
+        "API gagal",
+        true
+      );
 
-console.log(
-"RESPON TEST API:",
-text
-);
+    }
 
+  } catch (error) {
 
-const data =
-JSON.parse(text);
+    console.error("TES API ERROR:", error);
 
+    box.textContent =
+      "✕ Failed to fetch";
 
-if(data.success){
+    showStatus(
+      "API tidak dapat diakses dari GitHub",
+      true
+    );
 
-box.textContent =
-"✓ KONEKSI BERHASIL — " +
-data.message;
-
-
-showStatus(
-"✓ API berhasil terhubung",
-false
-);
+  }
 
 }
-else{
-
-throw new Error(
-data.message ||
-"API gagal"
-);
-
-}
-
-}
-catch(error){
-
-console.error(
-"ERROR API:",
-error
-);
-
-
-box.textContent =
-"✕ ERROR: " +
-error.name +
-" | " +
-error.message;
-
-
-showStatus(
-"API gagal terhubung",
-true
-);
-
-}
-
-}
-
 
 /* =====================================================
    MULAI SCANNER
