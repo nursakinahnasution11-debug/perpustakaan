@@ -995,21 +995,18 @@ async function tesAPI(){
   }
   catch(error){
 
-    console.error(
-      "ERROR API:",
-      error
-    );
+  console.error("ERROR API:", error);
 
-    box.textContent =
-      "✕ GAGAL TERHUBUNG: " +
-      error.message;
+  box.textContent =
+    "✕ ERROR: " +
+    error.name +
+    " | " +
+    error.message;
 
-    showStatus(
-      "Gagal terhubung ke server",
-      true
-    );
-
-  }
+  showStatus(
+    "Error: " + error.message,
+    true
+  );
 
 }
 
