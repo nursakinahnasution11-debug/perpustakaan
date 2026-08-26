@@ -932,10 +932,7 @@ async function tesAPI(){
   const box = document.getElementById("apiBox");
 
   box.classList.add("show");
-
-  box.textContent = "⏳ TES API DIMULAI...";
-
-  console.log("TES API DIKLIK");
+  box.textContent = "⏳ Menghubungkan ke server...";
 
   try {
 
@@ -943,37 +940,21 @@ async function tesAPI(){
       API_URL + "?test=" + Date.now(),
       {
         method: "GET",
+        mode: "cors",
         cache: "no-store"
       }
     );
 
-    console.log("STATUS:", response.status);
-
     const text = await response.text();
 
+    console.log("STATUS API:", response.status);
     console.log("RESPON API:", text);
 
     if (!response.ok) {
-
-      throw new Error(
-        "HTTP " + response.status
-      );
-
+      throw new Error("HTTP " + response.status);
     }
 
-    let data;
-
-    try {
-
-      data = JSON.parse(text);
-
-    } catch(e) {
-
-      throw new Error(
-        "Respons server bukan JSON: " + text
-      );
-
-    }
+    const data = JSON.parse(text);
 
     if (data.success) {
 
@@ -989,32 +970,23 @@ async function tesAPI(){
     } else {
 
       box.textContent =
-        "✕ API merespons tetapi gagal: " +
+        "✕ API gagal: " +
         (data.message || "Tidak diketahui");
-
-      showStatus(
-        "API gagal",
-        true
-      );
 
     }
 
-  }
-  catch(error) {
+  } catch(error) {
 
-    console.error(
-      "ERROR TES API:",
-      error
-    );
+    console.error("ERROR API:", error);
 
     box.textContent =
-      "✕ GAGAL: " +
+      "✕ ERROR: " +
       error.name +
       " | " +
       error.message;
 
     showStatus(
-      "Gagal terhubung ke API",
+      "Gagal terhubung ke server",
       true
     );
 
