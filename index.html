@@ -6,473 +6,461 @@
 <meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+      content="width=device-width, initial-scale=1.0">
 
 <title>Sistem Kunjungan Perpustakaan</title>
 
 <script
-src="https://unpkg.com/html5-qrcode"
-type="text/javascript">
+  src="https://unpkg.com/html5-qrcode"
+  type="text/javascript">
 </script>
 
 <style>
 
 *{
-box-sizing:border-box;
+  box-sizing:border-box;
 }
 
 body{
-margin:0;
-font-family:Arial,Helvetica,sans-serif;
-background:linear-gradient(135deg,#eff6ff,#dbeafe);
-color:#1e293b;
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(135deg,#eff6ff,#dbeafe);
+  color:#1e293b;
 }
 
-/* ================= HEADER ================= */
+/* HEADER */
 
 .header{
-background:linear-gradient(135deg,#1e3a8a,#2563eb);
-color:white;
-padding:18px 30px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-box-shadow:0 4px 15px rgba(0,0,0,.18);
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);
+  color:white;
+  padding:18px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 4px 15px rgba(0,0,0,.18);
 }
 
 .header-left{
-display:flex;
-align-items:center;
-gap:15px;
+  display:flex;
+  align-items:center;
+  gap:15px;
 }
 
 .logo{
-width:55px;
-height:55px;
-background:white;
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:28px;
+  width:55px;
+  height:55px;
+  background:white;
+  color:#1e3a8a;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
 }
 
 .library-name{
-font-size:25px;
-font-weight:bold;
+  font-size:25px;
+  font-weight:bold;
 }
 
 .school-name{
-font-size:14px;
-margin-top:4px;
-opacity:.9;
+  font-size:14px;
+  margin-top:4px;
+  opacity:.9;
 }
 
 .clock{
-text-align:right;
+  text-align:right;
 }
 
 .clock-time{
-font-size:24px;
-font-weight:bold;
+  font-size:24px;
+  font-weight:bold;
 }
 
 .clock-date{
-font-size:13px;
-opacity:.9;
+  font-size:13px;
+  opacity:.9;
 }
 
-/* ================= CONTAINER ================= */
+
+/* CONTAINER */
 
 .container{
-max-width:1250px;
-margin:auto;
-padding:25px;
+  max-width:1250px;
+  margin:auto;
+  padding:25px;
 }
 
-/* ================= SCANNER ================= */
+
+/* SCANNER */
 
 .scanner-card{
-background:white;
-border-radius:24px;
-padding:25px;
-box-shadow:0 8px 30px rgba(0,0,0,.10);
+  background:white;
+  border-radius:24px;
+  padding:25px;
+  box-shadow:0 8px 30px rgba(0,0,0,.10);
 }
 
 .scanner-title{
-text-align:center;
-font-size:23px;
-font-weight:bold;
-color:#1e3a8a;
-margin-bottom:20px;
+  text-align:center;
+  font-size:23px;
+  font-weight:bold;
+  color:#1e3a8a;
+  margin-bottom:20px;
 }
 
 .scanner-wrapper{
-width:100%;
-max-width:620px;
-margin:auto;
-position:relative;
+  width:100%;
+  max-width:620px;
+  margin:auto;
+  position:relative;
 }
 
 #reader{
-width:100%;
-border-radius:20px;
-overflow:hidden;
-background:#0f172a;
-min-height:300px;
+  width:100%;
+  border-radius:20px;
+  overflow:hidden;
+  background:#0f172a;
+  min-height:300px;
 }
 
 .scanner-frame{
-position:absolute;
-left:50%;
-top:50%;
-transform:translate(-50%,-50%);
-width:280px;
-height:280px;
-border:3px solid #22c55e;
-border-radius:18px;
-pointer-events:none;
-box-shadow:0 0 0 9999px rgba(0,0,0,.20);
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:280px;
+  height:280px;
+  border:3px solid #22c55e;
+  border-radius:18px;
+  pointer-events:none;
 }
 
 .scanner-line{
-position:absolute;
-left:20px;
-right:20px;
-height:3px;
-background:#22c55e;
-top:20px;
-animation:scanline 2s infinite;
+  position:absolute;
+  left:20px;
+  right:20px;
+  height:3px;
+  background:#22c55e;
+  top:20px;
+  animation:scanline 2s infinite;
 }
 
 @keyframes scanline{
 
-0%{
-top:20px;
-}
+  0%{
+    top:20px;
+  }
 
-50%{
-top:255px;
-}
+  50%{
+    top:255px;
+  }
 
-100%{
-top:20px;
-}
+  100%{
+    top:20px;
+  }
 
 }
 
 .scanner-help{
-text-align:center;
-color:#64748b;
-margin-top:15px;
-font-size:15px;
+  text-align:center;
+  color:#64748b;
+  margin-top:15px;
+  font-size:15px;
 }
 
 .camera-buttons{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:12px;
-margin-top:18px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
 }
 
 .btn{
-border:none;
-padding:13px 22px;
-border-radius:12px;
-cursor:pointer;
-font-weight:bold;
-font-size:15px;
+  border:none;
+  padding:13px 22px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
 }
 
 .btn-start{
-background:#16a34a;
-color:white;
+  background:#16a34a;
+  color:white;
 }
 
 .btn-stop{
-background:#dc2626;
-color:white;
+  background:#dc2626;
+  color:white;
 }
 
 .btn-api{
-background:#7c3aed;
-color:white;
+  background:#7c3aed;
+  color:white;
 }
 
 .btn-full{
-background:#1d4ed8;
-color:white;
+  background:#1d4ed8;
+  color:white;
 }
 
 .btn:hover{
-opacity:.9;
+  opacity:.9;
 }
 
-.btn:disabled{
-opacity:.5;
-cursor:not-allowed;
-}
 
-/* ================= API ================= */
+/* API */
 
 .api-box{
-display:none;
-margin-top:20px;
-padding:15px;
-background:#f5f3ff;
-border:1px solid #ddd6fe;
-border-radius:12px;
-color:#5b21b6;
-font-weight:bold;
-text-align:center;
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  background:#f5f3ff;
+  border:1px solid #ddd6fe;
+  border-radius:12px;
+  color:#5b21b6;
+  font-weight:bold;
+  text-align:center;
 }
 
 .api-box.show{
-display:block;
+  display:block;
 }
 
-/* ================= STUDENT ================= */
+
+/* STUDENT */
 
 .student-card{
-display:none;
-margin-top:25px;
-background:white;
-border-radius:25px;
-padding:30px;
-box-shadow:0 10px 35px rgba(0,0,0,.12);
+  display:none;
+  margin-top:25px;
+  background:white;
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 10px 35px rgba(0,0,0,.12);
 }
 
 .student-card.show{
-display:block;
-animation:showStudent .4s ease;
-}
-
-@keyframes showStudent{
-
-from{
-opacity:0;
-transform:scale(.96);
-}
-
-to{
-opacity:1;
-transform:scale(1);
-}
-
+  display:block;
 }
 
 .student-content{
-display:flex;
-align-items:center;
-gap:35px;
+  display:flex;
+  align-items:center;
+  gap:35px;
 }
 
 .photo-container{
-width:220px;
-height:270px;
-flex-shrink:0;
-background:#e2e8f0;
-border-radius:18px;
-overflow:hidden;
-display:flex;
-justify-content:center;
-align-items:center;
+  width:220px;
+  height:270px;
+  flex-shrink:0;
+  background:#e2e8f0;
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .photo-container img{
-width:100%;
-height:100%;
-object-fit:cover;
+  width:100%;
+  height:100%;
+  object-fit:cover;
 }
 
 .no-photo{
-font-size:75px;
-color:#94a3b8;
+  font-size:75px;
+  color:#94a3b8;
 }
 
 .success{
-color:#16a34a;
-font-size:18px;
-font-weight:bold;
-margin-bottom:12px;
+  color:#16a34a;
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:12px;
 }
 
 .student-name{
-font-size:38px;
-font-weight:bold;
-color:#1e3a8a;
-margin-bottom:20px;
+  font-size:38px;
+  font-weight:bold;
+  color:#1e3a8a;
+  margin-bottom:20px;
 }
 
 .identity-row{
-display:flex;
-border-bottom:1px solid #e2e8f0;
-padding:10px 0;
+  display:flex;
+  border-bottom:1px solid #e2e8f0;
+  padding:10px 0;
 }
 
 .identity-label{
-width:150px;
-color:#64748b;
+  width:150px;
+  color:#64748b;
 }
 
 .identity-value{
-font-weight:bold;
+  font-weight:bold;
 }
 
 .visit-box{
-display:flex;
-justify-content:space-between;
-gap:15px;
-margin-top:20px;
-background:#eff6ff;
-padding:15px;
-border-radius:15px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:20px;
+  background:#eff6ff;
+  padding:15px;
+  border-radius:15px;
 }
 
 .visit-item{
-text-align:center;
-flex:1;
+  text-align:center;
+  flex:1;
 }
 
 .visit-label{
-color:#64748b;
-font-size:13px;
+  color:#64748b;
+  font-size:13px;
 }
 
 .visit-value{
-font-size:18px;
-font-weight:bold;
-color:#1d4ed8;
-margin-top:5px;
+  font-size:18px;
+  font-weight:bold;
+  color:#1d4ed8;
+  margin-top:5px;
 }
 
-/* ================= STATISTICS ================= */
+
+/* STATISTIK */
 
 .stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:25px;
 }
 
 .stat{
-background:white;
-border-radius:18px;
-padding:20px;
-box-shadow:0 5px 20px rgba(0,0,0,.07);
-text-align:center;
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,.07);
+  text-align:center;
 }
 
 .stat-title{
-color:#64748b;
-font-size:14px;
+  color:#64748b;
+  font-size:14px;
 }
 
 .stat-number{
-color:#1d4ed8;
-font-size:34px;
-font-weight:bold;
-margin-top:7px;
+  color:#1d4ed8;
+  font-size:34px;
+  font-weight:bold;
+  margin-top:7px;
 }
 
-/* ================= RECENT ================= */
+
+/* RECENT */
 
 .recent{
-background:white;
-margin-top:25px;
-padding:25px;
-border-radius:20px;
-box-shadow:0 5px 20px rgba(0,0,0,.07);
-overflow-x:auto;
+  background:white;
+  margin-top:25px;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,.07);
+  overflow-x:auto;
 }
 
 .recent-title{
-font-size:20px;
-font-weight:bold;
-margin-bottom:15px;
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:15px;
 }
 
 table{
-width:100%;
-border-collapse:collapse;
+  width:100%;
+  border-collapse:collapse;
 }
 
 th{
-background:#eff6ff;
-color:#1e3a8a;
-padding:12px;
-text-align:left;
+  background:#eff6ff;
+  color:#1e3a8a;
+  padding:12px;
+  text-align:left;
 }
 
 td{
-padding:12px;
-border-bottom:1px solid #e2e8f0;
+  padding:12px;
+  border-bottom:1px solid #e2e8f0;
 }
 
-/* ================= STATUS ================= */
+
+/* STATUS */
 
 .status{
-position:fixed;
-bottom:25px;
-right:25px;
-padding:14px 22px;
-border-radius:30px;
-background:#16a34a;
-color:white;
-font-weight:bold;
-display:none;
-z-index:9999;
-box-shadow:0 5px 20px rgba(0,0,0,.20);
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:14px 22px;
+  border-radius:30px;
+  background:#16a34a;
+  color:white;
+  font-weight:bold;
+  display:none;
+  z-index:9999;
+  box-shadow:0 5px 20px rgba(0,0,0,.20);
 }
 
 .status.show{
-display:block;
+  display:block;
 }
 
 .status.error{
-background:#dc2626;
+  background:#dc2626;
 }
 
-/* ================= MOBILE ================= */
+
+/* MOBILE */
 
 @media(max-width:800px){
 
-.header{
-flex-direction:column;
-gap:10px;
-text-align:center;
-}
+  .header{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
 
-.clock{
-text-align:center;
-}
+  .clock{
+    text-align:center;
+  }
 
-.student-content{
-flex-direction:column;
-}
+  .student-content{
+    flex-direction:column;
+  }
 
-.stats{
-grid-template-columns:1fr;
-}
+  .stats{
+    grid-template-columns:1fr;
+  }
 
-.student-name{
-font-size:28px;
-}
+  .student-name{
+    font-size:28px;
+  }
 
-.photo-container{
-width:180px;
-height:220px;
-}
+  .photo-container{
+    width:180px;
+    height:220px;
+  }
 
-.identity-row{
-flex-direction:column;
-gap:5px;
-}
+  .identity-row{
+    flex-direction:column;
+    gap:5px;
+  }
 
-.visit-box{
-flex-direction:column;
-}
+  .visit-box{
+    flex-direction:column;
+  }
 
 }
 
@@ -484,399 +472,358 @@ flex-direction:column;
 <body>
 
 
-<!-- ================= HEADER ================= -->
+<!-- HEADER -->
 
 <div class="header">
 
-<div class="header-left">
+  <div class="header-left">
 
-<div class="logo">
-📚
-</div>
+    <div class="logo">
+      📚
+    </div>
 
-<div>
+    <div>
 
-<div
-class="library-name"
-id="libraryName">
+      <div class="library-name">
+        PERPUSTAKAAN
+      </div>
 
-PERPUSTAKAAN
+      <div class="school-name">
+        SMA NEGERI 1 SIMPANGEMPAT
+      </div>
 
-</div>
+    </div>
 
-<div
-class="school-name"
-id="schoolName">
+  </div>
 
-SMA NEGERI 1 SIMPANGEMPAT
+  <div class="clock">
 
-</div>
+    <div
+      class="clock-time"
+      id="clockTime">
+      00:00:00
+    </div>
 
-</div>
+    <div
+      class="clock-date"
+      id="clockDate">
+      -
+    </div>
 
-</div>
-
-
-<div class="clock">
-
-<div
-class="clock-time"
-id="clockTime">
-
-00:00:00
-
-</div>
-
-<div
-class="clock-date"
-id="clockDate">
-
--
+  </div>
 
 </div>
-
-</div>
-
-</div>
-
 
 
 <div class="container">
 
 
-<!-- ================= SCANNER ================= -->
+<!-- SCANNER -->
 
 <div class="scanner-card">
 
-<div class="scanner-title">
+  <div class="scanner-title">
 
-📷 SCAN QR CODE KARTU SISWA
+    📷 SCAN QR CODE KARTU SISWA
+
+  </div>
+
+
+  <div class="scanner-wrapper">
+
+    <div id="reader"></div>
+
+    <div class="scanner-frame">
+
+      <div class="scanner-line"></div>
+
+    </div>
+
+  </div>
+
+
+  <div class="scanner-help">
+
+    Arahkan QR Code kartu siswa
+    ke kamera
+
+  </div>
+
+
+  <div class="camera-buttons">
+
+    <button
+      type="button"
+      class="btn btn-start"
+      onclick="startScanner()">
+
+      ▶ MULAI KAMERA
+
+    </button>
+
+
+    <button
+      type="button"
+      class="btn btn-api"
+      onclick="tesAPI()">
+
+      🔌 TES API
+
+    </button>
+
+
+    <button
+      type="button"
+      class="btn btn-stop"
+      onclick="stopScanner()">
+
+      ■ STOP KAMERA
+
+    </button>
+
+
+    <button
+      type="button"
+      class="btn btn-full"
+      onclick="toggleFullscreen()">
+
+      ⛶ FULLSCREEN
+
+    </button>
+
+  </div>
+
+
+  <div
+    id="apiBox"
+    class="api-box">
+
+    Belum dilakukan tes API.
+
+  </div>
 
 </div>
 
 
-<div class="scanner-wrapper">
 
-<div id="reader"></div>
-
-<div class="scanner-frame">
-
-<div class="scanner-line"></div>
-
-</div>
-
-</div>
-
-
-<div class="scanner-help">
-
-Arahkan QR Code kartu siswa
-ke kamera
-
-</div>
-
-
-<div class="camera-buttons">
-
-<button
-id="btnStart"
-class="btn btn-start"
-onclick="startScanner()">
-
-▶ MULAI KAMERA
-
-</button>
-
-
-<button
-class="btn btn-api"
-onclick="tesAPI()">
-
-🔌 TES API
-
-</button>
-
-
-<button
-class="btn btn-stop"
-onclick="stopScanner()">
-
-■ STOP KAMERA
-
-</button>
-
-
-<button
-class="btn btn-full"
-onclick="toggleFullscreen()">
-
-⛶ FULLSCREEN
-
-</button>
-
-</div>
-
+<!-- DATA SISWA -->
 
 <div
-id="apiBox"
-class="api-box">
+  class="student-card"
+  id="studentCard">
 
-Belum dilakukan tes API.
-
-</div>
-
-</div>
+  <div class="student-content">
 
 
+    <div
+      class="photo-container"
+      id="photoContainer">
 
-<!-- ================= STUDENT ================= -->
+      <div class="no-photo">
+        👤
+      </div>
 
-<div
-class="student-card"
-id="studentCard">
-
-
-<div class="student-content">
-
-
-<div
-class="photo-container"
-id="photoContainer">
-
-<div class="no-photo">
-👤
-</div>
-
-</div>
+    </div>
 
 
-<div style="flex:1;">
+    <div style="flex:1;">
+
+      <div class="success">
+
+        ✓ KUNJUNGAN BERHASIL DICATAT
+
+      </div>
 
 
-<div class="success">
-
-✓ KUNJUNGAN BERHASIL DICATAT
-
-</div>
-
-
-<div
-class="student-name"
-id="studentName">
-
-</div>
+      <div
+        class="student-name"
+        id="studentName">
+      </div>
 
 
-<div class="identity-row">
+      <div class="identity-row">
 
-<div class="identity-label">
-NISN
-</div>
+        <div class="identity-label">
+          NISN
+        </div>
 
-<div
-class="identity-value"
-id="studentNisn">
+        <div
+          class="identity-value"
+          id="studentNisn">
+        </div>
 
-</div>
-
-</div>
-
-
-<div class="identity-row">
-
-<div class="identity-label">
-Kelas
-</div>
-
-<div
-class="identity-value"
-id="studentClass">
-
-</div>
-
-</div>
+      </div>
 
 
-<div class="identity-row">
+      <div class="identity-row">
 
-<div class="identity-label">
-Jenis Kelamin
-</div>
+        <div class="identity-label">
+          Kelas
+        </div>
 
-<div
-class="identity-value"
-id="studentJK">
+        <div
+          class="identity-value"
+          id="studentClass">
+        </div>
 
-</div>
-
-</div>
-
-
-<div class="visit-box">
+      </div>
 
 
-<div class="visit-item">
+      <div class="identity-row">
 
-<div class="visit-label">
-TANGGAL
-</div>
+        <div class="identity-label">
+          Jenis Kelamin
+        </div>
 
-<div
-class="visit-value"
-id="visitDate">
+        <div
+          class="identity-value"
+          id="studentJK">
+        </div>
 
--
-
-</div>
-
-</div>
+      </div>
 
 
-<div class="visit-item">
+      <div class="visit-box">
 
-<div class="visit-label">
-JAM
-</div>
 
-<div
-class="visit-value"
-id="visitTime">
+        <div class="visit-item">
 
--
+          <div class="visit-label">
+            TANGGAL
+          </div>
 
-</div>
+          <div
+            class="visit-value"
+            id="visitDate">
+          </div>
+
+        </div>
+
+
+        <div class="visit-item">
+
+          <div class="visit-label">
+            JAM
+          </div>
+
+          <div
+            class="visit-value"
+            id="visitTime">
+          </div>
+
+        </div>
+
+
+        <div class="visit-item">
+
+          <div class="visit-label">
+            KUNJUNGAN KE-
+          </div>
+
+          <div
+            class="visit-value"
+            id="visitTotal">
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
 
 </div>
 
 
-<div class="visit-item">
 
-<div class="visit-label">
-KUNJUNGAN KE-
-</div>
-
-<div
-class="visit-value"
-id="visitTotal">
-
-0
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- ================= STATISTIK ================= -->
+<!-- STATISTIK -->
 
 <div class="stats">
 
 
-<div class="stat">
+  <div class="stat">
 
-<div class="stat-title">
+    <div class="stat-title">
+      KUNJUNGAN HARI INI
+    </div>
 
-KUNJUNGAN HARI INI
+    <div
+      class="stat-number"
+      id="totalToday">
+      0
+    </div>
 
-</div>
-
-<div
-class="stat-number"
-id="totalToday">
-
-0
-
-</div>
-
-</div>
+  </div>
 
 
-<div class="stat">
+  <div class="stat">
 
-<div class="stat-title">
+    <div class="stat-title">
+      SISWA BERKUNJUNG
+    </div>
 
-SISWA BERKUNJUNG
+    <div
+      class="stat-number"
+      id="uniqueToday">
+      0
+    </div>
 
-</div>
-
-<div
-class="stat-number"
-id="uniqueToday">
-
-0
-
-</div>
-
-</div>
+  </div>
 
 
-<div class="stat">
+  <div class="stat">
 
-<div class="stat-title">
+    <div class="stat-title">
+      KELAS BERKUNJUNG
+    </div>
 
-KELAS BERKUNJUNG
+    <div
+      class="stat-number"
+      id="classToday">
+      0
+    </div>
 
-</div>
+  </div>
 
-<div
-class="stat-number"
-id="classToday">
-
-0
-
-</div>
-
-</div>
 
 </div>
 
 
 
-<!-- ================= RECENT ================= -->
+<!-- KUNJUNGAN TERBARU -->
 
 <div class="recent">
 
-<div class="recent-title">
+  <div class="recent-title">
 
-🕘 KUNJUNGAN TERBARU HARI INI
+    🕘 KUNJUNGAN TERBARU
 
-</div>
-
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>Jam</th>
-
-<th>Nama</th>
-
-<th>Kelas</th>
-
-<th>NISN</th>
-
-</tr>
-
-</thead>
+  </div>
 
 
-<tbody
-id="recentBody">
+  <table>
 
-</tbody>
+    <thead>
 
-</table>
+      <tr>
+
+        <th>Jam</th>
+        <th>Nama</th>
+        <th>Kelas</th>
+        <th>NISN</th>
+
+      </tr>
+
+    </thead>
+
+
+    <tbody id="recentBody">
+
+    </tbody>
+
+  </table>
 
 </div>
 
@@ -885,20 +832,20 @@ id="recentBody">
 
 
 
-<!-- ================= STATUS ================= -->
+<!-- STATUS -->
 
 <div
-class="status"
-id="status">
-
+  class="status"
+  id="status">
 </div>
 
 
 
 <script>
 
+
 /* =====================================================
-   URL API APPS SCRIPT
+   URL APPS SCRIPT
 ===================================================== */
 
 const API_URL =
@@ -926,321 +873,301 @@ let lastScanTime = 0;
 
 function updateClock(){
 
-const now =
-new Date();
+  const now = new Date();
+
+  document.getElementById(
+    "clockTime"
+  ).textContent =
+    now.toLocaleTimeString(
+      "id-ID",
+      {
+        hour12:false
+      }
+    );
 
 
-document.getElementById(
-"clockTime"
-).textContent =
-now.toLocaleTimeString(
-"id-ID",
-{
-hour12:false
-});
-
-
-document.getElementById(
-"clockDate"
-).textContent =
-now.toLocaleDateString(
-"id-ID",
-{
-weekday:"long",
-day:"numeric",
-month:"long",
-year:"numeric"
-);
-
-}
-
-
-/* =====================================================
-   LOAD HALAMAN
-===================================================== */
-
-window.addEventListener(
-"load",
-function(){
-
-updateClock();
-
-setInterval(
-updateClock,
-1000
-);
-
-
-/*
- * Ambil jumlah kunjungan
- * ketika halaman dibuka
- */
-
-loadDashboard();
-
-
-/*
- * Refresh setiap 10 detik
- */
-
-setInterval(
-loadDashboard,
-10000
-);
+  document.getElementById(
+    "clockDate"
+  ).textContent =
+    now.toLocaleDateString(
+      "id-ID",
+      {
+        weekday:"long",
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+      }
+    );
 
 }
-);
 
 
 /* =====================================================
    TES API
 ===================================================== */
 
-function tesAPI() {
+function tesAPI(){
 
-  const box = document.getElementById("apiBox");
+  const box =
+    document.getElementById("apiBox");
 
-  if (!box) {
-    alert("apiBox tidak ditemukan di Index.html");
-    return;
-  }
-
-  box.style.display = "block";
+  box.classList.add("show");
 
   box.textContent =
-    "⏳ Membuka API Perpustakaan...";
+    "⏳ Membuka API...";
 
-  // URL API
+
   const url =
-    API_URL + "?action=test&t=" + Date.now();
+    API_URL +
+    "?action=test&t=" +
+    Date.now();
 
-  console.log("URL API:", url);
 
-  // Buka API langsung
-  window.open(url, "_blank");
+  console.log(
+    "URL API:",
+    url
+  );
+
+
+  window.open(
+    url,
+    "_blank"
+  );
+
 
   box.textContent =
     "✓ API dibuka di tab baru. Periksa tab tersebut.";
+
 }
 
+
 /* =====================================================
-   MULAI SCANNER
+   START SCANNER
 ===================================================== */
 
 async function startScanner(){
 
-if(scannerRunning){
+  if(scannerRunning){
 
-return;
+    return;
 
-}
+  }
 
 
-if(
-typeof Html5Qrcode ===
-"undefined"
-){
+  if(
+    typeof Html5Qrcode ===
+    "undefined"
+  ){
 
-showStatus(
-"Library QR Scanner belum dimuat.",
-true
-);
+    showStatus(
+      "Library QR Scanner belum dimuat.",
+      true
+    );
 
-return;
+    return;
 
-}
+  }
 
 
-try{
+  try{
 
 
-/*
- * Pastikan browser mendukung kamera
- */
+    if(
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ){
 
-if(
-!navigator.mediaDevices ||
-!navigator.mediaDevices.getUserMedia
-){
+      throw new Error(
+        "Browser tidak mendukung kamera."
+      );
 
-throw new Error(
-"Browser tidak mendukung kamera."
-);
+    }
 
-}
 
+    /* IZIN KAMERA */
 
-/*
- * Minta izin kamera
- */
+    const stream =
+      await navigator
+        .mediaDevices
+        .getUserMedia({
+          video:true
+        });
 
-const stream =
-await navigator
-.mediaDevices
-.getUserMedia({
-video:true
-});
 
+    stream
+      .getTracks()
+      .forEach(
+        function(track){
 
-stream
-.getTracks()
-.forEach(
-function(track){
-track.stop();
-}
-);
+          track.stop();
 
+        }
+      );
 
-/*
- * Hapus scanner lama
- */
 
-if(qrScanner){
+    if(qrScanner){
 
-try{
+      try{
 
-await qrScanner.clear();
+        await qrScanner.clear();
 
-}
-catch(e){}
+      }catch(e){}
 
-}
+    }
 
 
-/*
- * Buat scanner
- */
+    qrScanner =
+      new Html5Qrcode(
+        "reader"
+      );
 
-qrScanner =
-new Html5Qrcode(
-"reader"
-);
 
+    const cameras =
+      await Html5Qrcode
+        .getCameras();
 
-/*
- * Ambil daftar kamera
- */
 
-const cameras =
-await Html5Qrcode
-.getCameras();
+    if(
+      !cameras ||
+      cameras.length === 0
+    ){
 
+      throw new Error(
+        "Kamera tidak ditemukan."
+      );
 
-if(
-!cameras ||
-cameras.length === 0
-){
+    }
 
-throw new Error(
-"Kamera tidak ditemukan."
-);
 
-}
+    /* PILIH KAMERA */
 
+    let cameraId =
+      cameras[0].id;
 
-/*
- * Pilih kamera
- *
- * Untuk PC biasanya kamera
- * pertama adalah webcam.
- */
 
-const cameraId =
-cameras[0].id;
+    /*
+     * Jika ada kamera belakang,
+     * gunakan kamera tersebut.
+     */
 
+    for(
+      let i = 0;
+      i < cameras.length;
+      i++
+    ){
 
-const config = {
+      const label =
+        String(
+          cameras[i].label ||
+          ""
+        ).toLowerCase();
 
-fps:10,
 
-qrbox:{
-width:280,
-height:280
-},
+      if(
+        label.includes("back") ||
+        label.includes("rear") ||
+        label.includes("environment")
+      ){
 
-aspectRatio:1.0
+        cameraId =
+          cameras[i].id;
 
-};
+        break;
 
+      }
 
-await qrScanner.start(
+    }
 
-cameraId,
 
-config,
+    const config = {
 
-onScanSuccess,
+      fps:10,
 
-onScanFailure
+      qrbox:{
+        width:280,
+        height:280
+      },
 
-);
+      aspectRatio:1.0
 
+    };
 
-scannerRunning =
-true;
 
+    await qrScanner.start(
 
-showStatus(
-"✓ Kamera berhasil diaktifkan",
-false
-);
+      cameraId,
 
-}
-catch(error){
+      config,
 
-console.error(
-"ERROR KAMERA:",
-error
-);
+      onScanSuccess,
 
+      onScanFailure
 
-let pesan =
-"Kamera gagal dibuka.";
+    );
 
 
-if(
-error.name ===
-"NotAllowedError"
-){
+    scannerRunning =
+      true;
 
-pesan =
-"Izin kamera ditolak. Izinkan kamera di browser.";
 
-}
-else if(
-error.name ===
-"NotFoundError"
-){
+    showStatus(
+      "✓ Kamera berhasil diaktifkan",
+      false
+    );
 
-pesan =
-"Kamera tidak ditemukan.";
 
-}
-else if(
-error.name ===
-"NotReadableError"
-){
+  }
+  catch(error){
 
-pesan =
-"Kamera sedang digunakan aplikasi lain.";
+    console.error(
+      "ERROR KAMERA:",
+      error
+    );
 
-}
-else if(
-error.message
-){
 
-pesan =
-error.message;
+    let pesan =
+      "Kamera gagal dibuka.";
 
-}
 
+    if(
+      error.name ===
+      "NotAllowedError"
+    ){
 
-showStatus(
-pesan,
-true
-);
+      pesan =
+        "Izin kamera ditolak. Izinkan kamera di browser.";
 
-}
+    }
+
+
+    else if(
+      error.name ===
+      "NotFoundError"
+    ){
+
+      pesan =
+        "Kamera tidak ditemukan.";
+
+    }
+
+
+    else if(
+      error.name ===
+      "NotReadableError"
+    ){
+
+      pesan =
+        "Kamera sedang digunakan aplikasi lain.";
+
+    }
+
+
+    showStatus(
+      pesan,
+      true
+    );
+
+  }
 
 }
 
@@ -1250,271 +1177,263 @@ true
 ===================================================== */
 
 function onScanSuccess(
-decodedText,
-decodedResult
+  decodedText,
+  decodedResult
 ){
 
-const code =
-String(
-decodedText || ""
-).trim();
+  const code =
+    String(
+      decodedText || ""
+    ).trim();
 
 
-if(!code){
+  if(!code){
 
-return;
+    return;
 
-}
-
-
-const now =
-Date.now();
+  }
 
 
-/*
- * Cegah QR sama terbaca
- * berulang kali dalam 5 detik
- */
-
-if(
-code === lastScannedCode &&
-now - lastScanTime < 5000
-){
-
-return;
-
-}
+  const now =
+    Date.now();
 
 
-if(processingScan){
+  if(
+    code === lastScannedCode &&
+    now - lastScanTime < 5000
+  ){
 
-return;
+    return;
 
-}
-
-
-lastScannedCode =
-code;
-
-lastScanTime =
-now;
-
-processingScan =
-true;
+  }
 
 
-showStatus(
-"🔍 QR terbaca. Mengambil data siswa...",
-false
-);
+  if(processingScan){
+
+    return;
+
+  }
 
 
-/*
- * Hentikan kamera
- * sementara
- */
-
-stopScanner();
+  lastScannedCode =
+    code;
 
 
-/*
- * Kirim ke Apps Script
- */
+  lastScanTime =
+    now;
 
-kirimQR(
-code
-);
+
+  processingScan =
+    true;
+
+
+  showStatus(
+    "🔍 QR terbaca...",
+    false
+  );
+
+
+  stopScanner();
+
+
+  kirimQR(
+    code
+  );
 
 }
 
 
 /* =====================================================
-   KIRIM QR KE APPS SCRIPT
+   KIRIM QR
 ===================================================== */
 
 async function kirimQR(
-code
+  code
 ){
 
-try{
+  try{
+
+    /*
+     * MENGGUNAKAN GET
+     * agar cocok dengan doGet()
+     */
+
+    const url =
+      API_URL +
+      "?action=processScan" +
+      "&code=" +
+      encodeURIComponent(code) +
+      "&t=" +
+      Date.now();
 
 
-/*
- * Gunakan GET.
- *
- * Ini lebih aman untuk GitHub Pages
- * karena tidak terkena masalah CORS
- * POST.
- */
-
-const url =
-API_URL +
-"?action=processScan&code=" +
-encodeURIComponent(code);
+    console.log(
+      "SCAN URL:",
+      url
+    );
 
 
-const response =
-await fetch(
-url,
-{
-method:"GET",
-cache:"no-store"
-}
-);
+    const response =
+      await fetch(
+        url,
+        {
+          method:"GET",
+          cache:"no-cache"
+        }
+      );
 
 
-if(!response.ok){
-
-throw new Error(
-"HTTP " +
-response.status
-);
-
-}
+    const text =
+      await response.text();
 
 
-const text =
-await response.text();
+    console.log(
+      "RESPON SCAN:",
+      text
+    );
 
 
-console.log(
-"RESPON SCAN:",
-text
-);
+    if(!response.ok){
+
+      throw new Error(
+        "HTTP " +
+        response.status
+      );
+
+    }
 
 
-const result =
-JSON.parse(text);
+    const result =
+      JSON.parse(
+        text
+      );
 
 
-processingScan =
-false;
+    processingScan =
+      false;
 
 
-if(
-!result ||
-!result.success
-){
+    if(
+      !result ||
+      !result.success
+    ){
 
-showStatus(
-"✕ " +
-(
-result &&
-result.message
-?
-result.message
-:
-"Data siswa tidak ditemukan."
-),
-true
-);
-
-
-speak(
-"Data siswa tidak ditemukan"
-);
+      showStatus(
+        "✕ " +
+        (
+          result &&
+          result.message
+          ?
+          result.message
+          :
+          "Data siswa tidak ditemukan."
+        ),
+        true
+      );
 
 
-setTimeout(
-function(){
-
-startScanner();
-
-},
-2000
-);
+      speak(
+        "Data siswa tidak ditemukan"
+      );
 
 
-return;
+      setTimeout(
+        function(){
 
-}
+          startScanner();
 
-
-/*
- * Tampilkan siswa
- */
-
-showStudent(
-result
-);
+        },
+        2000
+      );
 
 
-showStatus(
-"✓ " +
-result.student.nama +
-" berhasil dicatat",
-false
-);
+      return;
+
+    }
 
 
-speak(
-"Selamat datang " +
-result.student.nama
-);
+    /* TAMPILKAN SISWA */
+
+    showStudent(
+      result
+    );
 
 
-/*
- * Refresh dashboard
- * langsung setelah scan
- */
-
-loadDashboard();
-
-
-/*
- * Tampilkan data siswa 5 detik
- */
-
-setTimeout(
-function(){
-
-hideStudent();
-
-lastScannedCode =
-"";
+    showStatus(
+      "✓ " +
+      result.student.nama +
+      " berhasil dicatat",
+      false
+    );
 
 
-startScanner();
-
-},
-5000
-);
-
-}
-catch(error){
-
-processingScan =
-false;
+    speak(
+      "Selamat datang " +
+      result.student.nama
+    );
 
 
-console.error(
-"ERROR SCAN:",
-error
-);
+    /*
+     * UPDATE DASHBOARD
+     */
+
+    loadDashboard();
 
 
-showStatus(
-"Gagal terhubung ke server.",
-true
-);
+    /*
+     * TAMPILKAN 5 DETIK
+     */
+
+    setTimeout(
+      function(){
+
+        hideStudent();
+
+        lastScannedCode =
+          "";
+
+        startScanner();
+
+      },
+      5000
+    );
 
 
-alert(
-"GAGAL TERHUBUNG KE SERVER\n\n" +
-error.message
-);
+  }
+  catch(error){
+
+    processingScan =
+      false;
 
 
-setTimeout(
-function(){
+    console.error(
+      "ERROR SCAN:",
+      error
+    );
 
-startScanner();
 
-},
-2000
-);
+    showStatus(
+      "Gagal terhubung ke server.",
+      true
+    );
 
-}
+
+    alert(
+      "GAGAL TERHUBUNG KE SERVER\n\n" +
+      error.message
+    );
+
+
+    setTimeout(
+      function(){
+
+        startScanner();
+
+      },
+      2000
+    );
+
+  }
 
 }
 
@@ -1523,254 +1442,420 @@ startScanner();
    SCAN GAGAL
 ===================================================== */
 
-function onScanFailure(
-error
-){
+function onScanFailure(error){
 
-/*
- * Sengaja kosong.
- *
- * Scanner akan terus mencari QR.
- */
+  /*
+   * Kosong.
+   * Scanner terus mencari QR.
+   */
 
 }
 
 
 /* =====================================================
-   TAMPILKAN DATA SISWA
+   LOAD DASHBOARD
+===================================================== */
+
+async function loadDashboard(){
+
+  try{
+
+    const url =
+      API_URL +
+      "?action=getDashboard&t=" +
+      Date.now();
+
+
+    console.log(
+      "DASHBOARD URL:",
+      url
+    );
+
+
+    const response =
+      await fetch(
+        url,
+        {
+          method:"GET",
+          cache:"no-cache"
+        }
+      );
+
+
+    const text =
+      await response.text();
+
+
+    console.log(
+      "RESPON DASHBOARD:",
+      text
+    );
+
+
+    if(!response.ok){
+
+      throw new Error(
+        "HTTP " +
+        response.status
+      );
+
+    }
+
+
+    const result =
+      JSON.parse(
+        text
+      );
+
+
+    if(
+      !result ||
+      !result.success
+    ){
+
+      return;
+
+    }
+
+
+    const statistik =
+      result.statistics || {};
+
+
+    document.getElementById(
+      "totalToday"
+    ).textContent =
+      Number(
+        statistik.total || 0
+      );
+
+
+    document.getElementById(
+      "uniqueToday"
+    ).textContent =
+      Number(
+        statistik.unique || 0
+      );
+
+
+    document.getElementById(
+      "classToday"
+    ).textContent =
+      Number(
+        statistik.kelas || 0
+      );
+
+
+    /* KUNJUNGAN TERBARU */
+
+    const tbody =
+      document.getElementById(
+        "recentBody"
+      );
+
+
+    tbody.innerHTML =
+      "";
+
+
+    const recent =
+      result.recent || [];
+
+
+    if(recent.length === 0){
+
+      tbody.innerHTML =
+
+        '<tr>' +
+
+        '<td colspan="4" ' +
+        'style="text-align:center;color:#64748b;">' +
+
+        'Belum ada kunjungan hari ini' +
+
+        '</td>' +
+
+        '</tr>';
+
+      return;
+
+    }
+
+
+    recent.forEach(
+      function(item){
+
+        const tr =
+          document.createElement(
+            "tr"
+          );
+
+
+        tr.innerHTML =
+
+          "<td>" +
+          escapeHTML(
+            item.jam
+          ) +
+          "</td>" +
+
+          "<td>" +
+          escapeHTML(
+            item.nama
+          ) +
+          "</td>" +
+
+          "<td>" +
+          escapeHTML(
+            item.kelas
+          ) +
+          "</td>" +
+
+          "<td>" +
+          escapeHTML(
+            item.nisn
+          ) +
+          "</td>";
+
+
+        tbody.appendChild(
+          tr
+        );
+
+      }
+    );
+
+
+  }
+  catch(error){
+
+    console.error(
+      "DASHBOARD ERROR:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   TAMPILKAN SISWA
 ===================================================== */
 
 function showStudent(
-result
+  result
 ){
 
-if(
-!result ||
-!result.student
-){
+  if(
+    !result ||
+    !result.student
+  ){
 
-return;
+    return;
 
-}
-
-
-const student =
-result.student;
+  }
 
 
-document.getElementById(
-"studentName"
-).textContent =
-student.nama ||
-"-";
+  const student =
+    result.student;
 
 
-document.getElementById(
-"studentNisn"
-).textContent =
-student.nisn ||
-"-";
+  document.getElementById(
+    "studentName"
+  ).textContent =
+    student.nama ||
+    "-";
 
 
-document.getElementById(
-"studentClass"
-).textContent =
-student.kelas ||
-"-";
+  document.getElementById(
+    "studentNisn"
+  ).textContent =
+    student.nisn ||
+    "-";
 
 
-document.getElementById(
-"studentJK"
-).textContent =
-student.jk ||
-"-";
+  document.getElementById(
+    "studentClass"
+  ).textContent =
+    student.kelas ||
+    "-";
 
 
-document.getElementById(
-"visitDate"
-).textContent =
-result.tanggal ||
-"-";
+  document.getElementById(
+    "studentJK"
+  ).textContent =
+    student.jk ||
+    "-";
 
 
-document.getElementById(
-"visitTime"
-).textContent =
-result.jam ||
-"-";
+  document.getElementById(
+    "visitDate"
+  ).textContent =
+    result.tanggal ||
+    "-";
 
 
-document.getElementById(
-"visitTotal"
-).textContent =
-Number(
-result.totalKunjungan || 0
-);
+  document.getElementById(
+    "visitTime"
+  ).textContent =
+    result.jam ||
+    "-";
 
 
-/* ================= FOTO ================= */
-
-const photo =
-document.getElementById(
-"photoContainer"
-);
-
-
-photo.innerHTML =
-'<div class="no-photo">👤</div>';
+  document.getElementById(
+    "visitTotal"
+  ).textContent =
+    Number(
+      result.totalKunjungan || 0
+    );
 
 
-if(student.foto){
+  /* FOTO */
 
-const photoUrl =
-convertPhotoUrl(
-student.foto
-);
-
-
-if(photoUrl){
-
-const img =
-document.createElement(
-"img"
-);
+  const photo =
+    document.getElementById(
+      "photoContainer"
+    );
 
 
-img.src =
-photoUrl;
+  photo.innerHTML =
+    '<div class="no-photo">👤</div>';
 
 
-img.alt =
-student.nama ||
-"Foto siswa";
+  if(student.foto){
+
+    const photoUrl =
+      convertPhotoUrl(
+        student.foto
+      );
 
 
-img.onload =
-function(){
+    if(photoUrl){
 
-photo.innerHTML =
-"";
-
-photo.appendChild(
-img
-);
-
-};
+      const img =
+        document.createElement(
+          "img"
+        );
 
 
-img.onerror =
-function(){
-
-photo.innerHTML =
-'<div class="no-photo">👤</div>';
-
-};
-
-}
-
-}
+      img.src =
+        photoUrl;
 
 
-/*
- * Tampilkan kartu
- */
+      img.alt =
+        student.nama ||
+        "Foto siswa";
 
-document.getElementById(
-"studentCard"
-)
-.classList
-.add(
-"show"
-);
+
+      img.onload =
+        function(){
+
+          photo.innerHTML =
+            "";
+
+          photo.appendChild(
+            img
+          );
+
+        };
+
+
+      img.onerror =
+        function(){
+
+          photo.innerHTML =
+            '<div class="no-photo">👤</div>';
+
+        };
+
+    }
+
+  }
+
+
+  document.getElementById(
+    "studentCard"
+  )
+  .classList
+  .add(
+    "show"
+  );
 
 }
 
 
 /* =====================================================
-   KONVERSI FOTO GOOGLE DRIVE
+   FOTO GOOGLE DRIVE
 ===================================================== */
 
 function convertPhotoUrl(
-url
+  url
 ){
 
-url =
-String(
-url || ""
-).trim();
+  url =
+    String(
+      url || ""
+    ).trim();
 
 
-if(!url){
+  if(!url){
 
-return "";
+    return "";
 
-}
-
-
-/*
- * Format:
- * /file/d/ID/view
- */
-
-let match =
-url.match(
-/\/d\/([a-zA-Z0-9_-]+)/
-);
+  }
 
 
-if(match){
-
-return (
-"https://drive.google.com/thumbnail?id=" +
-match[1] +
-"&sz=w600"
-);
-
-}
+  let match =
+    url.match(
+      /\/d\/([a-zA-Z0-9_-]+)/
+    );
 
 
-/*
- * Format:
- * open?id=ID
- */
+  if(match){
 
-match =
-url.match(
-/[?&]id=([a-zA-Z0-9_-]+)/
-);
+    return (
+      "https://drive.google.com/thumbnail?id=" +
+      match[1] +
+      "&sz=w600"
+    );
 
-
-if(match){
-
-return (
-"https://drive.google.com/thumbnail?id=" +
-match[1] +
-"&sz=w600"
-);
-
-}
+  }
 
 
-/*
- * Jika langsung FILE ID
- */
-
-if(
-/^[a-zA-Z0-9_-]{20,}$/.test(
-url
-)
-){
-
-return (
-"https://drive.google.com/thumbnail?id=" +
-url +
-"&sz=w600"
-);
-
-}
+  match =
+    url.match(
+      /[?&]id=([a-zA-Z0-9_-]+)/
+    );
 
 
-return url;
+  if(match){
+
+    return (
+      "https://drive.google.com/thumbnail?id=" +
+      match[1] +
+      "&sz=w600"
+    );
+
+  }
+
+
+  if(
+    /^[a-zA-Z0-9_-]{20,}$/.test(
+      url
+    )
+  ){
+
+    return (
+      "https://drive.google.com/thumbnail?id=" +
+      url +
+      "&sz=w600"
+    );
+
+  }
+
+
+  return url;
 
 }
 
@@ -1781,13 +1866,13 @@ return url;
 
 function hideStudent(){
 
-document.getElementById(
-"studentCard"
-)
-.classList
-.remove(
-"show"
-);
+  document.getElementById(
+    "studentCard"
+  )
+  .classList
+  .remove(
+    "show"
+  );
 
 }
 
@@ -1798,301 +1883,38 @@ document.getElementById(
 
 async function stopScanner(){
 
-if(
-qrScanner &&
-scannerRunning
-){
+  if(
+    qrScanner &&
+    scannerRunning
+  ){
 
-try{
+    try{
 
-await qrScanner.stop();
+      await qrScanner.stop();
 
-}
-catch(error){
+    }
+    catch(error){
 
-console.error(
-"Stop scanner:",
-error
-);
+      console.error(
+        "STOP CAMERA:",
+        error
+      );
 
-}
+    }
 
 
-try{
+    try{
 
-await qrScanner.clear();
+      await qrScanner.clear();
 
-}
-catch(error){}
+    }
+    catch(error){}
 
 
-scannerRunning =
-false;
+    scannerRunning =
+      false;
 
-}
-
-}
-
-
-/* =====================================================
-   DASHBOARD
-===================================================== */
-
-async function loadDashboard(){
-
-try{
-
-
-/*
- * PENTING:
- *
- * Menggunakan GET:
- *
- * /exec?action=getDashboard
- *
- * Bukan POST.
- */
-
-const url =
-API_URL +
-"?action=getDashboard";
-
-
-const response =
-await fetch(
-url,
-{
-method:"GET",
-cache:"no-store"
-}
-);
-
-
-if(!response.ok){
-
-throw new Error(
-"HTTP " +
-response.status
-);
-
-}
-
-
-const text =
-await response.text();
-
-
-console.log(
-"RESPON DASHBOARD:",
-text
-);
-
-
-const data =
-JSON.parse(text);
-
-
-if(
-!data ||
-!data.success
-){
-
-throw new Error(
-data.message ||
-"Dashboard gagal dimuat."
-);
-
-}
-
-
-/*
- * ===============================
- * JUMLAH KUNJUNGAN HARI INI
- * ===============================
- */
-
-document.getElementById(
-"totalToday"
-).textContent =
-Number(
-data.statistics &&
-data.statistics.total
-?
-data.statistics.total
-:
-0
-);
-
-
-/*
- * ===============================
- * SISWA UNIK HARI INI
- * ===============================
- */
-
-document.getElementById(
-"uniqueToday"
-).textContent =
-Number(
-data.statistics &&
-data.statistics.unique
-?
-data.statistics.unique
-:
-0
-);
-
-
-/*
- * ===============================
- * KELAS HARI INI
- * ===============================
- */
-
-document.getElementById(
-"classToday"
-).textContent =
-Number(
-data.statistics &&
-data.statistics.kelas
-?
-data.statistics.kelas
-:
-0
-);
-
-
-/*
- * ===============================
- * KUNJUNGAN TERBARU
- * ===============================
- */
-
-const tbody =
-document.getElementById(
-"recentBody"
-);
-
-
-tbody.innerHTML =
-"";
-
-
-if(
-data.recent &&
-data.recent.length > 0
-){
-
-data.recent.forEach(
-function(item){
-
-const tr =
-document.createElement(
-"tr"
-);
-
-
-tr.innerHTML =
-
-"<td>" +
-escapeHTML(
-item.jam || "-"
-) +
-"</td>" +
-
-"<td>" +
-escapeHTML(
-item.nama || "-"
-) +
-"</td>" +
-
-"<td>" +
-escapeHTML(
-item.kelas || "-"
-) +
-"</td>" +
-
-"<td>" +
-escapeHTML(
-item.nisn || "-"
-) +
-"</td>";
-
-
-tbody.appendChild(
-tr
-);
-
-}
-);
-
-}
-else{
-
-tbody.innerHTML =
-
-'<tr>' +
-
-'<td colspan="4" ' +
-'style="text-align:center;">' +
-
-"Belum ada kunjungan hari ini" +
-
-"</td>" +
-
-"</tr>";
-
-}
-
-}
-catch(error){
-
-console.error(
-"Dashboard:",
-error
-);
-
-/*
- * Jangan tampilkan
- * error popup setiap 10 detik.
- */
-
-}
-
-}
-
-
-/* =====================================================
-   AMANKAN DATA TABEL
-===================================================== */
-
-function escapeHTML(
-value
-){
-
-return String(
-value || ""
-)
-.replace(
-/&/g,
-"&amp;"
-)
-.replace(
-/</g,
-"&lt;"
-)
-.replace(
-/>/g,
-"&gt;"
-)
-.replace(
-/"/g,
-"&quot;"
-)
-.replace(
-/'/g,
-"&#039;"
-);
+  }
 
 }
 
@@ -2102,53 +1924,53 @@ value || ""
 ===================================================== */
 
 function speak(
-text
+  text
 ){
 
-if(
-!("speechSynthesis" in window)
-){
+  if(
+    !("speechSynthesis" in window)
+  ){
 
-return;
+    return;
 
-}
-
-
-try{
-
-window.speechSynthesis.cancel();
+  }
 
 
-const speech =
-new SpeechSynthesisUtterance(
-text
-);
+  try{
+
+    window.speechSynthesis.cancel();
 
 
-speech.lang =
-"id-ID";
+    const speech =
+      new SpeechSynthesisUtterance(
+        text
+      );
 
 
-speech.rate =
-0.9;
+    speech.lang =
+      "id-ID";
 
 
-speech.volume =
-1;
+    speech.rate =
+      0.9;
 
 
-window.speechSynthesis.speak(
-speech
-);
+    speech.volume =
+      1;
 
-}
-catch(error){
 
-console.log(
-error
-);
+    window.speechSynthesis.speak(
+      speech
+    );
 
-}
+  }
+  catch(error){
+
+    console.log(
+      error
+    );
+
+  }
 
 }
 
@@ -2159,28 +1981,28 @@ error
 
 function toggleFullscreen(){
 
-if(
-!document.fullscreenElement
-){
+  if(
+    !document.fullscreenElement
+  ){
 
-document.documentElement
-.requestFullscreen()
-.catch(
-function(error){
+    document.documentElement
+      .requestFullscreen()
+      .catch(
+        function(error){
 
-console.log(
-error
-);
+          console.log(
+            error
+          );
 
-}
-);
+        }
+      );
 
-}
-else{
+  }
+  else{
 
-document.exitFullscreen();
+    document.exitFullscreen();
 
-}
+  }
 
 }
 
@@ -2190,53 +2012,120 @@ document.exitFullscreen();
 ===================================================== */
 
 function showStatus(
-message,
-error
+  message,
+  error
 ){
 
-const element =
-document.getElementById(
-"status"
-);
+  const element =
+    document.getElementById(
+      "status"
+    );
 
 
-element.textContent =
-message;
+  element.textContent =
+    message;
 
 
-element.classList.add(
-"show"
-);
+  element.classList.add(
+    "show"
+  );
 
 
-if(error){
+  if(error){
 
-element.classList.add(
-"error"
-);
+    element.classList.add(
+      "error"
+    );
+
+  }
+  else{
+
+    element.classList.remove(
+      "error"
+    );
+
+  }
+
+
+  setTimeout(
+    function(){
+
+      element.classList.remove(
+        "show"
+      );
+
+    },
+    4000
+  );
 
 }
-else{
 
-element.classList.remove(
-"error"
-);
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(
+  value
+){
+
+  return String(
+    value || ""
+  )
+  .replace(
+    /&/g,
+    "&amp;"
+  )
+  .replace(
+    /</g,
+    "&lt;"
+  )
+  .replace(
+    />/g,
+    "&gt;"
+  )
+  .replace(
+    /"/g,
+    "&quot;"
+  )
+  .replace(
+    /'/g,
+    "&#039;"
+  );
 
 }
 
 
-setTimeout(
-function(){
+/* =====================================================
+   SAAT HALAMAN DIBUKA
+===================================================== */
 
-element.classList.remove(
-"show"
+document.addEventListener(
+  "DOMContentLoaded",
+  function(){
+
+    updateClock();
+
+    setInterval(
+      updateClock,
+      1000
+    );
+
+
+    /*
+     * Ambil jumlah kunjungan
+     * setiap 10 detik
+     */
+
+    loadDashboard();
+
+    setInterval(
+      loadDashboard,
+      10000
+    );
+
+  }
 );
-
-},
-4000
-);
-
-}
 
 </script>
 
