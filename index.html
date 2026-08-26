@@ -350,13 +350,90 @@ const API_URL =
 
 
 /* =====================================================
+   SUARA SELAMAT DATANG
+===================================================== */
+
+function suaraSelamatDatang(nama, jumlah){
+
+  if(!("speechSynthesis" in window)){
+
+    console.warn(
+      "Browser tidak mendukung suara."
+    );
+
+    return;
+
+  }
+
+  try{
+
+    window.speechSynthesis.cancel();
+
+    const teks =
+      "Selamat datang " +
+      nama +
+      ". " +
+      "Kunjungan Anda yang ke " +
+      jumlah +
+      ".";
+
+    const ucapan =
+      new SpeechSynthesisUtterance(
+        teks
+      );
+
+    ucapan.lang =
+      "id-ID";
+
+    ucapan.rate =
+      0.9;
+
+    ucapan.pitch =
+      1;
+
+    ucapan.volume =
+      1;
+
+    /*
+     * Tunggu sebentar agar
+     * suara browser tidak bertabrakan
+     * dengan proses kamera.
+     */
+
+    setTimeout(
+      function(){
+
+        window.speechSynthesis.speak(
+          ucapan
+        );
+
+      },
+      200
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "SUARA ERROR:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =====================================================
    TES API
 ===================================================== */
 
 async function tesAPI(){
 
   const status =
-    document.getElementById("statusAPI");
+    document.getElementById(
+      "statusAPI"
+    );
 
   status.innerHTML =
     "⏳ Menghubungkan ke server...";
@@ -365,7 +442,8 @@ async function tesAPI(){
 
     const response =
       await fetch(
-        API_URL + "?action=test&time=" +
+        API_URL +
+        "?action=test&time=" +
         Date.now(),
         {
           method:"GET",
@@ -376,7 +454,8 @@ async function tesAPI(){
     if(!response.ok){
 
       throw new Error(
-        "HTTP " + response.status
+        "HTTP " +
+        response.status
       );
 
     }
@@ -403,7 +482,10 @@ async function tesAPI(){
 
       status.innerHTML =
         "🔴 API ERROR<br>" +
-        (data.message || "Error");
+        (
+          data.message ||
+          "Error"
+        );
 
     }
 
@@ -446,7 +528,8 @@ async function loadDashboard(){
     if(!response.ok){
 
       throw new Error(
-        "HTTP " + response.status
+        "HTTP " +
+        response.status
       );
 
     }
@@ -469,6 +552,11 @@ async function loadDashboard(){
 
     }
 
+
+    /* =========================
+       TOTAL
+    ========================= */
+
     document.getElementById(
       "totalHariIni"
     ).innerText =
@@ -476,12 +564,22 @@ async function loadDashboard(){
         data.statistics.total || 0
       );
 
+
+    /* =========================
+       SISWA UNIK
+    ========================= */
+
     document.getElementById(
       "siswaUnik"
     ).innerText =
       Number(
         data.statistics.unique || 0
       );
+
+
+    /* =========================
+       JUMLAH KELAS
+    ========================= */
 
     document.getElementById(
       "jumlahKelas"
@@ -491,12 +589,17 @@ async function loadDashboard(){
       );
 
 
+    /* =========================
+       DATA TERBARU
+    ========================= */
+
     const tbody =
       document.getElementById(
         "recentData"
       );
 
-    tbody.innerHTML = "";
+    tbody.innerHTML =
+      "";
 
 
     if(
@@ -567,7 +670,9 @@ async function loadDashboard(){
 async function prosesScan(code){
 
   code =
-    String(code || "").trim();
+    String(
+      code || ""
+    ).trim();
 
   if(!code){
 
@@ -629,13 +734,29 @@ async function prosesScan(code){
     );
 
 
+    /* =========================
+       QR TIDAK TERDAFTAR
+    ========================= */
+
     if(!data.success){
 
       document.getElementById(
         "hasil"
       ).innerText =
         "❌ " +
-        (data.message || "QR tidak terdaftar.");
+        (
+          data.message ||
+          "QR tidak terdaftar."
+        );
+
+      /*
+       * Suara error
+       */
+
+      suaraError(
+        data.message ||
+        "QR Code tidak terdaftar."
+      );
 
       return;
 
@@ -646,25 +767,63 @@ async function prosesScan(code){
        DATA SISWA
     ========================= */
 
-    document.getElementById(
-      "nama"
-    ).innerText =
-      data.student.nama || "-";
+    const nama =
+      data.student &&
+      data.student.nama
+      ?
+      data.student.nama
+      :
+      "-";
 
 
-    document.getElementById(
-      "kelas"
-    ).innerText =
-      data.student.kelas || "-";
+    const kelas =
+      data.student &&
+      data.student.kelas
+      ?
+      data.student.kelas
+      :
+      "-";
 
 
-    document.getElementById(
-      "jumlah"
-    ).innerText =
+    const jumlah =
       Number(
         data.totalKunjungan || 0
       );
 
+
+    /* =========================
+       TAMPILKAN NAMA
+    ========================= */
+
+    document.getElementById(
+      "nama"
+    ).innerText =
+      nama;
+
+
+    /* =========================
+       TAMPILKAN KELAS
+    ========================= */
+
+    document.getElementById(
+      "kelas"
+    ).innerText =
+      kelas;
+
+
+    /* =========================
+       TAMPILKAN JUMLAH
+    ========================= */
+
+    document.getElementById(
+      "jumlah"
+    ).innerText =
+      jumlah;
+
+
+    /* =========================
+       STATUS
+    ========================= */
 
     document.getElementById(
       "hasil"
@@ -675,6 +834,19 @@ async function prosesScan(code){
       data.tanggal +
       " " +
       data.jam;
+
+
+    /* =================================================
+       🔊 SUARA SELAMAT DATANG
+       
+       DILETAKKAN SETELAH DATA SISWA
+       BERHASIL DITAMPILKAN
+    ================================================= */
+
+    suaraSelamatDatang(
+      nama,
+      jumlah
+    );
 
 
     /* =========================
@@ -702,6 +874,58 @@ async function prosesScan(code){
 
 
 /* =====================================================
+   SUARA ERROR
+===================================================== */
+
+function suaraError(pesan){
+
+  if(
+    !("speechSynthesis" in window)
+  ){
+
+    return;
+
+  }
+
+  try{
+
+    window.speechSynthesis.cancel();
+
+    const ucapan =
+      new SpeechSynthesisUtterance(
+        pesan
+      );
+
+    ucapan.lang =
+      "id-ID";
+
+    ucapan.rate =
+      0.9;
+
+    ucapan.pitch =
+      1;
+
+    ucapan.volume =
+      1;
+
+    window.speechSynthesis.speak(
+      ucapan
+    );
+
+  }
+  catch(error){
+
+    console.error(
+      "SUARA ERROR:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =====================================================
    CAMERA
 ===================================================== */
 
@@ -719,6 +943,44 @@ let scanning =
 async function mulaiScanner(){
 
   try{
+
+    if(
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ){
+
+      throw new Error(
+        "Browser tidak mendukung akses kamera."
+      );
+
+    }
+
+
+    /* =========================
+       MATIKAN STREAM LAMA
+    ========================= */
+
+    if(stream){
+
+      stream
+        .getTracks()
+        .forEach(
+          function(track){
+
+            track.stop();
+
+          }
+        );
+
+      stream =
+        null;
+
+    }
+
+
+    /* =========================
+       AKSES KAMERA
+    ========================= */
 
     stream =
       await navigator.mediaDevices
@@ -743,6 +1005,9 @@ async function mulaiScanner(){
       stream;
 
 
+    await video.play();
+
+
     document.getElementById(
       "hasil"
     ).innerText =
@@ -759,6 +1024,7 @@ async function mulaiScanner(){
   catch(error){
 
     console.error(
+      "KAMERA ERROR:",
       error
     );
 
@@ -794,7 +1060,9 @@ function mulaiBacaQR(){
 
   if(
     video.readyState <
-    2
+    2 ||
+    video.videoWidth === 0 ||
+    video.videoHeight === 0
   ){
 
     requestAnimationFrame(
@@ -840,48 +1108,67 @@ function mulaiBacaQR(){
     "function"
   ){
 
-    const imageData =
-      context.getImageData(
-        0,
-        0,
-        canvas.width,
-        canvas.height
+    try{
+
+      const imageData =
+        context.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+
+      const code =
+        jsQR(
+          imageData.data,
+          imageData.width,
+          imageData.height
+        );
+
+
+      if(code){
+
+        scanning =
+          false;
+
+
+        prosesScan(
+          code.data
+        );
+
+
+        /*
+         * Beri waktu agar
+         * suara dan hasil scan
+         * selesai sebelum scanner
+         * mencari QR berikutnya.
+         */
+
+        setTimeout(
+          function(){
+
+            scanning =
+              true;
+
+            mulaiBacaQR();
+
+          },
+          3000
+        );
+
+
+        return;
+
+      }
+
+    }
+    catch(error){
+
+      console.error(
+        "QR ERROR:",
+        error
       );
-
-
-    const code =
-      jsQR(
-        imageData.data,
-        imageData.width,
-        imageData.height
-      );
-
-
-    if(code){
-
-      scanning =
-        false;
-
-
-      prosesScan(
-        code.data
-      );
-
-
-      setTimeout(
-        function(){
-
-          scanning =
-            true;
-
-          mulaiBacaQR();
-
-        },
-        2500
-      );
-
-
-      return;
 
     }
 
@@ -906,6 +1193,7 @@ window.addEventListener(
     console.log(
       "Index.html aktif"
     );
+
 
     loadDashboard();
 
@@ -933,7 +1221,9 @@ setInterval(
      LIBRARY QR
 ===================================================== -->
 
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script
+src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js">
+</script>
 
 
 </body>
