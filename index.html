@@ -996,70 +996,31 @@ loadDashboard,
    TES API
 ===================================================== */
 
-async function tesAPI() {
+function tesAPI() {
 
   const box = document.getElementById("apiBox");
 
-  box.style.display = "block";
-  box.textContent = "⏳ Menguji koneksi API...";
-
-  try {
-
-    const url = API_URL + "?action=test";
-
-    const response = await fetch(url, {
-      method: "GET",
-      cache: "no-cache"
-    });
-
-    const text = await response.text();
-
-    console.log("RESPON API:", text);
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = JSON.parse(text);
-
-    if (data.success) {
-
-      box.textContent =
-        "✓ API BERHASIL TERHUBUNG — " +
-        data.message;
-
-      showStatus(
-        "✓ API berhasil terhubung",
-        false
-      );
-
-    } else {
-
-      box.textContent =
-        "✕ API gagal: " +
-        (data.message || "Tidak diketahui");
-
-      showStatus(
-        "API gagal",
-        true
-      );
-
-    }
-
-  } catch (error) {
-
-    console.error("TES API ERROR:", error);
-
-    box.textContent =
-      "✕ Failed to fetch";
-
-    showStatus(
-      "API tidak dapat diakses dari GitHub",
-      true
-    );
-
+  if (!box) {
+    alert("apiBox tidak ditemukan di Index.html");
+    return;
   }
 
+  box.style.display = "block";
+
+  box.textContent =
+    "⏳ Membuka API Perpustakaan...";
+
+  // URL API
+  const url =
+    API_URL + "?action=test&t=" + Date.now();
+
+  console.log("URL API:", url);
+
+  // Buka API langsung
+  window.open(url, "_blank");
+
+  box.textContent =
+    "✓ API dibuka di tab baru. Periksa tab tersebut.";
 }
 
 /* =====================================================
