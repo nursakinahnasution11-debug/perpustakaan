@@ -1,1 +1,777 @@
+<!DOCTYPE html>
+<html lang="id">
 
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Manajemen Kartu Perpustakaan</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eff6ff;
+  color:#1e293b;
+}
+
+.header{
+  background:linear-gradient(135deg,#1e3a8a,#2563eb);
+  color:white;
+  padding:22px;
+}
+
+.header h1{
+  margin:0;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:25px;
+}
+
+.toolbar{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+input{
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  flex:1;
+  min-width:250px;
+}
+
+button{
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn-load{
+  background:#2563eb;
+  color:white;
+}
+
+.btn-all{
+  background:#16a34a;
+  color:white;
+}
+
+.btn-print{
+  background:#7c3aed;
+  color:white;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+th{
+  background:#1e3a8a;
+  color:white;
+  padding:13px;
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid #e2e8f0;
+}
+
+.qr-ok{
+  color:#16a34a;
+  font-weight:bold;
+}
+
+.qr-no{
+  color:#dc2626;
+  font-weight:bold;
+}
+
+.btn-small{
+  padding:8px 12px;
+  font-size:13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>📚 Manajemen Kartu Perpustakaan</h1>
+
+<div>
+SMA NEGERI 1 SIMPANGEMPAT
+</div>
+
+</div>
+
+
+<div class="container">
+
+<div class="toolbar">
+
+<input
+id="search"
+placeholder="Cari NISN atau nama siswa..."
+onkeyup="filterSiswa()">
+
+<button
+class="btn-load"
+onclick="loadSiswa()">
+
+🔄 Muat Data
+
+</button>
+
+<button
+class="btn-all"
+onclick="generateSemua()">
+
+🔳 Generate Semua QR
+
+</button>
+
+</div>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>No</th>
+
+<th>NISN</th>
+
+<th>Nama</th>
+
+<th>Kelas</th>
+
+<th>QR</th>
+
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody id="dataSiswa">
+
+<tr>
+
+<td colspan="6"
+style="text-align:center">
+
+Memuat data...
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<script>
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbym2CvVVPbUnl659Fe3zi3k0uno4HWktClMq9LT6EB_V7w6ZsLzhJxuN-sPGcOxP2BA/exec";
+
+
+let semuaSiswa = [];
+
+
+/* =========================
+   LOAD DATA
+========================= */
+
+async function loadSiswa(){
+
+  const tbody =
+    document.getElementById(
+      "dataSiswa"
+    );
+
+  tbody.innerHTML =
+    `<tr>
+      <td colspan="6"
+      style="text-align:center">
+      ⏳ Mengambil Data_Siswa...
+      </td>
+    </tr>`;
+
+  try{
+
+    const response =
+      await fetch(
+        API_URL +
+        "?action=getManajemenKartu"
+      );
+
+    const data =
+      await response.json();
+
+    if(!data.success){
+
+      throw new Error(
+        data.message
+      );
+
+    }
+
+    semuaSiswa =
+      data.siswa || [];
+
+    tampilkanSiswa(
+      semuaSiswa
+    );
+
+  }
+  catch(error){
+
+    tbody.innerHTML =
+      `<tr>
+        <td colspan="6"
+        style="text-align:center;color:red">
+        ❌ ${error.message}
+        </td>
+      </tr>`;
+
+  }
+
+}
+
+
+/* =========================
+   TAMPIL DATA
+========================= */
+
+function tampilkanSiswa(data){
+
+  const tbody =
+    document.getElementById(
+      "dataSiswa"
+    );
+
+  tbody.innerHTML = "";
+
+  if(!data.length){
+
+    tbody.innerHTML =
+      `<tr>
+        <td colspan="6"
+        style="text-align:center">
+        Data siswa tidak ditemukan.
+        </td>
+      </tr>`;
+
+    return;
+  }
+
+  data.forEach(
+    function(siswa,index){
+
+      const tr =
+        document.createElement(
+          "tr"
+        );
+
+      tr.innerHTML = `
+
+        <td>${index + 1}</td>
+
+        <td>${siswa.nisn}</td>
+
+        <td>${siswa.nama}</td>
+
+        <td>${siswa.kelas}</td>
+
+        <td>
+
+          ${
+            siswa.sudahQR
+
+            ?
+
+            `<span class="qr-ok">
+              ✓ Ada
+             </span>`
+
+            :
+
+            `<span class="qr-no">
+              ✕ Belum
+             </span>`
+          }
+
+        </td>
+
+        <td>
+
+          <button
+            class="btn-small btn-all"
+            onclick="generateQR('${siswa.nisn}')">
+
+            🔳 QR
+
+          </button>
+
+          <button
+            class="btn-small btn-print"
+            onclick="cetakKartu('${siswa.nisn}')">
+
+            🖨 Cetak
+
+          </button>
+
+        </td>
+
+      `;
+
+      tbody.appendChild(tr);
+
+    }
+  );
+
+}
+
+
+/* =========================
+   GENERATE QR
+========================= */
+
+async function generateQR(nisn){
+
+  try{
+
+    const response =
+      await fetch(
+        API_URL,
+        {
+
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "text/plain;charset=utf-8"
+          },
+
+          body:JSON.stringify({
+
+            action:"generateQR",
+
+            nisn:nisn
+
+          })
+
+        }
+      );
+
+    const result =
+      await response.json();
+
+    if(!result.success){
+
+      alert(
+        "Gagal: " +
+        result.message
+      );
+
+      return;
+
+    }
+
+    alert(
+      "✓ QR berhasil dibuat untuk NISN " +
+      nisn
+    );
+
+    loadSiswa();
+
+  }
+  catch(error){
+
+    alert(
+      "Gagal terhubung ke server:\n" +
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================
+   GENERATE SEMUA
+========================= */
+
+async function generateSemua(){
+
+  if(
+    !confirm(
+      "Generate QR untuk semua siswa yang belum memiliki QR?"
+    )
+  ){
+
+    return;
+
+  }
+
+  try{
+
+    const response =
+      await fetch(
+        API_URL,
+        {
+
+          method:"POST",
+
+          headers:{
+            "Content-Type":
+              "text/plain;charset=utf-8"
+          },
+
+          body:JSON.stringify({
+
+            action:
+              "generateSemuaQR"
+
+          })
+
+        }
+      );
+
+    const result =
+      await response.json();
+
+    alert(
+      result.message
+    );
+
+    loadSiswa();
+
+  }
+  catch(error){
+
+    alert(
+      "Gagal terhubung ke server:\n" +
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================
+   CETAK KARTU
+========================= */
+
+function cetakKartu(nisn){
+
+  const siswa =
+    semuaSiswa.find(
+      function(item){
+
+        return String(item.nisn) ===
+               String(nisn);
+
+      }
+    );
+
+  if(!siswa){
+
+    alert(
+      "Data siswa tidak ditemukan."
+    );
+
+    return;
+
+  }
+
+
+  const win =
+    window.open(
+      "",
+      "_blank"
+    );
+
+
+  win.document.write(`
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Kartu Perpustakaan</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
+
+<style>
+
+body{
+  font-family:Arial;
+  margin:0;
+  padding:30px;
+}
+
+.card{
+
+  width:350px;
+  height:220px;
+
+  border:2px solid #1e3a8a;
+
+  border-radius:15px;
+
+  padding:18px;
+
+  position:relative;
+
+  overflow:hidden;
+
+}
+
+.title{
+
+  text-align:center;
+
+  color:#1e3a8a;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+}
+
+.school{
+
+  text-align:center;
+
+  font-size:12px;
+
+  margin-bottom:15px;
+
+}
+
+.name{
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  color:#1e3a8a;
+
+}
+
+.info{
+
+  margin-top:8px;
+
+  font-size:13px;
+
+  line-height:1.6;
+
+}
+
+#qrcode{
+
+  position:absolute;
+
+  right:15px;
+
+  bottom:15px;
+
+}
+
+.print{
+
+  margin-top:20px;
+
+}
+
+@media print{
+
+  .print{
+    display:none;
+  }
+
+  body{
+    padding:0;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">
+KARTU PERPUSTAKAAN
+</div>
+
+<div class="school">
+SMA NEGERI 1 SIMPANGEMPAT
+</div>
+
+<div class="name">
+${escapeHTML(siswa.nama)}
+</div>
+
+<div class="info">
+
+NISN : ${escapeHTML(siswa.nisn)}
+
+<br>
+
+KELAS : ${escapeHTML(siswa.kelas)}
+
+<br>
+
+JK : ${escapeHTML(siswa.jk)}
+
+</div>
+
+<div id="qrcode"></div>
+
+</div>
+
+<button
+class="print"
+onclick="window.print()">
+
+🖨 CETAK KARTU
+
+</button>
+
+<script>
+
+new QRCode(
+document.getElementById("qrcode"),
+{
+text:${JSON.stringify(siswa.qr || siswa.nisn)},
+width:85,
+height:85
+}
+);
+
+<\/script>
+
+</body>
+
+</html>
+
+  `);
+
+  win.document.close();
+
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+function filterSiswa(){
+
+  const keyword =
+    document
+      .getElementById("search")
+      .value
+      .toLowerCase();
+
+  const hasil =
+    semuaSiswa.filter(
+      function(siswa){
+
+        return (
+
+          String(
+            siswa.nisn
+          )
+          .toLowerCase()
+          .includes(keyword)
+
+          ||
+
+          String(
+            siswa.nama
+          )
+          .toLowerCase()
+          .includes(keyword)
+
+        );
+
+      }
+    );
+
+  tampilkanSiswa(
+    hasil
+  );
+
+}
+
+
+/* =========================
+   ESCAPE HTML
+========================= */
+
+function escapeHTML(text){
+
+  return String(text || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+window.addEventListener(
+  "load",
+  loadSiswa
+);
+
+</script>
+
+</body>
+
+</html>
