@@ -1,132 +1,483 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Perpustakaan</title>
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Perpustakaan - Sistem Kunjungan</title>
+
 
 <style>
+
+/* =====================================================
+   RESET
+===================================================== */
 
 *{
   box-sizing:border-box;
 }
 
+
+/* =====================================================
+   BODY
+===================================================== */
+
 body{
+
   margin:0;
-  font-family:Arial,sans-serif;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
   background:#f1f5f9;
+
   color:#1e293b;
+
 }
 
+
+/* =====================================================
+   HEADER
+===================================================== */
+
 header{
+
   background:#0f766e;
+
   color:white;
-  padding:18px 25px;
+
+  padding:20px 25px;
+
+  box-shadow:
+    0 3px 10px rgba(0,0,0,.12);
+
 }
 
 header h1{
+
   margin:0;
-  font-size:24px;
+
+  font-size:26px;
+
 }
 
 header p{
-  margin:5px 0 0;
+
+  margin:6px 0 0;
+
   opacity:.9;
+
 }
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
 
 .container{
+
   max-width:1100px;
+
   margin:25px auto;
+
   padding:0 15px;
+
 }
+
+
+/* =====================================================
+   CARD
+===================================================== */
 
 .card{
+
   background:white;
+
   border-radius:15px;
+
   padding:20px;
+
   margin-bottom:20px;
-  box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+  box-shadow:
+    0 4px 15px rgba(0,0,0,.08);
+
 }
 
+.card h2{
+
+  margin-top:0;
+
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
 button{
+
   border:0;
+
   border-radius:8px;
+
   padding:12px 18px;
+
   cursor:pointer;
+
   font-weight:bold;
+
+  font-size:14px;
+
+  margin-right:6px;
+
+  margin-bottom:6px;
+
+}
+
+button:active{
+
+  transform:scale(.98);
+
 }
 
 .btn-test{
+
   background:#2563eb;
+
   color:white;
+
+}
+
+.btn-sound{
+
+  background:#7c3aed;
+
+  color:white;
+
 }
 
 .btn-scan{
+
   background:#059669;
+
   color:white;
+
 }
+
+.btn-stop{
+
+  background:#dc2626;
+
+  color:white;
+
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
 
 .status{
+
   margin-top:15px;
+
   padding:12px;
+
   border-radius:8px;
+
   background:#f1f5f9;
+
 }
 
+
+/* =====================================================
+   SCANNER
+===================================================== */
+
 .scanner{
+
   display:grid;
-  grid-template-columns:1fr 1fr;
+
+  grid-template-columns:
+    1fr 1fr;
+
   gap:20px;
+
+}
+
+
+/* =====================================================
+   CAMERA
+===================================================== */
+
+.camera-box{
+
+  text-align:center;
+
 }
 
 video{
+
   width:100%;
-  max-height:350px;
+
+  max-height:400px;
+
   background:#000;
+
   border-radius:12px;
+
+  object-fit:cover;
+
 }
+
+
+/* =====================================================
+   HASIL SCAN
+===================================================== */
 
 .result{
+
   text-align:center;
-  padding:20px;
+
+  padding:15px;
+
 }
+
+
+/* =====================================================
+   FOTO SISWA
+===================================================== */
+
+#fotoSiswa{
+
+  width:140px;
+
+  height:170px;
+
+  object-fit:cover;
+
+  border-radius:12px;
+
+  border:4px solid #0f766e;
+
+  display:none;
+
+  margin:10px auto 15px;
+
+  background:#e2e8f0;
+
+}
+
+
+/* =====================================================
+   NAMA
+===================================================== */
 
 .nama{
+
   font-size:25px;
+
   font-weight:bold;
+
+  margin-top:10px;
+
 }
 
+
+/* =====================================================
+   KELAS
+===================================================== */
+
 .kelas{
+
   font-size:18px;
+
   margin:8px;
+
+  color:#475569;
+
+}
+
+
+/* =====================================================
+   JUMLAH
+===================================================== */
+
+.label-kunjungan{
+
+  margin-top:18px;
+
+  font-size:15px;
+
+  color:#64748b;
+
 }
 
 .jumlah{
-  font-size:45px;
+
+  font-size:50px;
+
   font-weight:bold;
+
   color:#059669;
+
+  margin:5px 0;
+
+}
+
+
+/* =====================================================
+   HASIL
+===================================================== */
+
+#hasil{
+
+  margin-top:15px;
+
+  padding:12px;
+
+  border-radius:8px;
+
+  background:#f8fafc;
+
+  min-height:45px;
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.dashboard-grid{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:15px;
+
+  margin-top:15px;
+
+}
+
+.stat-box{
+
+  background:#f8fafc;
+
+  border-radius:12px;
+
+  padding:20px;
+
+  text-align:center;
+
+}
+
+.stat-title{
+
+  font-size:14px;
+
+  color:#64748b;
+
+}
+
+.stat-number{
+
+  font-size:32px;
+
+  font-weight:bold;
+
+  margin-top:5px;
+
+  color:#0f766e;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-container{
+
+  overflow-x:auto;
+
 }
 
 table{
+
   width:100%;
+
   border-collapse:collapse;
+
 }
 
-th,td{
+th,
+td{
+
   padding:10px;
-  border-bottom:1px solid #ddd;
+
+  border-bottom:
+    1px solid #ddd;
+
   text-align:left;
+
 }
 
 th{
+
   background:#f8fafc;
+
 }
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty{
+
+  text-align:center;
+
+  color:#64748b;
+
+  padding:20px;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
 
 @media(max-width:700px){
 
   .scanner{
+
     grid-template-columns:1fr;
+
+  }
+
+  .dashboard-grid{
+
+    grid-template-columns:1fr;
+
+  }
+
+  header h1{
+
+    font-size:22px;
+
   }
 
 }
@@ -135,178 +486,272 @@ th{
 
 </head>
 
+
 <body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
 <header>
 
-<h1>📚 PERPUSTAKAAN</h1>
+<h1>
+📚 PERPUSTAKAAN
+</h1>
 
-<p>Sistem Kunjungan Perpustakaan</p>
+<p>
+Sistem Kunjungan Perpustakaan
+</p>
 
 </header>
+
 
 
 <div class="container">
 
 
-<!-- =================================================
-     TES API
-================================================= -->
+<!-- =====================================================
+     KONEKSI API
+===================================================== -->
 
 <div class="card">
 
-<h2>🔌 Koneksi Server</h2>
+<h2>
+🔌 Koneksi Server
+</h2>
+
 
 <button
   class="btn-test"
-  onclick="tesAPI()">
-
+  onclick="tesAPI()"
+>
 🔌 TES API
-
 </button>
+
 
 <button
-  class="btn-scan"
+  class="btn-sound"
   onclick="testSuara()"
-  style="margin-left:10px;">
-
+>
 🔊 TEST SUARA
-
 </button>
+
 
 <div
   id="statusAPI"
-  class="status">
-
+  class="status"
+>
 Belum dites.
-
 </div>
 
 </div>
 
 
-<!-- =================================================
+
+<!-- =====================================================
      SCANNER
-================================================= -->
+===================================================== -->
 
 <div class="card">
 
-<h2>📷 Scanner QR Siswa</h2>
+<h2>
+📷 Scanner QR Siswa
+</h2>
+
 
 <div class="scanner">
 
-<div>
+
+<!-- =====================================================
+     CAMERA
+===================================================== -->
+
+<div class="camera-box">
 
 <video
   id="video"
   autoplay
-  playsinline>
+  playsinline
+>
 </video>
 
-<br><br>
+
+<br>
+
 
 <button
   class="btn-scan"
-  onclick="mulaiScanner()">
-
+  onclick="mulaiScanner()"
+>
 📷 BUKA KAMERA
-
 </button>
+
+
+<button
+  class="btn-stop"
+  onclick="hentikanScanner()"
+>
+⛔ STOP KAMERA
+</button>
+
 
 </div>
 
+
+
+<!-- =====================================================
+     HASIL
+===================================================== -->
 
 <div class="result">
 
-<h3>Hasil Scan</h3>
+<h3>
+Hasil Scan
+</h3>
+
+
+<!-- FOTO SISWA -->
+
+<img
+  id="fotoSiswa"
+  src=""
+  alt="Foto Siswa"
+>
+
+
+<!-- NAMA -->
 
 <div
   id="nama"
-  class="nama">
-
+  class="nama"
+>
 -
-
 </div>
+
+
+<!-- KELAS -->
 
 <div
   id="kelas"
-  class="kelas">
-
+  class="kelas"
+>
 -
+</div>
+
+
+<!-- JUMLAH -->
+
+<div class="label-kunjungan">
+
+Jumlah kunjungan siswa
 
 </div>
 
-<p>Jumlah kunjungan siswa</p>
 
 <div
   id="jumlah"
-  class="jumlah">
-
+  class="jumlah"
+>
 0
-
 </div>
 
-<div id="hasil">
+
+<div
+  id="hasil"
+>
 Menunggu scan...
 </div>
 
-</div>
 
 </div>
 
 </div>
 
+</div>
 
-<!-- =================================================
+
+
+<!-- =====================================================
      DASHBOARD
-================================================= -->
+===================================================== -->
 
 <div class="card">
 
-<h2>📊 Kunjungan Hari Ini</h2>
+<h2>
+📊 Kunjungan Hari Ini
+</h2>
 
-<table>
 
-<thead>
+<div class="dashboard-grid">
 
-<tr>
 
-<th>Total Kunjungan</th>
+<div class="stat-box">
 
-<th>Siswa Unik</th>
+<div class="stat-title">
+Total Kunjungan
+</div>
 
-<th>Kelas</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-
-<td id="totalHariIni">0</td>
-
-<td id="siswaUnik">0</td>
-
-<td id="jumlahKelas">0</td>
-
-</tr>
-
-</tbody>
-
-</table>
+<div
+  id="totalHariIni"
+  class="stat-number"
+>
+0
+</div>
 
 </div>
 
 
-<!-- =================================================
+<div class="stat-box">
+
+<div class="stat-title">
+Siswa Unik
+</div>
+
+<div
+  id="siswaUnik"
+  class="stat-number"
+>
+0
+</div>
+
+</div>
+
+
+<div class="stat-box">
+
+<div class="stat-title">
+Jumlah Kelas
+</div>
+
+<div
+  id="jumlahKelas"
+  class="stat-number"
+>
+0
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================================
      KUNJUNGAN TERBARU
-================================================= -->
+===================================================== -->
 
 <div class="card">
 
-<h2>🕐 Kunjungan Terbaru</h2>
+<h2>
+🕐 Kunjungan Terbaru
+</h2>
+
+
+<div class="table-container">
 
 <table>
 
@@ -314,26 +759,38 @@ Menunggu scan...
 
 <tr>
 
-<th>Jam</th>
+<th>
+Jam
+</th>
 
-<th>Nama</th>
+<th>
+Nama
+</th>
 
-<th>Kelas</th>
+<th>
+Kelas
+</th>
 
-<th>NISN</th>
+<th>
+NISN
+</th>
 
 </tr>
 
 </thead>
 
-<tbody id="recentData">
+
+<tbody
+  id="recentData"
+>
 
 <tr>
 
-<td colspan="4">
-
+<td
+  colspan="4"
+  class="empty"
+>
 Belum ada data.
-
 </td>
 
 </tr>
@@ -344,14 +801,22 @@ Belum ada data.
 
 </div>
 
+</div>
+
 
 </div>
 
 
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
 <script>
 
+
 /* =====================================================
-   URL GOOGLE APPS SCRIPT
+   URL API GOOGLE APPS SCRIPT
 ===================================================== */
 
 const API_URL =
@@ -359,143 +824,18 @@ const API_URL =
 
 
 /* =====================================================
-   SUARA SELAMAT DATANG
+   VARIABLE CAMERA
 ===================================================== */
 
-function suaraSelamatDatang(nama, jumlah){
+let stream = null;
 
-  if(!("speechSynthesis" in window)){
+let scanning = false;
 
-    console.warn(
-      "Browser tidak mendukung suara."
-    );
-
-    return;
-
-  }
-
-  try{
-
-    window.speechSynthesis.cancel();
-
-    const teks =
-      "Selamat datang " +
-      nama +
-      ". " +
-      "Kunjungan Anda yang ke " +
-      jumlah +
-      ".";
-
-    const ucapan =
-      new SpeechSynthesisUtterance(
-        teks
-      );
-
-    ucapan.lang =
-      "id-ID";
-
-    ucapan.rate =
-      0.9;
-
-    ucapan.pitch =
-      1;
-
-    ucapan.volume =
-      1;
-
-    /*
-     * Tunggu sebentar agar
-     * suara browser tidak bertabrakan
-     * dengan proses kamera.
-     */
-
-    setTimeout(
-      function(){
-
-        window.speechSynthesis.speak(
-          ucapan
-        );
-
-      },
-      200
-    );
-
-  }
-  catch(error){
-
-    console.error(
-      "SUARA ERROR:",
-      error
-    );
-
-  }
-
-}
-
-/* =====================================================
-   TEST SUARA
-===================================================== */
-
-function testSuara(){
-
-  if(!("speechSynthesis" in window)){
-
-    alert(
-      "Browser ini tidak mendukung suara."
-    );
-
-    return;
-
-  }
-
-  window.speechSynthesis.cancel();
-
-  const ucapan =
-    new SpeechSynthesisUtterance(
-      "Selamat datang di perpustakaan. Suara sistem berhasil."
-    );
-
-  ucapan.lang = "id-ID";
-  ucapan.rate = 0.9;
-  ucapan.pitch = 1;
-  ucapan.volume = 1;
-
-  window.speechSynthesis.speak(ucapan);
-
-}
+let sedangProsesScan = false;
 
 
 /* =====================================================
-   SUARA SELAMAT DATANG
-===================================================== */
-
-function suaraSelamatDatang(nama, jumlah) {
-
-  if (!("speechSynthesis" in window)) {
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-
-  const teks =
-    "Selamat datang " +
-    nama +
-    ". Kunjungan Anda yang ke " +
-    jumlah +
-    ".";
-
-  const ucapan =
-    new SpeechSynthesisUtterance(teks);
-
-  ucapan.lang = "id-ID";
-  ucapan.rate = 0.9;
-  ucapan.pitch = 1;
-  ucapan.volume = 1;
-
-  window.speechSynthesis.speak(ucapan);
-}
-/* =====================================================
-   TES API
+   TEST API
 ===================================================== */
 
 async function tesAPI(){
@@ -505,21 +845,28 @@ async function tesAPI(){
       "statusAPI"
     );
 
+
   status.innerHTML =
     "⏳ Menghubungkan ke server...";
+
 
   try{
 
     const response =
       await fetch(
+
         API_URL +
         "?action=test&time=" +
         Date.now(),
+
         {
           method:"GET",
+
           cache:"no-store"
         }
+
       );
+
 
     if(!response.ok){
 
@@ -530,28 +877,32 @@ async function tesAPI(){
 
     }
 
+
     const text =
       await response.text();
+
 
     console.log(
       "RESPON API:",
       text
     );
 
+
     const data =
       JSON.parse(text);
+
 
     if(data.success){
 
       status.innerHTML =
-        "🟢 API TERHUBUNG<br>" +
+        "🟢 API TERHUBUNG<br><br>" +
         data.message;
 
     }
     else{
 
       status.innerHTML =
-        "🔴 API ERROR<br>" +
+        "🔴 API ERROR<br><br>" +
         (
           data.message ||
           "Error"
@@ -567,6 +918,7 @@ async function tesAPI(){
       error
     );
 
+
     status.innerHTML =
       "🔴 GAGAL TERHUBUNG KE SERVER<br><br>" +
       error.message;
@@ -577,7 +929,129 @@ async function tesAPI(){
 
 
 /* =====================================================
-   DASHBOARD
+   TEST SUARA
+===================================================== */
+
+function testSuara(){
+
+  if(
+    !(
+      "speechSynthesis"
+      in window
+    )
+  ){
+
+    alert(
+      "Browser ini tidak mendukung suara."
+    );
+
+    return;
+
+  }
+
+
+  window.speechSynthesis.cancel();
+
+
+  const ucapan =
+    new SpeechSynthesisUtterance(
+      "Tes suara berhasil. Sistem perpustakaan siap digunakan."
+    );
+
+
+  ucapan.lang =
+    "id-ID";
+
+
+  ucapan.rate =
+    0.9;
+
+
+  ucapan.pitch =
+    1;
+
+
+  ucapan.volume =
+    1;
+
+
+  window.speechSynthesis.speak(
+    ucapan
+  );
+
+}
+
+
+/* =====================================================
+   SUARA SELAMAT DATANG
+===================================================== */
+
+function suaraSelamatDatang(
+  nama,
+  jumlah
+){
+
+  if(
+    !(
+      "speechSynthesis"
+      in window
+    )
+  ){
+
+    return;
+
+  }
+
+
+  window.speechSynthesis.cancel();
+
+
+  const teks =
+    "Selamat datang " +
+    nama +
+    ". " +
+    "Kunjungan Anda yang ke " +
+    jumlah +
+    ".";
+
+
+  console.log(
+    "SUARA:",
+    teks
+  );
+
+
+  const ucapan =
+    new SpeechSynthesisUtterance(
+      teks
+    );
+
+
+  ucapan.lang =
+    "id-ID";
+
+
+  ucapan.rate =
+    0.9;
+
+
+  ucapan.pitch =
+    1;
+
+
+  ucapan.volume =
+    1;
+
+
+  window.speechSynthesis.speak(
+    ucapan
+  );
+
+}
+
+
+/* =====================================================
+   LOAD DASHBOARD
 ===================================================== */
 
 async function loadDashboard(){
@@ -586,14 +1060,19 @@ async function loadDashboard(){
 
     const response =
       await fetch(
+
         API_URL +
         "?action=getDashboard&time=" +
         Date.now(),
+
         {
           method:"GET",
+
           cache:"no-store"
         }
+
       );
+
 
     if(!response.ok){
 
@@ -604,13 +1083,16 @@ async function loadDashboard(){
 
     }
 
+
     const data =
       await response.json();
+
 
     console.log(
       "DASHBOARD:",
       data
     );
+
 
     if(!data.success){
 
@@ -623,50 +1105,48 @@ async function loadDashboard(){
     }
 
 
-    /* =========================
-       TOTAL
-    ========================= */
+    /* TOTAL */
 
     document.getElementById(
       "totalHariIni"
     ).innerText =
       Number(
-        data.statistics.total || 0
+        data.statistics.total ||
+        0
       );
 
 
-    /* =========================
-       SISWA UNIK
-    ========================= */
+    /* SISWA UNIK */
 
     document.getElementById(
       "siswaUnik"
     ).innerText =
       Number(
-        data.statistics.unique || 0
+        data.statistics.unique ||
+        0
       );
 
 
-    /* =========================
-       JUMLAH KELAS
-    ========================= */
+    /* KELAS */
 
     document.getElementById(
       "jumlahKelas"
     ).innerText =
       Number(
-        data.statistics.kelas || 0
+        data.statistics.kelas ||
+        0
       );
 
 
-    /* =========================
-       DATA TERBARU
-    ========================= */
+    /* =================================================
+       RECENT
+    ================================================= */
 
     const tbody =
       document.getElementById(
         "recentData"
       );
+
 
     tbody.innerHTML =
       "";
@@ -678,11 +1158,18 @@ async function loadDashboard(){
     ){
 
       tbody.innerHTML = `
+
         <tr>
-          <td colspan="4">
+
+          <td
+            colspan="4"
+            class="empty"
+          >
             Belum ada kunjungan hari ini.
           </td>
+
         </tr>
+
       `;
 
       return;
@@ -693,29 +1180,68 @@ async function loadDashboard(){
     data.recent.forEach(
       function(item){
 
-        tbody.innerHTML += `
+        const tr =
+          document.createElement(
+            "tr"
+          );
 
-          <tr>
 
-            <td>
-              ${item.jam || ""}
-            </td>
+        const tdJam =
+          document.createElement(
+            "td"
+          );
 
-            <td>
-              ${item.nama || ""}
-            </td>
+        tdJam.innerText =
+          item.jam || "";
 
-            <td>
-              ${item.kelas || ""}
-            </td>
 
-            <td>
-              ${item.nisn || ""}
-            </td>
+        const tdNama =
+          document.createElement(
+            "td"
+          );
 
-          </tr>
+        tdNama.innerText =
+          item.nama || "";
 
-        `;
+
+        const tdKelas =
+          document.createElement(
+            "td"
+          );
+
+        tdKelas.innerText =
+          item.kelas || "";
+
+
+        const tdNisn =
+          document.createElement(
+            "td"
+          );
+
+        tdNisn.innerText =
+          item.nisn || "";
+
+
+        tr.appendChild(
+          tdJam
+        );
+
+        tr.appendChild(
+          tdNama
+        );
+
+        tr.appendChild(
+          tdKelas
+        );
+
+        tr.appendChild(
+          tdNisn
+        );
+
+
+        tbody.appendChild(
+          tr
+        );
 
       }
     );
@@ -744,6 +1270,7 @@ async function prosesScan(code){
       code || ""
     ).trim();
 
+
   if(!code){
 
     return;
@@ -751,11 +1278,32 @@ async function prosesScan(code){
   }
 
 
-  try{
+  /* =================================================
+     CEGAH SCAN GANDA
+  ================================================= */
 
+  if(
+    sedangProsesScan
+  ){
+
+    return;
+
+  }
+
+
+  sedangProsesScan =
+    true;
+
+
+  const hasil =
     document.getElementById(
       "hasil"
-    ).innerText =
+    );
+
+
+  try{
+
+    hasil.innerText =
       "⏳ Memproses QR...";
 
 
@@ -763,7 +1311,9 @@ async function prosesScan(code){
       API_URL +
       "?action=processScan" +
       "&code=" +
-      encodeURIComponent(code) +
+      encodeURIComponent(
+        code
+      ) +
       "&time=" +
       Date.now();
 
@@ -776,11 +1326,15 @@ async function prosesScan(code){
 
     const response =
       await fetch(
+
         url,
+
         {
           method:"GET",
+
           cache:"no-store"
         }
+
       );
 
 
@@ -804,66 +1358,65 @@ async function prosesScan(code){
     );
 
 
-    /* =========================
-       QR TIDAK TERDAFTAR
-    ========================= */
+    /* =================================================
+       JIKA ERROR
+    ================================================= */
 
     if(!data.success){
 
-      document.getElementById(
-        "hasil"
-      ).innerText =
+      hasil.innerText =
         "❌ " +
         (
           data.message ||
           "QR tidak terdaftar."
         );
 
-      /*
-       * Suara error
-       */
 
-      suaraError(
-        data.message ||
-        "QR Code tidak terdaftar."
-      );
+      sedangProsesScan =
+        false;
+
 
       return;
 
     }
 
 
-    /* =========================
+    /* =================================================
        DATA SISWA
-    ========================= */
+    ================================================= */
+
+    const student =
+      data.student || {};
+
 
     const nama =
-      data.student &&
-      data.student.nama
-      ?
-      data.student.nama
-      :
-      "-";
+      student.nama || "-";
 
 
     const kelas =
-      data.student &&
-      data.student.kelas
-      ?
-      data.student.kelas
-      :
-      "-";
+      student.kelas || "-";
 
 
-    const jumlah =
+    /*
+       Ambil jumlah dari API.
+
+       Code.gs harus mengirim:
+       totalKunjungan
+       atau
+       jumlahKunjungan
+    */
+
+    const total =
       Number(
-        data.totalKunjungan || 0
+        data.totalKunjungan ||
+        data.jumlahKunjungan ||
+        1
       );
 
 
-    /* =========================
+    /* =================================================
        TAMPILKAN NAMA
-    ========================= */
+    ================================================= */
 
     document.getElementById(
       "nama"
@@ -871,9 +1424,9 @@ async function prosesScan(code){
       nama;
 
 
-    /* =========================
+    /* =================================================
        TAMPILKAN KELAS
-    ========================= */
+    ================================================= */
 
     document.getElementById(
       "kelas"
@@ -881,49 +1434,110 @@ async function prosesScan(code){
       kelas;
 
 
-    /* =========================
+    /* =================================================
        TAMPILKAN JUMLAH
-    ========================= */
+    ================================================= */
 
     document.getElementById(
       "jumlah"
     ).innerText =
-      jumlah;
-
-
-    /* =========================
-       STATUS
-    ========================= */
-
-    document.getElementById(
-      "hasil"
-    ).innerHTML =
-
-      "✅ Kunjungan berhasil dicatat<br>" +
-
-      data.tanggal +
-      " " +
-      data.jam;
+      total;
 
 
     /* =================================================
-       🔊 SUARA SELAMAT DATANG
-       
-       DILETAKKAN SETELAH DATA SISWA
-       BERHASIL DITAMPILKAN
+       TAMPILKAN FOTO
+    ================================================= */
+
+    const foto =
+      document.getElementById(
+        "fotoSiswa"
+      );
+
+
+    if(
+      student.foto &&
+      String(
+        student.foto
+      ).trim() !== ""
+    ){
+
+      foto.src =
+        student.foto;
+
+
+      foto.style.display =
+        "block";
+
+
+      foto.onerror =
+        function(){
+
+          console.warn(
+            "Foto gagal ditampilkan:",
+            student.foto
+          );
+
+
+          foto.style.display =
+            "none";
+
+        };
+
+    }
+    else{
+
+      foto.src =
+        "";
+
+
+      foto.style.display =
+        "none";
+
+    }
+
+
+    /* =================================================
+       HASIL
+    ================================================= */
+
+    hasil.innerHTML =
+
+      "✅ Kunjungan berhasil dicatat<br>" +
+
+      "<strong>" +
+      "Kunjungan ke-" +
+      total +
+      "</strong><br>" +
+
+      (
+        data.tanggal ||
+        ""
+      ) +
+
+      " " +
+
+      (
+        data.jam ||
+        ""
+      );
+
+
+    /* =================================================
+       SUARA
     ================================================= */
 
     suaraSelamatDatang(
       nama,
-      jumlah
+      total
     );
 
 
-    /* =========================
-       REFRESH DASHBOARD
-    ========================= */
+    /* =================================================
+       UPDATE DASHBOARD
+    ================================================= */
 
     await loadDashboard();
+
 
   }
   catch(error){
@@ -933,61 +1547,27 @@ async function prosesScan(code){
       error
     );
 
-    document.getElementById(
-      "hasil"
-    ).innerText =
+
+    hasil.innerText =
       "❌ Gagal terhubung ke server.";
 
-  }
-
-}
-
-
-/* =====================================================
-   SUARA ERROR
-===================================================== */
-
-function suaraError(pesan){
-
-  if(
-    !("speechSynthesis" in window)
-  ){
-
-    return;
 
   }
+  finally{
 
-  try{
+    /*
+       Beri jeda agar QR yang sama
+       tidak terbaca berkali-kali.
+    */
 
-    window.speechSynthesis.cancel();
+    setTimeout(
+      function(){
 
-    const ucapan =
-      new SpeechSynthesisUtterance(
-        pesan
-      );
+        sedangProsesScan =
+          false;
 
-    ucapan.lang =
-      "id-ID";
-
-    ucapan.rate =
-      0.9;
-
-    ucapan.pitch =
-      1;
-
-    ucapan.volume =
-      1;
-
-    window.speechSynthesis.speak(
-      ucapan
-    );
-
-  }
-  catch(error){
-
-    console.error(
-      "SUARA ERROR:",
-      error
+      },
+      2500
     );
 
   }
@@ -996,23 +1576,16 @@ function suaraError(pesan){
 
 
 /* =====================================================
-   CAMERA
-===================================================== */
-
-let stream =
-  null;
-
-let scanning =
-  false;
-
-
-/* =====================================================
-   BUKA KAMERA
+   MULAI SCANNER
 ===================================================== */
 
 async function mulaiScanner(){
 
   try{
+
+    /* =================================================
+       CEK BROWSER
+    ================================================= */
 
     if(
       !navigator.mediaDevices ||
@@ -1026,38 +1599,33 @@ async function mulaiScanner(){
     }
 
 
-    /* =========================
-       MATIKAN STREAM LAMA
-    ========================= */
+    /* =================================================
+       JIKA KAMERA SUDAH AKTIF
+    ================================================= */
 
     if(stream){
 
-      stream
-        .getTracks()
-        .forEach(
-          function(track){
-
-            track.stop();
-
-          }
-        );
-
-      stream =
-        null;
+      hentikanScanner();
 
     }
 
 
-    /* =========================
-       AKSES KAMERA
-    ========================= */
+    /* =================================================
+       MINTA IZIN KAMERA
+    ================================================= */
 
     stream =
       await navigator.mediaDevices
         .getUserMedia({
 
           video:{
-            facingMode:"environment"
+
+            facingMode:
+              {
+                ideal:
+                  "environment"
+              }
+
           },
 
           audio:false
@@ -1078,23 +1646,24 @@ async function mulaiScanner(){
     await video.play();
 
 
+    scanning =
+      true;
+
+
     document.getElementById(
       "hasil"
     ).innerText =
       "🟢 Kamera aktif. Arahkan QR ke kamera.";
 
 
-    scanning =
-      true;
-
-
     mulaiBacaQR();
+
 
   }
   catch(error){
 
     console.error(
-      "KAMERA ERROR:",
+      "CAMERA ERROR:",
       error
     );
 
@@ -1102,7 +1671,12 @@ async function mulaiScanner(){
     document.getElementById(
       "hasil"
     ).innerText =
-      "❌ Kamera tidak dapat dibuka. Pastikan izin kamera diberikan.";
+
+      "❌ Kamera tidak dapat dibuka." +
+      "\n\n" +
+
+      error.message;
+
 
   }
 
@@ -1110,7 +1684,53 @@ async function mulaiScanner(){
 
 
 /* =====================================================
-   QR SCANNER
+   STOP CAMERA
+===================================================== */
+
+function hentikanScanner(){
+
+  scanning =
+    false;
+
+
+  if(stream){
+
+    stream
+      .getTracks()
+      .forEach(
+        function(track){
+
+          track.stop();
+
+        }
+      );
+
+    stream =
+      null;
+
+  }
+
+
+  const video =
+    document.getElementById(
+      "video"
+    );
+
+
+  video.srcObject =
+    null;
+
+
+  document.getElementById(
+    "hasil"
+  ).innerText =
+    "⛔ Kamera dihentikan.";
+
+}
+
+
+/* =====================================================
+   BACA QR
 ===================================================== */
 
 function mulaiBacaQR(){
@@ -1152,7 +1772,10 @@ function mulaiBacaQR(){
 
   const context =
     canvas.getContext(
-      "2d"
+      "2d",
+      {
+        willReadFrequently:true
+      }
     );
 
 
@@ -1165,82 +1788,131 @@ function mulaiBacaQR(){
 
 
   context.drawImage(
+
     video,
+
     0,
+
     0,
+
     canvas.width,
+
     canvas.height
+
   );
 
 
+  /* =================================================
+     CEK jsQR
+  ================================================= */
+
   if(
-    typeof jsQR ===
+    typeof jsQR !==
     "function"
   ){
 
-    try{
-
-      const imageData =
-        context.getImageData(
-          0,
-          0,
-          canvas.width,
-          canvas.height
-        );
+    document.getElementById(
+      "hasil"
+    ).innerText =
+      "❌ Library QR belum dimuat.";
 
 
-      const code =
-        jsQR(
-          imageData.data,
-          imageData.width,
-          imageData.height
-        );
+    requestAnimationFrame(
+      mulaiBacaQR
+    );
 
 
-      if(code){
+    return;
 
-        scanning =
-          false;
-
-
-        prosesScan(
-          code.data
-        );
+  }
 
 
-        /*
-         * Beri waktu agar
-         * suara dan hasil scan
-         * selesai sebelum scanner
-         * mencari QR berikutnya.
-         */
+  try{
 
-        setTimeout(
-          function(){
+    const imageData =
+      context.getImageData(
+
+        0,
+
+        0,
+
+        canvas.width,
+
+        canvas.height
+
+      );
+
+
+    const code =
+      jsQR(
+
+        imageData.data,
+
+        imageData.width,
+
+        imageData.height
+
+      );
+
+
+    if(code){
+
+      console.log(
+        "QR TERBACA:",
+        code.data
+      );
+
+
+      /*
+         Jangan baca QR lain
+         selama proses berlangsung.
+      */
+
+      scanning =
+        false;
+
+
+      prosesScan(
+        code.data
+      );
+
+
+      /*
+         Setelah 2,5 detik
+         scanner aktif lagi.
+      */
+
+      setTimeout(
+
+        function(){
+
+          if(stream){
 
             scanning =
               true;
 
             mulaiBacaQR();
 
-          },
-          3000
-        );
+          }
 
+        },
 
-        return;
+        2500
 
-      }
-
-    }
-    catch(error){
-
-      console.error(
-        "QR ERROR:",
-        error
       );
 
+
+      return;
+
     }
+
+  }
+  catch(error){
+
+    console.error(
+      "QR READ ERROR:",
+      error
+    );
 
   }
 
@@ -1253,7 +1925,7 @@ function mulaiBacaQR(){
 
 
 /* =====================================================
-   AUTO LOAD
+   LOAD SAAT HALAMAN DIBUKA
 ===================================================== */
 
 window.addEventListener(
@@ -1273,28 +1945,75 @@ window.addEventListener(
 
 /* =====================================================
    AUTO REFRESH DASHBOARD
+   SETIAP 10 DETIK
 ===================================================== */
 
 setInterval(
+
   function(){
 
     loadDashboard();
 
   },
+
   10000
+
 );
 
+
+/* =====================================================
+   KETIKA TAB DITINGGALKAN
+===================================================== */
+
+document.addEventListener(
+  "visibilitychange",
+  function(){
+
+    if(
+      document.hidden
+    ){
+
+      /*
+         Jangan mematikan kamera.
+         Hanya hentikan pembacaan sementara.
+      */
+
+      scanning =
+        false;
+
+    }
+    else{
+
+      if(
+        stream
+      ){
+
+        scanning =
+          true;
+
+        mulaiBacaQR();
+
+      }
+
+    }
+
+  }
+);
+
+
 </script>
+
 
 
 <!-- =====================================================
-     LIBRARY QR
+     LIBRARY QR SCANNER
 ===================================================== -->
 
 <script
-src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js">
-</script>
+  src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
+></script>
 
 
 </body>
+
 </html>
