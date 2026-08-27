@@ -243,12 +243,42 @@ video{
 /* =====================================================
    HASIL SCAN
 ===================================================== */
+<div class="result">
 
-.result{
+  <h3>Hasil Scan</h3>
+<img id="fotoSiswa" alt="Foto Siswa" style="max-width:180px;max-height:180px;">
+  <!-- FOTO SISWA -->
+  <img
+    id="fotoSiswa"
+    src=""
+    alt="Foto Siswa"
+    width="150"
+    height="180"
+  >
 
-  text-align:center;
+  <div
+    id="nama"
+    class="nama">
+    -
+  </div>
 
-  padding:15px;
+  <div
+    id="kelas"
+    class="kelas">
+    -
+  </div>
+
+  <p>Jumlah kunjungan siswa</p>
+
+  <div
+    id="jumlah"
+    class="jumlah">
+    0
+  </div>
+
+  <div id="hasil">
+    Menunggu scan...
+  </div>
 
 }
 
@@ -1265,315 +1295,123 @@ async function loadDashboard(){
 
 async function prosesScan(code){
 
-  code =
-    String(
-      code || ""
-    ).trim();
-
+  code = String(code || "").trim();
 
   if(!code){
-
     return;
-
   }
-
-
-  /* =================================================
-     CEGAH SCAN GANDA
-  ================================================= */
-
-  if(
-    sedangProsesScan
-  ){
-
-    return;
-
-  }
-
-
-  sedangProsesScan =
-    true;
-
-
-  const hasil =
-    document.getElementById(
-      "hasil"
-    );
-
 
   try{
 
-    hasil.innerText =
+    document.getElementById("hasil").innerText =
       "⏳ Memproses QR...";
-
 
     const url =
       API_URL +
       "?action=processScan" +
       "&code=" +
-      encodeURIComponent(
-        code
-      ) +
+      encodeURIComponent(code) +
       "&time=" +
       Date.now();
 
-
-    console.log(
-      "SCAN URL:",
-      url
-    );
-
-
-    const response =
-      await fetch(
-
-        url,
-
-        {
-          method:"GET",
-
-          cache:"no-store"
-        }
-
-      );
-
+    const response = await fetch(url, {
+      method: "GET",
+      cache: "no-store"
+    });
 
     if(!response.ok){
-
-      throw new Error(
-        "HTTP " +
-        response.status
-      );
-
+      throw new Error("HTTP " + response.status);
     }
 
+    const data = await response.json();
 
-    const data =
-      await response.json();
-
-
-    console.log(
-      "SCAN RESULT:",
-      data
-    );
-
-
-    /* =================================================
-       JIKA ERROR
-    ================================================= */
+    console.log("HASIL SCAN:", data);
 
     if(!data.success){
 
-      hasil.innerText =
-        "❌ " +
-        (
-          data.message ||
-          "QR tidak terdaftar."
-        );
-
-
-      sedangProsesScan =
-        false;
-
+      document.getElementById("hasil").innerText =
+        "❌ " + (data.message || "QR tidak terdaftar.");
 
       return;
+    }
+
+    /* ==========================================
+       TAMPILKAN DATA SISWA
+    ========================================== */
+
+    document.getElementById("nama").innerText =
+      data.student.nama || "-";
+
+    document.getElementById("kelas").innerText =
+      data.student.kelas || "-";
+
+    /* ==========================================
+       JUMLAH KUNJUNGAN
+       NILAI DARI CODE.GS
+    ========================================== */
+
+    document.getElementById("jumlah").innerText =
+      Number(data.totalKunjungan || 1);
+
+    /* ==========================================
+       FOTO SISWA
+    ========================================== */
+
+    const foto = document.getElementById("fotoSiswa");
+
+    if(foto){
+
+      if(data.student.foto){
+
+        foto.src = data.student.foto;
+        foto.style.display = "block";
+
+      }
+      else{
+
+        foto.removeAttribute("src");
+        foto.style.display = "none";
+
+      }
 
     }
 
-
-    /* =================================================
-       DATA SISWA
-    ================================================= */
-
-    const student =
-      data.student || {};
-
-
-    const nama =
-      student.nama || "-";
-
-
-    const kelas =
-      student.kelas || "-";
-
-
-    /*
-       Ambil jumlah dari API.
-
-       Code.gs harus mengirim:
-       totalKunjungan
-       atau
-       jumlahKunjungan
-    */
-
-    const total =
-      Number(
-        data.totalKunjungan ||
-        data.jumlahKunjungan ||
-        1
-      );
-
-
-    /* =================================================
-       TAMPILKAN NAMA
-    ================================================= */
-
-    document.getElementById(
-      "nama"
-    ).innerText =
-      nama;
-
-
-    /* =================================================
-       TAMPILKAN KELAS
-    ================================================= */
-
-    document.getElementById(
-      "kelas"
-    ).innerText =
-      kelas;
-
-
-    /* =================================================
-       TAMPILKAN JUMLAH
-    ================================================= */
-
-    document.getElementById(
-      "jumlah"
-    ).innerText =
-      total;
-
-
-    /* =================================================
-       TAMPILKAN FOTO
-    ================================================= */
-
-    const foto =
-      document.getElementById(
-        "fotoSiswa"
-      );
-
-
-    if(
-      student.foto &&
-      String(
-        student.foto
-      ).trim() !== ""
-    ){
-
-      foto.src =
-        student.foto;
-
-
-      foto.style.display =
-        "block";
-
-
-      foto.onerror =
-        function(){
-
-          console.warn(
-            "Foto gagal ditampilkan:",
-            student.foto
-          );
-
-
-          foto.style.display =
-            "none";
-
-        };
-
-    }
-    else{
-
-      foto.src =
-        "";
-
-
-      foto.style.display =
-        "none";
-
-    }
-
-
-    /* =================================================
+    /* ==========================================
        HASIL
-    ================================================= */
+    ========================================== */
 
-    hasil.innerHTML =
-
+    document.getElementById("hasil").innerHTML =
       "✅ Kunjungan berhasil dicatat<br>" +
-
-      "<strong>" +
-      "Kunjungan ke-" +
-      total +
-      "</strong><br>" +
-
-      (
-        data.tanggal ||
-        ""
-      ) +
-
+      data.tanggal +
       " " +
+      data.jam;
 
-      (
-        data.jam ||
-        ""
-      );
-
-
-    /* =================================================
+    /* ==========================================
        SUARA
-    ================================================= */
+    ========================================== */
 
     suaraSelamatDatang(
-      nama,
-      total
+      data.student.nama || "siswa",
+      Number(data.totalKunjungan || 1)
     );
 
-
-    /* =================================================
+    /* ==========================================
        UPDATE DASHBOARD
-    ================================================= */
+    ========================================== */
 
     await loadDashboard();
-
 
   }
   catch(error){
 
-    console.error(
-      "SCAN ERROR:",
-      error
-    );
+    console.error("SCAN ERROR:", error);
 
-
-    hasil.innerText =
+    document.getElementById("hasil").innerText =
       "❌ Gagal terhubung ke server.";
-
-
-  }
-  finally{
-
-    /*
-       Beri jeda agar QR yang sama
-       tidak terbaca berkali-kali.
-    */
-
-    setTimeout(
-      function(){
-
-        sedangProsesScan =
-          false;
-
-      },
-      2500
-    );
 
   }
 
 }
-
 
 /* =====================================================
    MULAI SCANNER
