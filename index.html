@@ -5,509 +5,159 @@
 
 <meta charset="UTF-8">
 
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
 
-<title>Perpustakaan - Sistem Kunjungan</title>
-
+<title>Perpustakaan</title>
 
 <style>
-
-/* =====================================================
-   RESET
-===================================================== */
 
 *{
   box-sizing:border-box;
 }
 
-
-/* =====================================================
-   BODY
-===================================================== */
-
 body{
-
   margin:0;
-
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
-
+  font-family:Arial,sans-serif;
   background:#f1f5f9;
-
   color:#1e293b;
-
 }
 
-
-/* =====================================================
-   HEADER
-===================================================== */
-
 header{
-
   background:#0f766e;
-
   color:white;
-
-  padding:20px 25px;
-
-  box-shadow:
-    0 3px 10px rgba(0,0,0,.12);
-
+  padding:18px 25px;
 }
 
 header h1{
-
   margin:0;
-
-  font-size:26px;
-
+  font-size:24px;
 }
 
 header p{
-
-  margin:6px 0 0;
-
+  margin:5px 0 0;
   opacity:.9;
-
 }
-
-
-/* =====================================================
-   CONTAINER
-===================================================== */
 
 .container{
-
   max-width:1100px;
-
   margin:25px auto;
-
   padding:0 15px;
-
 }
-
-
-/* =====================================================
-   CARD
-===================================================== */
 
 .card{
-
   background:white;
-
   border-radius:15px;
-
   padding:20px;
-
   margin-bottom:20px;
-
-  box-shadow:
-    0 4px 15px rgba(0,0,0,.08);
-
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
 }
-
-.card h2{
-
-  margin-top:0;
-
-}
-
-
-/* =====================================================
-   BUTTON
-===================================================== */
 
 button{
-
   border:0;
-
   border-radius:8px;
-
   padding:12px 18px;
-
   cursor:pointer;
-
   font-weight:bold;
-
-  font-size:14px;
-
-  margin-right:6px;
-
-  margin-bottom:6px;
-
-}
-
-button:active{
-
-  transform:scale(.98);
-
 }
 
 .btn-test{
-
   background:#2563eb;
-
   color:white;
-
-}
-
-.btn-sound{
-
-  background:#7c3aed;
-
-  color:white;
-
 }
 
 .btn-scan{
-
   background:#059669;
-
   color:white;
-
 }
 
-.btn-stop{
-
-  background:#dc2626;
-
+.btn-suara{
+  background:#7c3aed;
   color:white;
-
+  margin-left:8px;
 }
-
-
-/* =====================================================
-   STATUS
-===================================================== */
 
 .status{
-
   margin-top:15px;
-
   padding:12px;
-
   border-radius:8px;
-
   background:#f1f5f9;
-
 }
-
-
-/* =====================================================
-   SCANNER
-===================================================== */
 
 .scanner{
-
   display:grid;
-
-  grid-template-columns:
-    1fr 1fr;
-
+  grid-template-columns:1fr 1fr;
   gap:20px;
-
-}
-
-
-/* =====================================================
-   CAMERA
-===================================================== */
-
-.camera-box{
-
-  text-align:center;
-
 }
 
 video{
-
   width:100%;
-
-  max-height:400px;
-
+  max-height:350px;
   background:#000;
-
   border-radius:12px;
-
-  object-fit:cover;
-
 }
 
-
-/* =====================================================
-   HASIL SCAN
-===================================================== */
-<div class="result">
-
-  <h3>Hasil Scan</h3>
-<img id="fotoSiswa" alt="Foto Siswa" style="max-width:180px;max-height:180px;">
-  <!-- FOTO SISWA -->
-  <img
-    id="fotoSiswa"
-    src=""
-    alt="Foto Siswa"
-    width="150"
-    height="180"
-  >
-
-  <div
-    id="nama"
-    class="nama">
-    -
-  </div>
-
-  <div
-    id="kelas"
-    class="kelas">
-    -
-  </div>
-
-  <p>Jumlah kunjungan siswa</p>
-
-  <div
-    id="jumlah"
-    class="jumlah">
-    0
-  </div>
-
-  <div id="hasil">
-    Menunggu scan...
-  </div>
-
+.result{
+  text-align:center;
+  padding:20px;
 }
 
-
-/* =====================================================
-   FOTO SISWA
-===================================================== */
-
+/* FOTO SISWA */
 #fotoSiswa{
-
-  width:140px;
-
-  height:170px;
-
+  width:150px;
+  height:180px;
   object-fit:cover;
-
-  border-radius:12px;
-
-  border:4px solid #0f766e;
-
+  border-radius:10px;
+  margin:10px auto;
   display:none;
-
-  margin:10px auto 15px;
-
-  background:#e2e8f0;
-
 }
-
-
-/* =====================================================
-   NAMA
-===================================================== */
 
 .nama{
-
   font-size:25px;
-
   font-weight:bold;
-
-  margin-top:10px;
-
 }
-
-
-/* =====================================================
-   KELAS
-===================================================== */
 
 .kelas{
-
   font-size:18px;
-
   margin:8px;
-
-  color:#475569;
-
-}
-
-
-/* =====================================================
-   JUMLAH
-===================================================== */
-
-.label-kunjungan{
-
-  margin-top:18px;
-
-  font-size:15px;
-
-  color:#64748b;
-
 }
 
 .jumlah{
-
-  font-size:50px;
-
+  font-size:45px;
   font-weight:bold;
-
   color:#059669;
-
-  margin:5px 0;
-
 }
 
-
-/* =====================================================
-   HASIL
-===================================================== */
-
-#hasil{
-
+.hasil{
   margin-top:15px;
-
-  padding:12px;
-
+  padding:10px;
   border-radius:8px;
-
-  background:#f8fafc;
-
-  min-height:45px;
-
-}
-
-
-/* =====================================================
-   DASHBOARD
-===================================================== */
-
-.dashboard-grid{
-
-  display:grid;
-
-  grid-template-columns:
-    repeat(3,1fr);
-
-  gap:15px;
-
-  margin-top:15px;
-
-}
-
-.stat-box{
-
-  background:#f8fafc;
-
-  border-radius:12px;
-
-  padding:20px;
-
-  text-align:center;
-
-}
-
-.stat-title{
-
-  font-size:14px;
-
-  color:#64748b;
-
-}
-
-.stat-number{
-
-  font-size:32px;
-
-  font-weight:bold;
-
-  margin-top:5px;
-
-  color:#0f766e;
-
-}
-
-
-/* =====================================================
-   TABLE
-===================================================== */
-
-.table-container{
-
-  overflow-x:auto;
-
 }
 
 table{
-
   width:100%;
-
   border-collapse:collapse;
-
 }
 
-th,
-td{
-
+th,td{
   padding:10px;
-
-  border-bottom:
-    1px solid #ddd;
-
+  border-bottom:1px solid #ddd;
   text-align:left;
-
 }
 
 th{
-
   background:#f8fafc;
-
 }
-
-
-/* =====================================================
-   EMPTY
-===================================================== */
-
-.empty{
-
-  text-align:center;
-
-  color:#64748b;
-
-  padding:20px;
-
-}
-
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
 
 @media(max-width:700px){
 
   .scanner{
-
     grid-template-columns:1fr;
-
   }
 
-  .dashboard-grid{
-
-    grid-template-columns:1fr;
-
-  }
-
-  header h1{
-
-    font-size:22px;
-
+  .btn-suara{
+    margin-left:0;
+    margin-top:8px;
   }
 
 }
@@ -520,109 +170,86 @@ th{
 <body>
 
 
-<!-- =====================================================
-     HEADER
-===================================================== -->
-
 <header>
 
-<h1>
-📚 PERPUSTAKAAN
-</h1>
+<h1>📚 PERPUSTAKAAN</h1>
 
-<p>
-Sistem Kunjungan Perpustakaan
-</p>
+<p>Sistem Kunjungan Perpustakaan</p>
 
 </header>
-
 
 
 <div class="container">
 
 
-<!-- =====================================================
+<!-- =================================================
      KONEKSI API
-===================================================== -->
+================================================= -->
 
 <div class="card">
 
-<h2>
-🔌 Koneksi Server
-</h2>
-
+<h2>🔌 Koneksi Server</h2>
 
 <button
   class="btn-test"
-  onclick="tesAPI()"
->
+  onclick="tesAPI()">
+
 🔌 TES API
+
 </button>
 
 
 <button
-  class="btn-sound"
-  onclick="testSuara()"
->
+  class="btn-suara"
+  onclick="testSuara()">
+
 🔊 TEST SUARA
+
 </button>
 
 
 <div
   id="statusAPI"
-  class="status"
->
+  class="status">
+
 Belum dites.
-</div>
 
 </div>
 
+</div>
 
 
-<!-- =====================================================
+
+<!-- =================================================
      SCANNER
-===================================================== -->
+================================================= -->
 
 <div class="card">
 
-<h2>
-📷 Scanner QR Siswa
-</h2>
+<h2>📷 Scanner QR Siswa</h2>
 
 
 <div class="scanner">
 
 
-<!-- =====================================================
-     CAMERA
-===================================================== -->
-
-<div class="camera-box">
+<div>
 
 <video
   id="video"
   autoplay
-  playsinline
->
+  playsinline>
 </video>
 
 
-<br>
+<br><br>
 
 
 <button
   class="btn-scan"
-  onclick="mulaiScanner()"
->
+  onclick="mulaiScanner()">
+
 📷 BUKA KAMERA
-</button>
 
-
-<button
-  class="btn-stop"
-  onclick="hentikanScanner()"
->
-⛔ STOP KAMERA
 </button>
 
 
@@ -630,33 +257,30 @@ Belum dites.
 
 
 
-<!-- =====================================================
-     HASIL
-===================================================== -->
+<!-- =================================================
+     HASIL SCAN
+================================================= -->
 
 <div class="result">
 
-<h3>
-Hasil Scan
-</h3>
+<h3>Hasil Scan</h3>
 
 
 <!-- FOTO SISWA -->
 
 <img
   id="fotoSiswa"
-  src=""
-  alt="Foto Siswa"
->
+  alt="Foto Siswa">
 
 
 <!-- NAMA -->
 
 <div
   id="nama"
-  class="nama"
->
+  class="nama">
+
 -
+
 </div>
 
 
@@ -664,124 +288,54 @@ Hasil Scan
 
 <div
   id="kelas"
-  class="kelas"
->
+  class="kelas">
+
 -
+
 </div>
 
 
-<!-- JUMLAH -->
-
-<div class="label-kunjungan">
-
+<p>
 Jumlah kunjungan siswa
+</p>
 
-</div>
 
+<!-- JUMLAH KUNJUNGAN -->
 
 <div
   id="jumlah"
-  class="jumlah"
->
+  class="jumlah">
+
 0
+
 </div>
 
 
 <div
   id="hasil"
->
+  class="hasil">
+
 Menunggu scan...
-</div>
-
-
-</div>
-
-</div>
 
 </div>
 
 
+</div>
 
-<!-- =====================================================
+</div>
+
+</div>
+
+
+
+<!-- =================================================
      DASHBOARD
-===================================================== -->
+================================================= -->
 
 <div class="card">
 
-<h2>
-📊 Kunjungan Hari Ini
-</h2>
+<h2>📊 Kunjungan Hari Ini</h2>
 
-
-<div class="dashboard-grid">
-
-
-<div class="stat-box">
-
-<div class="stat-title">
-Total Kunjungan
-</div>
-
-<div
-  id="totalHariIni"
-  class="stat-number"
->
-0
-</div>
-
-</div>
-
-
-<div class="stat-box">
-
-<div class="stat-title">
-Siswa Unik
-</div>
-
-<div
-  id="siswaUnik"
-  class="stat-number"
->
-0
-</div>
-
-</div>
-
-
-<div class="stat-box">
-
-<div class="stat-title">
-Jumlah Kelas
-</div>
-
-<div
-  id="jumlahKelas"
-  class="stat-number"
->
-0
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-
-
-<!-- =====================================================
-     KUNJUNGAN TERBARU
-===================================================== -->
-
-<div class="card">
-
-<h2>
-🕐 Kunjungan Terbaru
-</h2>
-
-
-<div class="table-container">
 
 <table>
 
@@ -789,38 +343,31 @@ Jumlah Kelas
 
 <tr>
 
-<th>
-Jam
-</th>
+<th>Total Kunjungan</th>
 
-<th>
-Nama
-</th>
+<th>Siswa Unik</th>
 
-<th>
-Kelas
-</th>
-
-<th>
-NISN
-</th>
+<th>Kelas</th>
 
 </tr>
 
 </thead>
 
 
-<tbody
-  id="recentData"
->
+<tbody>
 
 <tr>
 
-<td
-  colspan="4"
-  class="empty"
->
-Belum ada data.
+<td id="totalHariIni">
+0
+</td>
+
+<td id="siswaUnik">
+0
+</td>
+
+<td id="jumlahKelas">
+0
 </td>
 
 </tr>
@@ -831,22 +378,64 @@ Belum ada data.
 
 </div>
 
+
+
+<!-- =================================================
+     KUNJUNGAN TERBARU
+================================================= -->
+
+<div class="card">
+
+<h2>🕐 Kunjungan Terbaru</h2>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Jam</th>
+
+<th>Nama</th>
+
+<th>Kelas</th>
+
+<th>NISN</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="recentData">
+
+<tr>
+
+<td colspan="4">
+
+Belum ada data.
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
 </div>
 
 
 </div>
 
 
-
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
 
 <script>
 
 
 /* =====================================================
-   URL API GOOGLE APPS SCRIPT
+   URL GOOGLE APPS SCRIPT
 ===================================================== */
 
 const API_URL =
@@ -854,14 +443,14 @@ const API_URL =
 
 
 /* =====================================================
-   VARIABLE CAMERA
+   VARIABEL SCANNER
 ===================================================== */
 
 let stream = null;
 
 let scanning = false;
 
-let sedangProsesScan = false;
+let scanSedangDiproses = false;
 
 
 /* =====================================================
@@ -871,9 +460,7 @@ let sedangProsesScan = false;
 async function tesAPI(){
 
   const status =
-    document.getElementById(
-      "statusAPI"
-    );
+    document.getElementById("statusAPI");
 
 
   status.innerHTML =
@@ -884,17 +471,13 @@ async function tesAPI(){
 
     const response =
       await fetch(
-
         API_URL +
         "?action=test&time=" +
         Date.now(),
-
         {
           method:"GET",
-
           cache:"no-store"
         }
-
       );
 
 
@@ -925,14 +508,14 @@ async function tesAPI(){
     if(data.success){
 
       status.innerHTML =
-        "🟢 API TERHUBUNG<br><br>" +
+        "🟢 <b>API TERHUBUNG</b><br>" +
         data.message;
 
     }
     else{
 
       status.innerHTML =
-        "🔴 API ERROR<br><br>" +
+        "🔴 API ERROR<br>" +
         (
           data.message ||
           "Error"
@@ -941,6 +524,7 @@ async function tesAPI(){
     }
 
   }
+
   catch(error){
 
     console.error(
@@ -950,12 +534,13 @@ async function tesAPI(){
 
 
     status.innerHTML =
-      "🔴 GAGAL TERHUBUNG KE SERVER<br><br>" +
+      "🔴 <b>GAGAL TERHUBUNG KE SERVER</b><br><br>" +
       error.message;
 
   }
 
 }
+
 
 
 /* =====================================================
@@ -965,10 +550,7 @@ async function tesAPI(){
 function testSuara(){
 
   if(
-    !(
-      "speechSynthesis"
-      in window
-    )
+    !("speechSynthesis" in window)
   ){
 
     alert(
@@ -1012,6 +594,7 @@ function testSuara(){
 }
 
 
+
 /* =====================================================
    SUARA SELAMAT DATANG
 ===================================================== */
@@ -1022,10 +605,7 @@ function suaraSelamatDatang(
 ){
 
   if(
-    !(
-      "speechSynthesis"
-      in window
-    )
+    !("speechSynthesis" in window)
   ){
 
     return;
@@ -1039,16 +619,9 @@ function suaraSelamatDatang(
   const teks =
     "Selamat datang " +
     nama +
-    ". " +
-    "Kunjungan Anda yang ke " +
+    ". Kunjungan Anda yang ke " +
     jumlah +
     ".";
-
-
-  console.log(
-    "SUARA:",
-    teks
-  );
 
 
   const ucapan =
@@ -1080,8 +653,9 @@ function suaraSelamatDatang(
 }
 
 
+
 /* =====================================================
-   LOAD DASHBOARD
+   DASHBOARD
 ===================================================== */
 
 async function loadDashboard(){
@@ -1097,7 +671,6 @@ async function loadDashboard(){
 
         {
           method:"GET",
-
           cache:"no-store"
         }
 
@@ -1135,15 +708,16 @@ async function loadDashboard(){
     }
 
 
+
     /* TOTAL */
 
     document.getElementById(
       "totalHariIni"
     ).innerText =
       Number(
-        data.statistics.total ||
-        0
+        data.statistics.total || 0
       );
+
 
 
     /* SISWA UNIK */
@@ -1152,9 +726,9 @@ async function loadDashboard(){
       "siswaUnik"
     ).innerText =
       Number(
-        data.statistics.unique ||
-        0
+        data.statistics.unique || 0
       );
+
 
 
     /* KELAS */
@@ -1163,13 +737,13 @@ async function loadDashboard(){
       "jumlahKelas"
     ).innerText =
       Number(
-        data.statistics.kelas ||
-        0
+        data.statistics.kelas || 0
       );
 
 
+
     /* =================================================
-       RECENT
+       DATA TERBARU
     ================================================= */
 
     const tbody =
@@ -1178,8 +752,7 @@ async function loadDashboard(){
       );
 
 
-    tbody.innerHTML =
-      "";
+    tbody.innerHTML = "";
 
 
     if(
@@ -1191,11 +764,10 @@ async function loadDashboard(){
 
         <tr>
 
-          <td
-            colspan="4"
-            class="empty"
-          >
+          <td colspan="4">
+
             Belum ada kunjungan hari ini.
+
           </td>
 
         </tr>
@@ -1207,10 +779,11 @@ async function loadDashboard(){
     }
 
 
+
     data.recent.forEach(
       function(item){
 
-        const tr =
+        const row =
           document.createElement(
             "tr"
           );
@@ -1252,31 +825,32 @@ async function loadDashboard(){
           item.nisn || "";
 
 
-        tr.appendChild(
+        row.appendChild(
           tdJam
         );
 
-        tr.appendChild(
+        row.appendChild(
           tdNama
         );
 
-        tr.appendChild(
+        row.appendChild(
           tdKelas
         );
 
-        tr.appendChild(
+        row.appendChild(
           tdNisn
         );
 
 
         tbody.appendChild(
-          tr
+          row
         );
 
       }
     );
 
   }
+
   catch(error){
 
     console.error(
@@ -1289,141 +863,311 @@ async function loadDashboard(){
 }
 
 
+
 /* =====================================================
-   PROSES SCAN
+   PROSES SCAN QR
 ===================================================== */
 
 async function prosesScan(code){
 
-  code = String(code || "").trim();
+  code =
+    String(
+      code || ""
+    ).trim();
+
 
   if(!code){
+
     return;
+
   }
+
+
+  if(
+    scanSedangDiproses
+  ){
+
+    return;
+
+  }
+
+
+  scanSedangDiproses =
+    true;
+
 
   try{
 
-    document.getElementById("hasil").innerText =
+
+    document.getElementById(
+      "hasil"
+    ).innerText =
       "⏳ Memproses QR...";
+
 
     const url =
       API_URL +
       "?action=processScan" +
       "&code=" +
-      encodeURIComponent(code) +
+      encodeURIComponent(
+        code
+      ) +
       "&time=" +
       Date.now();
 
-    const response = await fetch(url, {
-      method: "GET",
-      cache: "no-store"
-    });
+
+    console.log(
+      "SCAN URL:",
+      url
+    );
+
+
+    const response =
+      await fetch(
+        url,
+        {
+          method:"GET",
+          cache:"no-store"
+        }
+      );
+
 
     if(!response.ok){
-      throw new Error("HTTP " + response.status);
+
+      throw new Error(
+        "HTTP " +
+        response.status
+      );
+
     }
 
-    const data = await response.json();
 
-    console.log("HASIL SCAN:", data);
+    const data =
+      await response.json();
+
+
+    console.log(
+      "SCAN RESULT:",
+      data
+    );
+
+
+    /* =================================================
+       JIKA GAGAL
+    ================================================= */
 
     if(!data.success){
 
-      document.getElementById("hasil").innerText =
-        "❌ " + (data.message || "QR tidak terdaftar.");
+      document.getElementById(
+        "hasil"
+      ).innerText =
+        "❌ " +
+        (
+          data.message ||
+          "QR tidak terdaftar."
+        );
+
+
+      scanSedangDiproses =
+        false;
+
 
       return;
+
     }
 
-    /* ==========================================
-       TAMPILKAN DATA SISWA
-    ========================================== */
 
-    document.getElementById("nama").innerText =
-      data.student.nama || "-";
 
-    document.getElementById("kelas").innerText =
-      data.student.kelas || "-";
+    /* =================================================
+       DATA SISWA
+    ================================================= */
 
-    /* ==========================================
+    const student =
+      data.student || {};
+
+
+
+    /* =================================================
+       NAMA
+    ================================================= */
+
+    document.getElementById(
+      "nama"
+    ).innerText =
+      student.nama || "-";
+
+
+
+    /* =================================================
+       KELAS
+    ================================================= */
+
+    document.getElementById(
+      "kelas"
+    ).innerText =
+      student.kelas || "-";
+
+
+
+    /* =================================================
        JUMLAH KUNJUNGAN
-       NILAI DARI CODE.GS
-    ========================================== */
+       
+       Nilai ini berasal langsung
+       dari Code.gs
+    ================================================= */
 
-    document.getElementById("jumlah").innerText =
-      Number(data.totalKunjungan || 1);
+    const jumlah =
+      Number(
+        data.totalKunjungan || 0
+      );
 
-    /* ==========================================
+
+    document.getElementById(
+      "jumlah"
+    ).innerText =
+      jumlah;
+
+
+
+    /* =================================================
        FOTO SISWA
-    ========================================== */
+    ================================================= */
 
-    const foto = document.getElementById("fotoSiswa");
+    const foto =
+      document.getElementById(
+        "fotoSiswa"
+      );
 
-    if(foto){
 
-      if(data.student.foto){
+    const urlFoto =
+      String(
+        student.foto || ""
+      ).trim();
 
-        foto.src = data.student.foto;
-        foto.style.display = "block";
 
-      }
-      else{
-
-        foto.removeAttribute("src");
-        foto.style.display = "none";
-
-      }
-
-    }
-
-    /* ==========================================
-       HASIL
-    ========================================== */
-
-    document.getElementById("hasil").innerHTML =
-      "✅ Kunjungan berhasil dicatat<br>" +
-      data.tanggal +
-      " " +
-      data.jam;
-
-    /* ==========================================
-       SUARA
-    ========================================== */
-
-    suaraSelamatDatang(
-      data.student.nama || "siswa",
-      Number(data.totalKunjungan || 1)
+    console.log(
+      "URL FOTO SISWA:",
+      urlFoto
     );
 
-    /* ==========================================
+
+    if(
+      urlFoto !== ""
+    ){
+
+      foto.src =
+        urlFoto;
+
+
+      foto.style.display =
+        "block";
+
+
+      foto.onerror =
+        function(){
+
+          console.log(
+            "Foto tidak dapat dibuka:",
+            urlFoto
+          );
+
+
+          foto.style.display =
+            "none";
+
+        };
+
+    }
+    else{
+
+      foto.removeAttribute(
+        "src"
+      );
+
+
+      foto.style.display =
+        "none";
+
+    }
+
+
+
+    /* =================================================
+       HASIL
+    ================================================= */
+
+    document.getElementById(
+      "hasil"
+    ).innerHTML =
+
+      "✅ <b>Kunjungan berhasil dicatat</b><br>" +
+
+      (
+        data.tanggal || ""
+      ) +
+
+      " " +
+
+      (
+        data.jam || ""
+      );
+
+
+
+    /* =================================================
+       SUARA SELAMAT DATANG
+    ================================================= */
+
+    suaraSelamatDatang(
+      student.nama || "siswa",
+      jumlah
+    );
+
+
+
+    /* =================================================
        UPDATE DASHBOARD
-    ========================================== */
+    ================================================= */
 
     await loadDashboard();
 
   }
+
   catch(error){
 
-    console.error("SCAN ERROR:", error);
+    console.error(
+      "SCAN ERROR:",
+      error
+    );
 
-    document.getElementById("hasil").innerText =
+
+    document.getElementById(
+      "hasil"
+    ).innerText =
       "❌ Gagal terhubung ke server.";
+
+
+  }
+
+  finally{
+
+    scanSedangDiproses =
+      false;
 
   }
 
 }
 
+
+
 /* =====================================================
-   MULAI SCANNER
+   BUKA KAMERA
 ===================================================== */
 
 async function mulaiScanner(){
 
   try{
 
-    /* =================================================
-       CEK BROWSER
-    ================================================= */
 
     if(
       !navigator.mediaDevices ||
@@ -1431,26 +1175,28 @@ async function mulaiScanner(){
     ){
 
       throw new Error(
-        "Browser tidak mendukung akses kamera."
+        "Browser tidak mendukung kamera."
       );
 
     }
 
 
-    /* =================================================
-       JIKA KAMERA SUDAH AKTIF
-    ================================================= */
+    /* Jika kamera lama masih aktif */
 
     if(stream){
 
-      hentikanScanner();
+      stream
+        .getTracks()
+        .forEach(
+          function(track){
+
+            track.stop();
+
+          }
+        );
 
     }
 
-
-    /* =================================================
-       MINTA IZIN KAMERA
-    ================================================= */
 
     stream =
       await navigator.mediaDevices
@@ -1458,17 +1204,16 @@ async function mulaiScanner(){
 
           video:{
 
-            facingMode:
-              {
-                ideal:
-                  "environment"
-              }
+            facingMode:{
+              ideal:"environment"
+            }
 
           },
 
           audio:false
 
         });
+
 
 
     const video =
@@ -1484,20 +1229,20 @@ async function mulaiScanner(){
     await video.play();
 
 
-    scanning =
-      true;
-
-
     document.getElementById(
       "hasil"
     ).innerText =
       "🟢 Kamera aktif. Arahkan QR ke kamera.";
 
 
+    scanning =
+      true;
+
+
     mulaiBacaQR();
 
-
   }
+
   catch(error){
 
     console.error(
@@ -1509,62 +1254,12 @@ async function mulaiScanner(){
     document.getElementById(
       "hasil"
     ).innerText =
-
-      "❌ Kamera tidak dapat dibuka." +
-      "\n\n" +
-
-      error.message;
-
+      "❌ Kamera tidak dapat dibuka. Pastikan izin kamera diberikan.";
 
   }
 
 }
 
-
-/* =====================================================
-   STOP CAMERA
-===================================================== */
-
-function hentikanScanner(){
-
-  scanning =
-    false;
-
-
-  if(stream){
-
-    stream
-      .getTracks()
-      .forEach(
-        function(track){
-
-          track.stop();
-
-        }
-      );
-
-    stream =
-      null;
-
-  }
-
-
-  const video =
-    document.getElementById(
-      "video"
-    );
-
-
-  video.srcObject =
-    null;
-
-
-  document.getElementById(
-    "hasil"
-  ).innerText =
-    "⛔ Kamera dihentikan.";
-
-}
 
 
 /* =====================================================
@@ -1573,7 +1268,9 @@ function hentikanScanner(){
 
 function mulaiBacaQR(){
 
-  if(!scanning){
+  if(
+    !scanning
+  ){
 
     return;
 
@@ -1587,8 +1284,7 @@ function mulaiBacaQR(){
 
 
   if(
-    video.readyState <
-    2 ||
+    video.readyState < 2 ||
     video.videoWidth === 0 ||
     video.videoHeight === 0
   ){
@@ -1626,131 +1322,90 @@ function mulaiBacaQR(){
 
 
   context.drawImage(
-
     video,
-
     0,
-
     0,
-
     canvas.width,
-
     canvas.height
-
   );
 
 
-  /* =================================================
-     CEK jsQR
-  ================================================= */
-
   if(
-    typeof jsQR !==
+    typeof jsQR ===
     "function"
   ){
 
-    document.getElementById(
-      "hasil"
-    ).innerText =
-      "❌ Library QR belum dimuat.";
+    try{
+
+      const imageData =
+        context.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
 
 
-    requestAnimationFrame(
-      mulaiBacaQR
-    );
+      const code =
+        jsQR(
+          imageData.data,
+          imageData.width,
+          imageData.height,
+          {
+            inversionAttempts:
+              "attemptBoth"
+          }
+        );
 
 
-    return;
+      if(
+        code &&
+        code.data &&
+        !scanSedangDiproses
+      ){
 
-  }
-
-
-  try{
-
-    const imageData =
-      context.getImageData(
-
-        0,
-
-        0,
-
-        canvas.width,
-
-        canvas.height
-
-      );
+        scanning =
+          false;
 
 
-    const code =
-      jsQR(
-
-        imageData.data,
-
-        imageData.width,
-
-        imageData.height
-
-      );
+        prosesScan(
+          code.data
+        );
 
 
-    if(code){
+        /*
+         * Beri jeda agar QR yang sama
+         * tidak langsung terbaca berkali-kali
+         */
 
-      console.log(
-        "QR TERBACA:",
-        code.data
-      );
-
-
-      /*
-         Jangan baca QR lain
-         selama proses berlangsung.
-      */
-
-      scanning =
-        false;
-
-
-      prosesScan(
-        code.data
-      );
-
-
-      /*
-         Setelah 2,5 detik
-         scanner aktif lagi.
-      */
-
-      setTimeout(
-
-        function(){
-
-          if(stream){
+        setTimeout(
+          function(){
 
             scanning =
               true;
 
+
             mulaiBacaQR();
 
-          }
-
-        },
-
-        2500
-
-      );
+          },
+          3000
+        );
 
 
-      return;
+        return;
+
+      }
 
     }
 
-  }
-  catch(error){
+    catch(error){
 
-    console.error(
-      "QR READ ERROR:",
-      error
-    );
+      console.error(
+        "QR ERROR:",
+        error
+      );
+
+    }
 
   }
 
@@ -1760,6 +1415,39 @@ function mulaiBacaQR(){
   );
 
 }
+
+
+
+/* =====================================================
+   STOP KAMERA
+===================================================== */
+
+function stopScanner(){
+
+  scanning =
+    false;
+
+
+  if(stream){
+
+    stream
+      .getTracks()
+      .forEach(
+        function(track){
+
+          track.stop();
+
+        }
+      );
+
+
+    stream =
+      null;
+
+  }
+
+}
+
 
 
 /* =====================================================
@@ -1781,61 +1469,18 @@ window.addEventListener(
 );
 
 
+
 /* =====================================================
-   AUTO REFRESH DASHBOARD
-   SETIAP 10 DETIK
+   REFRESH DASHBOARD SETIAP 10 DETIK
 ===================================================== */
 
 setInterval(
-
   function(){
 
     loadDashboard();
 
   },
-
   10000
-
-);
-
-
-/* =====================================================
-   KETIKA TAB DITINGGALKAN
-===================================================== */
-
-document.addEventListener(
-  "visibilitychange",
-  function(){
-
-    if(
-      document.hidden
-    ){
-
-      /*
-         Jangan mematikan kamera.
-         Hanya hentikan pembacaan sementara.
-      */
-
-      scanning =
-        false;
-
-    }
-    else{
-
-      if(
-        stream
-      ){
-
-        scanning =
-          true;
-
-        mulaiBacaQR();
-
-      }
-
-    }
-
-  }
 );
 
 
@@ -1848,8 +1493,8 @@ document.addEventListener(
 ===================================================== -->
 
 <script
-  src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"
-></script>
+  src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js">
+</script>
 
 
 </body>
