@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scanner QR Perpustakaan</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #166534;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #reader {
+      margin-top: 20px;
+    }
+
+    #status {
+      margin-top: 15px;
+      padding: 12px;
+      background: #e2e8f0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>SCANNER QR PERPUSTAKAAN</h2>
+    <p>SMA NEGERI 1 SIMPANG EMPAT</p>
+
+    <div id="reader"></div>
+
+    <button id="start" onclick="mulaiScan()">
+      MULAI SCAN QR
+    </button>
+
+    <div id="status">
+      Tekan tombol untuk membuka kamera.
+    </div>
+  </div>
+
+<script>
+  let scanner = null;
+  let aktif = false;
+  let selesai = false;
+
+  async function mulaiScan() {
+    if (aktif || selesai) return;
+
+    const status = document.getElementById('status');
+    status.textContent = 'Meminta izin kamera...';
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      status.textContent = 'Browser tidak mendukung akses kamera.';
+      return;
+    }
+
+    try {
+      scanner = new Html5Qrcode('reader');
+
+      let cameras = await Html5Qrcode.getCameras();
+
+      if (!cameras.length) {
+        throw new Error('Kamera tidak ditemukan.');
+      }
+
+      // Utamakan kamera dengan label belakang jika tersedia.
+      let selected = cameras.find(c =>
+        /back|rear|environment/i.test(c.label)
+      ) || cameras[0];
+
+      await scanner.start(
+        selected.id,
+        {
+          fps: 10,
+          qrbox: { width: 250, height: 250 }
+        },
+        async function(decodedText) {
+          if (selesai) return;
+          selesai = true;
+
+          status.textContent = 'QR berhasil dibaca. Mengirim data...';
+
+          try {
+            await scanner.stop();
+            await scanner.clear();
+          } catch(e) {}
+
+          if (window.opener && !window.opener.closed) {
+            window.opener.postMessage({
+              type: 'QR_SCAN',
+              text: decodedText
+            }, '*');
+
+            status.textContent = 'Berhasil! Kembali ke aplikasi perpustakaan.';
+
+            setTimeout(() => window.close(), 1000);
+          } else {
+            status.textContent =
+              'Jendela aplikasi utama tidak ditemukan.';
+          }
+        },
+        function(error) {
+          // Abaikan kesalahan pembacaan QR sementara.
+        }
+      );
+
+      aktif = true;
+      status.textContent = 'Kamera aktif. Arahkan QR Code ke kamera.';
+
+    } catch(error) {
+      console.error(error);
+      status.textContent =
+        'Kamera gagal dibuka: ' +
+        (error.message || error);
+    }
+  }
+</script>
+</body>
+</html>
