@@ -119,21 +119,49 @@ function jsonp(params) {
  });
 }
 
-async function mulaiKamera(){
- try{
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-   throw new Error('Browser tidak mendukung kamera. Buka melalui Chrome.');
+
+async function mulaiKamera() {
+  const video = document.getElementById('video');
+  const tombol = document.getElementById('kamera');
+
+  try {
+    status('Meminta izin kamera POCO X6...');
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      throw new Error('Browser tidak mendukung akses kamera.');
+    }
+
+    // Hentikan kamera sebelumnya jika masih aktif
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      stream = null;
+    }
+
+    // Meminta kamera belakang
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: 'environment',
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      }
+    });
+
+    video.srcObject = stream;
+
+    await video.play();
+
+    document.getElementById('scan').disabled = false;
+
+    status('Kamera belakang aktif. Silakan arahkan kartu siswa.');
+
+  } catch (error) {
+    console.error(error);
+    status('Kamera gagal dibuka: ' + error.name + ' - ' + error.message);
   }
-  stream=await navigator.mediaDevices.getUserMedia({
-   video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},
-   audio:false
-  });
-  document.getElementById('video').srcObject=stream;
-  document.getElementById('scan').disabled=false;
-  status('Kamera aktif. Arahkan kartu ke kamera.');
- }catch(e){
-  status('Gagal membuka kamera: '+e.message);
- }
+}
+
 }
 
 function matikanKamera(){
