@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi Siswa - SMAN 1 Simpang Empat</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#1e293b}
+.container{max-width:520px;margin:auto;background:white;padding:18px;border-radius:15px;box-shadow:0 3px 12px #0002}
+h2{text-align:center;color:#14532d;font-size:21px}
+p{text-align:center;font-size:14px}
+video{width:100%;background:#111;border-radius:10px;max-height:420px;object-fit:cover}
+button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:9px;background:#166534;color:white;font-size:16px;font-weight:bold}
+button.secondary{background:#475569}
+button:disabled{opacity:.5}
+select,input{width:100%;padding:12px;margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+#hasil{margin-top:15px;padding:12px;background:#f8fafc;border-radius:9px;line-height:1.7}
+#status{text-align:center;font-weight:bold;margin:12px 0;color:#166534}
+.foto{width:100px;height:120px;object-fit:cover;border-radius:8px;display:block;margin:10px auto}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>ABSENSI DIGITAL SISWA</h2>
+<p>SMAN 1 SIMPANG EMPAT<br>Kabupaten Karo</p>
+
+<label><b>Pilih Absensi</b></label>
+<select id="mode">
+<option value="datang">Kedatangan</option>
+<option value="pulang">Kepulangan</option>
+</select>
+
+<video id="video" autoplay playsinline muted></video>
+
+<button id="kamera" onclick="mulaiKamera()">BUKA KAMERA</button>
+<button id="scan" onclick="bacaKartu()" disabled>SCAN KARTU SISWA</button>
+<button class="secondary" onclick="matikanKamera()">MATIKAN KAMERA</button>
+
+<div id="status">Kamera belum diaktifkan.</div>
+
+<label><b>Jika OCR tidak terbaca, masukkan NISN manual:</b></label>
+<input id="nisn" inputmode="numeric" maxlength="10" placeholder="Masukkan 10 digit NISN">
+<button class="secondary" onclick="prosesNISN()">CARI SISWA / ABSEN</button>
+
+<div id="hasil">Data siswa akan muncul di sini.</div>
+</div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbyD7N4os1lnoeeNR3NJLRLQhHn-xhoe6leOdkIzVZEgc1m1UmG1ruMnlq-WRNzlAK7ZKw/exec";
+let stream = null;
+let sibuk = false;
+
+function status(teks){document.getElementById('status').textContent=teks;}
+
+function jsonp(params){
+ return new Promise((resolve,reject)=>{
+  const callback='cbAbsensi'+Date.now()+Math.floor(Math.random()*10000);
+  const script=document.createElement('script');
+  const timeout=setTimeout(()=>{
+   bersihkan();
+   reject(new Error('Koneksi ke server habis waktu. Periksa internet.'));
+  },20000);
+
+  function bersihkan(){
+   clearTimeout(timeout);
+   script.remove();
+   delete window[callback];
+  }
+
+  window[callback]=data=>{
+   bersihkan();
+   resolve(data);
+  };
+
+  params.callback=callback;
+  script.src=API+'?'+new URLSearchParams(params).toString();
+  script.onerror=()=>{
+   bersihkan();
+   reject(new Error('Tidak dapat menghubungi server absensi.'));
+  };
+  document.body.appendChild(script);
+ });
+}
+
+async function mulaiKamera(){
+ try{
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+   throw new Error('Browser tidak mendukung kamera. Buka melalui Chrome.');
+  }
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},
+   audio:false
+  });
+  document.getElementById('video').srcObject=stream;
+  document.getElementById('scan').disabled=false;
+  status('Kamera aktif. Arahkan kartu ke kamera.');
+ }catch(e){
+  status('Gagal membuka kamera: '+e.message);
+ }
+}
+
+function matikanKamera(){
+ if(stream)stream.getTracks().forEach(t=>t.stop());
+ stream=null;
+ document.getElementById('video').srcObject=null;
+ document.getElementById('scan').disabled=true;
+ status('Kamera dimatikan.');
+}
+
+async function bacaKartu(){
+ if(sibuk)return;
+ sibuk=true;
+ const btn=document.getElementById('scan');
+ btn.disabled=true;
+ try{
+  status('Sedang membaca kartu. Mohon tunggu...');
+  const video=document.getElementById('video');
+  if(!video.videoWidth)throw new Error('Kamera belum siap.');
+
+  const canvas=document.createElement('canvas');
+  canvas.width=video.videoWidth;
+  canvas.height=video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);
+
+  const hasil=await Tesseract.recognize(canvas,'eng',{
+   logger:m=>{
+    if(m.status==='recognizing text'){
+     status('Membaca kartu: '+Math.round(m.progress*100)+'%');
+    }
+   }
+  });
+
+  const teks=hasil.data.text;
+  const angka=teks.replace(/\D/g,'');
+  const cocok=angka.match(/\d{10}/);
+
+  if(!cocok)throw new Error('NISN belum terbaca. Dekatkan kartu dan coba lagi.');
+  document.getElementById('nisn').value=cocok[0];
+  await prosesNISN();
+ }catch(e){
+  status(e.message);
+ }finally{
+  sibuk=false;
+  btn.disabled=!stream;
+ }
+}
+
+async function prosesNISN(){
+ const nisn=document.getElementById('nisn').value.replace(/\D/g,'');
+ const mode=document.getElementById('mode').value;
+ const hasil=document.getElementById('hasil');
+
+ if(nisn.length!==10){
+  status('NISN harus terdiri dari 10 angka.');
+  return;
+ }
+
+ hasil.innerHTML='Memeriksa data siswa...';
+ status('Menghubungi server absensi...');
+
+ try{
+  const cari=await jsonp({action:'cariSiswa',nisn});
+  if(!cari.ok)throw new Error(cari.error||'Siswa tidak ditemukan.');
+
+  const siswa=cari.data;
+  hasil.innerHTML=
+   '<b>Nama:</b> '+aman(siswa.nama)+'<br>'+
+   '<b>NISN:</b> '+aman(siswa.nisn)+'<br>'+
+   '<b>Kelas:</b> '+aman(siswa.kelas);
+
+  const simpan=await jsonp({action:'simpanAbsensi',nisn,mode});
+  if(!simpan.ok)throw new Error(simpan.error||'Absensi gagal disimpan.');
+
+  status(simpan.message);
+  hasil.innerHTML+='<p style="color:green;font-weight:bold">ABSENSI TERCATAT</p>';
+ }catch(e){
+  status(e.message);
+ }
+}
+
+function aman(teks){
+ const el=document.createElement('span');
+ el.textContent=String(teks||'');
+ return el.innerHTML;
+}
+</script>
+</body>
+</html>
