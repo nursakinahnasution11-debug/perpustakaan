@@ -227,6 +227,7 @@ function matikanKamera() {
 }
 
 // MEMBACA KARTU DENGAN OCR
+
 async function bacaKartu() {
   if (sibuk) return;
 
@@ -236,7 +237,7 @@ async function bacaKartu() {
   btn.disabled = true;
 
   try {
-    status('Sedang membaca kartu. Mohon tunggu...');
+    status('Sedang membaca NISN pada kartu...');
 
     const video = document.getElementById('video');
 
@@ -245,31 +246,49 @@ async function bacaKartu() {
     }
 
     const canvas = document.createElement('canvas');
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext('2d');
 
-    canvas.getContext('2d').drawImage(video, 0, 0);
+    // Ambil bagian tengah kartu sebagai area pembacaan
+    const lebar = video.videoWidth;
+    const tinggi = video.videoHeight;
+
+    canvas.width = lebar;
+    canvas.height = tinggi;
+
+    ctx.drawImage(video, 0, 0, lebar, tinggi);
 
     if (!window.Tesseract) {
       throw new Error('Mesin OCR belum berhasil dimuat.');
     }
 
-    const hasil = await Tesseract.recognize(canvas, 'eng', {
-      logger: m => {
-        if (m.status === 'recognizing text') {
-          status('Membaca kartu: ' + Math.round(m.progress * 100) + '%');
+    const hasil = await Tesseract.recognize(
+      canvas,
+      'eng',
+      {
+        logger: m => {
+          if (m.status === 'recognizing text') {
+            status('Membaca kartu: ' +
+              Math.round(m.progress * 100) + '%');
+          }
         }
       }
-    });
+    );
 
-    const angka = hasil.data.text.replace(/\D/g, '');
+    const teks = hasil.data.text;
+
+    // Bersihkan hasil OCR dan cari kelompok angka 10 digit
+    const angka = teks.replace(/[^0-9]/g, '');
     const cocok = angka.match(/\d{10}/);
 
     if (!cocok) {
-      throw new Error('NISN belum terbaca. Dekatkan kartu dan coba lagi.');
+      throw new Error(
+        'NISN belum terbaca. Pastikan tulisan NISN jelas dan kartu memenuhi layar.'
+      );
     }
 
     document.getElementById('nisn').value = cocok[0];
+
+    status('NISN terbaca: ' + cocok[0]);
 
     await prosesNISN();
 
