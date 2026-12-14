@@ -161,8 +161,6 @@ async function mulaiKamera() {
   }
 }
 
-}
-
 function matikanKamera(){
  if(stream)stream.getTracks().forEach(t=>t.stop());
  stream=null;
