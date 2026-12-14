@@ -275,7 +275,7 @@ async function bacaKartu() {
     );
 
     const teks = hasil.data.text;
-
+alert('HASIL OCR:\n' + teks);
     // Bersihkan hasil OCR dan cari kelompok angka 10 digit
     const angka = teks.replace(/[^0-9]/g, '');
     const cocok = angka.match(/\d{10}/);
