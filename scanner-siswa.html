@@ -5,36 +5,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Absensi Siswa - SMAN 1 Simpang Empat</title>
+
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:16px;color:#1e293b}
-.container{max-width:520px;margin:auto;background:white;padding:18px;border-radius:15px;box-shadow:0 3px 12px #0002}
-h2{text-align:center;color:#14532d;font-size:21px}
-p{text-align:center;font-size:14px}
-video{width:100%;background:#111;border-radius:10px;max-height:420px;object-fit:cover}
-button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:9px;background:#166534;color:white;font-size:16px;font-weight:bold}
-button.secondary{background:#475569}
-button:disabled{opacity:.5}
-select,input{width:100%;padding:12px;margin-top:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
-#hasil{margin-top:15px;padding:12px;background:#f8fafc;border-radius:9px;line-height:1.7}
-#status{text-align:center;font-weight:bold;margin:12px 0;color:#166534}
-.foto{width:100px;height:120px;object-fit:cover;border-radius:8px;display:block;margin:10px auto}
+* { box-sizing:border-box; }
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  margin:0;
+  padding:16px;
+  color:#1e293b;
+}
+
+.container {
+  max-width:520px;
+  margin:auto;
+  background:white;
+  padding:18px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #0002;
+}
+
+h2 {
+  text-align:center;
+  color:#14532d;
+  font-size:21px;
+}
+
+p {
+  text-align:center;
+  font-size:14px;
+}
+
+video {
+  width:100%;
+  background:#111;
+  border-radius:10px;
+  max-height:420px;
+  object-fit:cover;
+}
+
+button {
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:0;
+  border-radius:9px;
+  background:#166534;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+
+button.secondary { background:#475569; }
+button:disabled { opacity:.5; }
+
+select,input {
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:16px;
+}
+
+#hasil {
+  margin-top:15px;
+  padding:12px;
+  background:#f8fafc;
+  border-radius:9px;
+  line-height:1.7;
+}
+
+#status {
+  text-align:center;
+  font-weight:bold;
+  margin:12px 0;
+  color:#166534;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <h2>ABSENSI DIGITAL SISWA</h2>
 <p>SMAN 1 SIMPANG EMPAT<br>Kabupaten Karo</p>
 
 <label><b>Pilih Absensi</b></label>
 <select id="mode">
-<option value="datang">Kedatangan</option>
-<option value="pulang">Kepulangan</option>
+  <option value="datang">Kedatangan</option>
+  <option value="pulang">Kepulangan</option>
 </select>
 
 <video id="video" autoplay playsinline muted></video>
-<button id="kamera" onclick="alert(typeof mulaiKamera)">BUKA KAMERA</button>
+
+<button id="kamera" onclick="mulaiKamera()">BUKA KAMERA</button>
 <button id="scan" onclick="bacaKartu()" disabled>SCAN KARTU SISWA</button>
 <button class="secondary" onclick="matikanKamera()">MATIKAN KAMERA</button>
 
@@ -42,37 +110,43 @@ select,input{width:100%;padding:12px;margin-top:8px;border:1px solid #cbd5e1;bor
 
 <label><b>Jika OCR tidak terbaca, masukkan NISN manual:</b></label>
 <input id="nisn" inputmode="numeric" maxlength="10" placeholder="Masukkan 10 digit NISN">
+
 <button class="secondary" onclick="prosesNISN()">CARI SISWA / ABSEN</button>
 
 <div id="hasil">Data siswa akan muncul di sini.</div>
+
 </div>
 
 <script>
 const API = "https://script.google.com/macros/s/AKfycbyD7N4os1lnoeeNR3NJLRLQhHn-xhoe6leOdkIzVZEgc1m1UmG1ruMnlq-WRNzlAK7ZKw/exec";
+
 let stream = null;
 let sibuk = false;
 
-function status(teks){document.getElementById('status').textContent=teks;}
+function status(teks) {
+  document.getElementById('status').textContent = teks;
+}
 
-
+// KONEKSI KE GOOGLE APPS SCRIPT
 function jsonp(params) {
   return new Promise((resolve, reject) => {
     const callback = 'cbAbsensi' + Date.now();
     const script = document.createElement('script');
+
     let selesai = false;
 
-    const bersihkan = () => {
+    const timer = setTimeout(() => {
+      bersihkan();
+      reject(new Error('Server tidak merespons. Periksa internet.'));
+    }, 30000);
+
+    function bersihkan() {
       if (selesai) return;
       selesai = true;
       clearTimeout(timer);
       script.remove();
       delete window[callback];
-    };
-
-    const timer = setTimeout(() => {
-      bersihkan();
-      reject(new Error('Server tidak merespons. Coba lagi.'));
-    }, 30000);
+    }
 
     window[callback] = function(data) {
       bersihkan();
@@ -89,66 +163,42 @@ function jsonp(params) {
 
     script.onerror = function() {
       bersihkan();
-      reject(new Error('Gagal memuat respons server. Periksa akses Google Apps Script.'));
+      reject(new Error('Gagal menghubungi server absensi.'));
     };
 
     document.head.appendChild(script);
   });
 }
-,20000);
 
-  function bersihkan(){
-   clearTimeout(timeout);
-   script.remove();
-   delete window[callback];
-  }
-
-  window[callback]=data=>{
-   bersihkan();
-   resolve(data);
-  };
-
-  params.callback=callback;
-  script.src=API+'?'+new URLSearchParams(params).toString();
-  script.onerror=()=>{
-   bersihkan();
-   reject(new Error('Tidak dapat menghubungi server absensi.'));
-  };
-  document.body.appendChild(script);
- });
-}
-
-
+// MEMBUKA KAMERA BELAKANG
 async function mulaiKamera() {
   const video = document.getElementById('video');
   const tombol = document.getElementById('kamera');
 
-  try {
-    status('Meminta izin kamera POCO X6...');
+  tombol.disabled = true;
+  status('Meminta izin kamera POCO X6...');
 
+  try {
     if (!navigator.mediaDevices ||
         !navigator.mediaDevices.getUserMedia) {
       throw new Error('Browser tidak mendukung akses kamera.');
     }
 
-    // Hentikan kamera sebelumnya jika masih aktif
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
       stream = null;
     }
 
-    // Meminta kamera belakang
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
-        facingMode: 'environment',
+        facingMode: { ideal: 'environment' },
         width: { ideal: 1280 },
         height: { ideal: 720 }
       }
     });
 
     video.srcObject = stream;
-
     await video.play();
 
     document.getElementById('scan').disabled = false;
@@ -158,93 +208,143 @@ async function mulaiKamera() {
   } catch (error) {
     console.error(error);
     status('Kamera gagal dibuka: ' + error.name + ' - ' + error.message);
+  } finally {
+    tombol.disabled = false;
   }
 }
 
-function matikanKamera(){
- if(stream)stream.getTracks().forEach(t=>t.stop());
- stream=null;
- document.getElementById('video').srcObject=null;
- document.getElementById('scan').disabled=true;
- status('Kamera dimatikan.');
+// MEMATIKAN KAMERA
+function matikanKamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  stream = null;
+  document.getElementById('video').srcObject = null;
+  document.getElementById('scan').disabled = true;
+
+  status('Kamera dimatikan.');
 }
 
-async function bacaKartu(){
- if(sibuk)return;
- sibuk=true;
- const btn=document.getElementById('scan');
- btn.disabled=true;
- try{
-  status('Sedang membaca kartu. Mohon tunggu...');
-  const video=document.getElementById('video');
-  if(!video.videoWidth)throw new Error('Kamera belum siap.');
+// MEMBACA KARTU DENGAN OCR
+async function bacaKartu() {
+  if (sibuk) return;
 
-  const canvas=document.createElement('canvas');
-  canvas.width=video.videoWidth;
-  canvas.height=video.videoHeight;
-  canvas.getContext('2d').drawImage(video,0,0);
+  sibuk = true;
 
-  const hasil=await Tesseract.recognize(canvas,'eng',{
-   logger:m=>{
-    if(m.status==='recognizing text'){
-     status('Membaca kartu: '+Math.round(m.progress*100)+'%');
+  const btn = document.getElementById('scan');
+  btn.disabled = true;
+
+  try {
+    status('Sedang membaca kartu. Mohon tunggu...');
+
+    const video = document.getElementById('video');
+
+    if (!video.videoWidth) {
+      throw new Error('Kamera belum siap.');
     }
-   }
-  });
 
-  const teks=hasil.data.text;
-  const angka=teks.replace(/\D/g,'');
-  const cocok=angka.match(/\d{10}/);
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
 
-  if(!cocok)throw new Error('NISN belum terbaca. Dekatkan kartu dan coba lagi.');
-  document.getElementById('nisn').value=cocok[0];
-  await prosesNISN();
- }catch(e){
-  status(e.message);
- }finally{
-  sibuk=false;
-  btn.disabled=!stream;
- }
+    canvas.getContext('2d').drawImage(video, 0, 0);
+
+    if (!window.Tesseract) {
+      throw new Error('Mesin OCR belum berhasil dimuat.');
+    }
+
+    const hasil = await Tesseract.recognize(canvas, 'eng', {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          status('Membaca kartu: ' + Math.round(m.progress * 100) + '%');
+        }
+      }
+    });
+
+    const angka = hasil.data.text.replace(/\D/g, '');
+    const cocok = angka.match(/\d{10}/);
+
+    if (!cocok) {
+      throw new Error('NISN belum terbaca. Dekatkan kartu dan coba lagi.');
+    }
+
+    document.getElementById('nisn').value = cocok[0];
+
+    await prosesNISN();
+
+  } catch (e) {
+    status(e.message);
+  } finally {
+    sibuk = false;
+    btn.disabled = !stream;
+  }
 }
 
-async function prosesNISN(){
- const nisn=document.getElementById('nisn').value.replace(/\D/g,'');
- const mode=document.getElementById('mode').value;
- const hasil=document.getElementById('hasil');
+// PENCARIAN DAN PENYIMPANAN ABSENSI
+async function prosesNISN() {
+  const nisn = document.getElementById('nisn').value.replace(/\D/g, '');
+  const mode = document.getElementById('mode').value;
+  const hasil = document.getElementById('hasil');
 
- if(nisn.length!==10){
-  status('NISN harus terdiri dari 10 angka.');
-  return;
- }
+  if (nisn.length !== 10) {
+    status('NISN harus terdiri dari 10 angka.');
+    return;
+  }
 
- hasil.innerHTML='Memeriksa data siswa...';
- status('Menghubungi server absensi...');
+  hasil.textContent = 'Memeriksa data siswa...';
+  status('Menghubungi server absensi...');
 
- try{
-  const cari=await jsonp({action:'cariSiswa',nisn});
-  if(!cari.ok)throw new Error(cari.error||'Siswa tidak ditemukan.');
+  try {
+    const cari = await jsonp({
+      action: 'cariSiswa',
+      nisn: nisn
+    });
 
-  const siswa=cari.data;
-  hasil.innerHTML=
-   '<b>Nama:</b> '+aman(siswa.nama)+'<br>'+
-   '<b>NISN:</b> '+aman(siswa.nisn)+'<br>'+
-   '<b>Kelas:</b> '+aman(siswa.kelas);
+    if (!cari.ok) {
+      throw new Error(cari.error || 'Siswa tidak ditemukan.');
+    }
 
-  const simpan=await jsonp({action:'simpanAbsensi',nisn,mode});
-  if(!simpan.ok)throw new Error(simpan.error||'Absensi gagal disimpan.');
+    const siswa = cari.data;
 
-  status(simpan.message);
-  hasil.innerHTML+='<p style="color:green;font-weight:bold">ABSENSI TERCATAT</p>';
- }catch(e){
-  status(e.message);
- }
+    hasil.innerHTML =
+      '<b>Nama:</b> ' + aman(siswa.nama) + '<br>' +
+      '<b>NISN:</b> ' + aman(siswa.nisn) + '<br>' +
+      '<b>Kelas:</b> ' + aman(siswa.kelas);
+
+    const simpan = await jsonp({
+      action: 'simpanAbsensi',
+      nisn: nisn,
+      mode: mode
+    });
+
+    if (!simpan.ok) {
+      throw new Error(simpan.error || 'Absensi gagal disimpan.');
+    }
+
+    status(simpan.message);
+
+    hasil.innerHTML +=
+      '<p style="color:green;font-weight:bold">ABSENSI TERCATAT</p>';
+
+  } catch (e) {
+    status(e.message);
+  }
 }
 
-function aman(teks){
- const el=document.createElement('span');
- el.textContent=String(teks||'');
- return el.innerHTML;
+// MENGAMANKAN TAMPILAN TEKS SISWA
+function aman(teks) {
+  const el = document.createElement('span');
+  el.textContent = String(teks || '');
+  return el.innerHTML;
 }
+
+// MEMASTIKAN FUNGSI TERSEDIA UNTUK TOMBOL HTML
+window.mulaiKamera = mulaiKamera;
+window.matikanKamera = matikanKamera;
+window.bacaKartu = bacaKartu;
+window.prosesNISN = prosesNISN;
+
 </script>
 </body>
 </html>
