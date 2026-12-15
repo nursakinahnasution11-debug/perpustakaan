@@ -1,1 +1,962 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpustakaan SMAN 1 Simpang Empat</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f9;
+  color:#1e293b;
+}
+header{
+  background:#14532d;
+  color:white;
+  padding:20px 15px;
+  text-align:center;
+}
+header h2{margin:0 0 6px;font-size:20px}
+header p{margin:0;font-size:13px}
+.container{
+  max-width:650px;
+  margin:18px auto;
+  padding:0 12px 30px;
+}
+.card{
+  background:white;
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 2px 8px #0000000d;
+}
+h3{margin:0 0 14px;font-size:17px}
+.tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:14px;
+}
+.tabs button{
+  flex:1;
+  padding:13px 8px;
+  border:0;
+  border-radius:9px;
+  background:#dbeafe;
+  color:#1e40af;
+  font-weight:bold;
+}
+.tabs button.active{
+  background:#166534;
+  color:white;
+}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:9px;
+  padding:12px;
+  font-size:14px;
+  font-weight:bold;
+}
+.primary{background:#15803d;color:white}
+.blue{background:#2563eb;color:white}
+.orange{background:#ea580c;color:white}
+.gray{background:#64748b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  font-size:16px;
+  margin:7px 0 12px;
+}
+video{
+  width:100%;
+  max-height:340px;
+  background:#111;
+  border-radius:10px;
+  object-fit:cover;
+}
+.camera-area{display:none;margin-top:12px}
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.actions button{flex:1;min-width:120px}
+.message{
+  padding:11px;
+  border-radius:8px;
+  margin-top:12px;
+  font-size:13px;
+  line-height:1.5;
+  display:none;
+  overflow-wrap:anywhere;
+}
+.success{background:#dcfce7;color:#166534}
+.error{background:#fee2e2;color:#991b1b}
+.process{background:#dbeafe;color:#1e40af}
+.student{
+  display:none;
+  align-items:center;
+  gap:14px;
+  padding:12px;
+  background:#f0fdf4;
+  border-radius:10px;
+  margin-top:12px;
+}
+.student img{
+  width:85px;
+  height:105px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#e2e8f0;
+}
+.student-info{font-size:14px;line-height:1.8}
+.student-info strong{font-size:16px}
+.book-info{
+  display:none;
+  padding:12px;
+  background:#eff6ff;
+  border-radius:9px;
+  margin-top:12px;
+  line-height:1.7;
+}
+#qr-reader{
+  width:100%;
+  margin-top:12px;
+}
+.small{font-size:12px;color:#64748b;line-height:1.5}
+footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
+hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>PERPUSTAKAAN SEKOLAH</h2>
+  <p>SMAN 1 SIMPANG EMPAT</p>
+  <p>Sistem Peminjaman dan Pengembalian Buku</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <div class="tabs">
+      <button id="tabPinjam" class="active" onclick="pilihMode('pinjam')">
+        PEMINJAMAN
+      </button>
+      <button id="tabKembali" onclick="pilihMode('kembali')">
+        PENGEMBALIAN
+      </button>
+    </div>
+
+    <div id="bagianSiswa">
+      <h3>1. Scan Kartu Pelajar (OCR)</h3>
+      <p class="small">
+        Arahkan kamera ke bagian kartu yang menampilkan NISN.
+        Pastikan tulisan jelas dan pencahayaan cukup.
+      </p>
+
+      <button class="primary" style="width:100%" onclick="bukaKamera()">
+        BUKA KAMERA OCR
+      </button>
+
+      <div class="camera-area" id="kameraArea">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="actions">
+          <button class="blue" id="btnBaca" onclick="bacaKartu()">
+            BACA KARTU
+          </button>
+          <button class="gray" onclick="tutupKamera()">
+            TUTUP KAMERA
+          </button>
+        </div>
+      </div>
+
+      <div id="pesanOCR" class="message"></div>
+
+      <hr>
+
+      <label><b>Atau masukkan NISN secara manual</b></label>
+      <input id="nisn" type="text" inputmode="numeric"
+        maxlength="10" placeholder="Masukkan 10 digit NISN">
+
+      <button class="blue" style="width:100%" onclick="cariSiswa()">
+        CARI DATA SISWA
+      </button>
+
+      <div id="dataSiswa" class="student">
+        <img id="fotoSiswa" alt="Foto siswa">
+        <div class="student-info">
+          <strong id="namaSiswa"></strong><br>
+          NISN: <span id="tampilNisn"></span><br>
+          Kelas: <span id="kelasSiswa"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="bagianBuku">
+      <hr>
+      <h3 id="judulLangkahBuku">2. Scan QR Code Buku</h3>
+      <p class="small">
+        Arahkan kamera ke QR Code yang terdapat pada buku.
+      </p>
+
+      <button class="blue" style="width:100%" onclick="bukaScannerBuku()">
+        BUKA SCANNER QR BUKU
+      </button>
+
+      <div id="qr-reader"></div>
+
+      <div class="message" id="pesanBuku"></div>
+
+      <label><b>Atau masukkan kode buku manual</b></label>
+      <input id="kodeBuku" type="text"
+        placeholder="Masukkan kode buku">
+
+      <button class="gray" style="width:100%" onclick="cariBukuManual()">
+        CARI BUKU
+      </button>
+
+      <div class="book-info" id="dataBuku">
+        <b id="judulBuku"></b><br>
+        Kode: <span id="tampilKodeBuku"></span><br>
+        Pengarang: <span id="pengarangBuku"></span><br>
+        Status: <span id="statusBuku"></span>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnSimpan"
+          onclick="simpanTransaksi()" disabled>
+          SIMPAN PEMINJAMAN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pesanUtama" class="message"></div>
+
+  <div class="card">
+    <h3>Informasi Sistem</h3>
+    <p class="small">
+      • Kartu siswa dibaca menggunakan OCR, tanpa QR siswa.<br>
+      • QR Code buku digunakan untuk peminjaman dan pengembalian.<br>
+      • Lama peminjaman mengikuti pengaturan 7 hari.<br>
+      • Data transaksi disimpan di Google Sheets.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  Perpustakaan SMAN 1 Simpang Empat
+</footer>
+
+<script>
+
+// =====================================================
+// KONFIGURASI API
+// =====================================================
+
+const API_URL =
+'https://script.google.com/macros/s/AKfycbwItggBdlCW4TaxjkYJHcp_7SpMfHyI9v_wrmJBOLY0QkJjUE1t3PDTxsswyWK4JLgX/exec';
+
+let cameraStream = null;
+let qrScanner = null;
+let mode = 'pinjam';
+let siswaAktif = null;
+let bukuAktif = null;
+let sedangMemproses = false;
+
+
+// =====================================================
+// PESAN
+// =====================================================
+
+function tampilPesan(id, teks, jenis) {
+  const el = document.getElementById(id);
+  el.style.display = 'block';
+  el.className = 'message ' + jenis;
+  el.textContent = teks;
+}
+
+function sembunyikanPesan(id) {
+  const el = document.getElementById(id);
+  el.style.display = 'none';
+}
+
+
+// =====================================================
+// PANGGIL API APPS SCRIPT DENGAN JSONP
+// =====================================================
+
+let nomorCallback = 0;
+
+function panggilAPI(action, parameter = {}) {
+  return new Promise((resolve, reject) => {
+    const callbackName =
+      'perpusCallback' + Date.now() + (++nomorCallback);
+
+    const script = document.createElement('script');
+
+    const params = new URLSearchParams({
+      action: action,
+      callback: callbackName,
+      ...parameter
+    });
+
+    let selesai = false;
+
+    const timer = setTimeout(() => {
+      if (selesai) return;
+      selesai = true;
+      bersihkan();
+      reject(new Error(
+        'Server tidak merespons. Periksa koneksi internet atau deployment Apps Script.'
+      ));
+    }, 25000);
+
+    function bersihkan() {
+      clearTimeout(timer);
+      delete window[callbackName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[callbackName] = function(hasil) {
+      if (selesai) return;
+      selesai = true;
+      bersihkan();
+
+      if (!hasil || hasil.ok !== true) {
+        reject(new Error(
+          hasil && hasil.error
+            ? hasil.error
+            : 'Respons server tidak valid.'
+        ));
+        return;
+      }
+
+      resolve(hasil.data);
+    };
+
+    script.onerror = function() {
+      if (selesai) return;
+      selesai = true;
+      bersihkan();
+      reject(new Error(
+        'Gagal menghubungi Google Apps Script.'
+      ));
+    };
+
+    script.src = API_URL + '?' + params.toString();
+
+    document.body.appendChild(script);
+  });
+}
+
+
+// =====================================================
+// MODE PEMINJAMAN / PENGEMBALIAN
+// =====================================================
+
+function pilihMode(pilihan) {
+  mode = pilihan;
+
+  document.getElementById('tabPinjam')
+    .classList.toggle('active', mode === 'pinjam');
+
+  document.getElementById('tabKembali')
+    .classList.toggle('active', mode === 'kembali');
+
+  document.getElementById('bagianSiswa').style.display =
+    mode === 'pinjam' ? 'block' : 'none';
+
+  document.getElementById('judulLangkahBuku').textContent =
+    mode === 'pinjam'
+      ? '2. Scan QR Code Buku'
+      : '1. Scan QR Code Buku untuk Pengembalian';
+
+  document.getElementById('btnSimpan').textContent =
+    mode === 'pinjam'
+      ? 'SIMPAN PEMINJAMAN'
+      : 'SIMPAN PENGEMBALIAN';
+
+  resetBuku();
+  sembunyikanPesan('pesanUtama');
+
+  if (mode === 'kembali') {
+    siswaAktif = null;
+  }
+}
+
+
+// =====================================================
+// KAMERA OCR
+// =====================================================
+
+async function bukaKamera() {
+  const video = document.getElementById('video');
+
+  try {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      throw new Error(
+        'Browser tidak mendukung kamera. Pastikan menggunakan HTTPS.'
+      );
+    }
+
+    tutupKamera();
+
+    document.getElementById('kameraArea').style.display = 'block';
+
+    tampilPesan(
+      'pesanOCR',
+      'Meminta izin kamera...',
+      'process'
+    );
+
+    try {
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        }
+      });
+    } catch (err) {
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: true
+      });
+    }
+
+    video.srcObject = cameraStream;
+    video.setAttribute('playsinline', '');
+    video.muted = true;
+
+    await video.play();
+
+    tampilPesan(
+      'pesanOCR',
+      'Kamera aktif. Letakkan bagian NISN kartu di depan kamera.',
+      'success'
+    );
+
+  } catch (err) {
+    tutupKamera();
+
+    tampilPesan(
+      'pesanOCR',
+      'Kamera gagal dibuka: ' + err.name +
+      ' - ' + err.message,
+      'error'
+    );
+  }
+}
+
+
+function tutupKamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  const video = document.getElementById('video');
+
+  if (video) video.srcObject = null;
+
+  document.getElementById('kameraArea').style.display = 'none';
+}
+
+
+// =====================================================
+// MEMBACA KARTU DENGAN OCR
+// =====================================================
+
+async function bacaKartu() {
+  if (!cameraStream) {
+    tampilPesan(
+      'pesanOCR',
+      'Buka kamera terlebih dahulu.',
+      'error'
+    );
+    return;
+  }
+
+  const video = document.getElementById('video');
+  const tombol = document.getElementById('btnBaca');
+
+  if (!video.videoWidth || !video.videoHeight) {
+    tampilPesan(
+      'pesanOCR',
+      'Kamera belum siap. Tunggu beberapa saat.',
+      'error'
+    );
+    return;
+  }
+
+  tombol.disabled = true;
+
+  tampilPesan(
+    'pesanOCR',
+    'Sedang membaca kartu dengan OCR. Mohon tunggu...',
+    'process'
+  );
+
+  try {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const hasil = await Tesseract.recognize(
+      canvas,
+      'eng',
+      {
+        logger: info => {
+          if (info.status === 'recognizing text') {
+            tampilPesan(
+              'pesanOCR',
+              'Membaca tulisan kartu: ' +
+              Math.round(info.progress * 100) + '%',
+              'process'
+            );
+          }
+        },
+        tessedit_char_whitelist: '0123456789'
+      }
+    );
+
+    const teks = hasil.data.text || '';
+    const cocok = teks.match(/(?<!\d)\d{10}(?!\d)/g);
+
+    if (!cocok || !cocok.length) {
+      throw new Error(
+        'NISN belum terbaca. Dekatkan kartu dan coba lagi.'
+      );
+    }
+
+    // Ambil urutan angka 10 digit pertama.
+    const nisnTerbaca = cocok[0];
+
+    document.getElementById('nisn').value = nisnTerbaca;
+
+    tampilPesan(
+      'pesanOCR',
+      'NISN terbaca: ' + nisnTerbaca +
+      '. Sedang mencari data siswa...',
+      'success'
+    );
+
+    await cariSiswa();
+
+  } catch (err) {
+    tampilPesan(
+      'pesanOCR',
+      err.message || String(err),
+      'error'
+    );
+
+  } finally {
+    tombol.disabled = false;
+  }
+}
+
+
+// =====================================================
+// MENCARI DATA SISWA
+// =====================================================
+
+async function cariSiswa() {
+  const nisn = document.getElementById('nisn').value.trim();
+
+  if (!/^\d{10}$/.test(nisn)) {
+    tampilPesan(
+      'pesanUtama',
+      'NISN harus terdiri dari 10 angka.',
+      'error'
+    );
+    return;
+  }
+
+  tampilPesan(
+    'pesanUtama',
+    'Sedang mengambil data siswa...',
+    'process'
+  );
+
+  try {
+    const siswa = await panggilAPI('anggota', {
+      nisn: nisn
+    });
+
+    siswaAktif = siswa;
+
+    document.getElementById('namaSiswa').textContent =
+      siswa.nama || '-';
+
+    document.getElementById('tampilNisn').textContent =
+      siswa.nisn || '-';
+
+    document.getElementById('kelasSiswa').textContent =
+      siswa.kelas || '-';
+
+    const foto = document.getElementById('fotoSiswa');
+
+    foto.src = siswa.foto || '';
+    foto.style.display = siswa.foto ? 'block' : 'none';
+
+    document.getElementById('dataSiswa').style.display = 'flex';
+
+    tampilPesan(
+      'pesanUtama',
+      'Data siswa ditemukan. Silakan scan buku.',
+      'success'
+    );
+
+    perbaruiTombol();
+
+  } catch (err) {
+    siswaAktif = null;
+
+    document.getElementById('dataSiswa').style.display = 'none';
+
+    tampilPesan(
+      'pesanUtama',
+      err.message,
+      'error'
+    );
+  }
+}
+
+
+// =====================================================
+// SCANNER QR BUKU
+// =====================================================
+
+async function bukaScannerBuku() {
+  if (qrScanner) {
+    try {
+      await qrScanner.stop();
+    } catch (e) {}
+    qrScanner = null;
+  }
+
+  const area = document.getElementById('qr-reader');
+  area.innerHTML = '';
+
+  try {
+    qrScanner = new Html5Qrcode('qr-reader');
+
+    await qrScanner.start(
+      { facingMode: 'environment' },
+      {
+        fps: 10,
+        qrbox: { width: 230, height: 230 },
+        aspectRatio: 1
+      },
+      async decodedText => {
+        try {
+          await qrScanner.stop();
+        } catch (e) {}
+
+        qrScanner = null;
+
+        let kode = decodedText.trim();
+
+        if (kode.startsWith('BUKU|')) {
+          kode = kode.substring(5).trim();
+        }
+
+        document.getElementById('kodeBuku').value = kode;
+
+        await cariBuku(kode);
+      },
+      () => {}
+    );
+
+    tampilPesan(
+      'pesanBuku',
+      'Scanner aktif. Arahkan kamera ke QR buku.',
+      'success'
+    );
+
+  } catch (err) {
+    tampilPesan(
+      'pesanBuku',
+      'Scanner QR gagal dibuka: ' + err,
+      'error'
+    );
+  }
+}
+
+
+// =====================================================
+// MENCARI BUKU
+// =====================================================
+
+async function cariBukuManual() {
+  const kode = document.getElementById('kodeBuku').value.trim();
+
+  await cariBuku(kode);
+}
+
+async function cariBuku(kode) {
+  kode = String(kode || '').trim();
+
+  if (kode.startsWith('BUKU|')) {
+    kode = kode.substring(5).trim();
+  }
+
+  if (!kode) {
+    tampilPesan(
+      'pesanBuku',
+      'Kode buku belum diisi.',
+      'error'
+    );
+    return;
+  }
+
+  tampilPesan(
+    'pesanBuku',
+    'Sedang mencari data buku...',
+    'process'
+  );
+
+  try {
+    const buku = await panggilAPI('buku', {
+      kode: kode
+    });
+
+    bukuAktif = buku;
+
+    document.getElementById('judulBuku').textContent =
+      buku.judul || '-';
+
+    document.getElementById('tampilKodeBuku').textContent =
+      buku.kode || '-';
+
+    document.getElementById('pengarangBuku').textContent =
+      buku.pengarang || '-';
+
+    document.getElementById('statusBuku').textContent =
+      buku.status || '-';
+
+    document.getElementById('dataBuku').style.display = 'block';
+
+    tampilPesan(
+      'pesanBuku',
+      'Buku ditemukan.',
+      'success'
+    );
+
+    perbaruiTombol();
+
+  } catch (err) {
+    bukuAktif = null;
+
+    document.getElementById('dataBuku').style.display = 'none';
+
+    tampilPesan(
+      'pesanBuku',
+      err.message,
+      'error'
+    );
+
+    perbaruiTombol();
+  }
+}
+
+
+// =====================================================
+// AKTIFKAN TOMBOL SIMPAN SESUAI DATA
+// =====================================================
+
+function perbaruiTombol() {
+  const siapBuku = bukuAktif !== null;
+
+  const siapSiswa =
+    mode === 'kembali' || siswaAktif !== null;
+
+  let siapStatus = false;
+
+  if (bukuAktif) {
+    const status = String(bukuAktif.status)
+      .trim().toLowerCase();
+
+    siapStatus = mode === 'pinjam'
+      ? status === 'tersedia'
+      : status === 'dipinjam';
+  }
+
+  document.getElementById('btnSimpan').disabled =
+    !(siapBuku && siapSiswa && siapStatus);
+}
+
+
+// =====================================================
+// SIMPAN PEMINJAMAN ATAU PENGEMBALIAN
+// =====================================================
+
+async function simpanTransaksi() {
+  if (sedangMemproses) return;
+
+  if (!bukuAktif) {
+    tampilPesan(
+      'pesanUtama',
+      'Pindai buku terlebih dahulu.',
+      'error'
+    );
+    return;
+  }
+
+  if (mode === 'pinjam' && !siswaAktif) {
+    tampilPesan(
+      'pesanUtama',
+      'Scan kartu siswa terlebih dahulu.',
+      'error'
+    );
+    return;
+  }
+
+  sedangMemproses = true;
+
+  const tombol = document.getElementById('btnSimpan');
+  tombol.disabled = true;
+
+  tampilPesan(
+    'pesanUtama',
+    'Sedang menyimpan transaksi...',
+    'process'
+  );
+
+  try {
+    let hasil;
+
+    if (mode === 'pinjam') {
+      hasil = await panggilAPI('pinjam', {
+        nisn: siswaAktif.nisn,
+        kode: bukuAktif.kode
+      });
+    } else {
+      hasil = await panggilAPI('kembali', {
+        kode: bukuAktif.kode
+      });
+    }
+
+    let pesan;
+
+    if (mode === 'pinjam') {
+      pesan =
+        'PEMINJAMAN BERHASIL\n' +
+        'Nama: ' + hasil.nama + '\n' +
+        'Kelas: ' + hasil.kelas + '\n' +
+        'Buku: ' + hasil.judul + '\n' +
+        'Batas pengembalian: ' +
+        formatTanggal(hasil.batasPengembalian);
+    } else {
+      pesan =
+        'PENGEMBALIAN BERHASIL\n' +
+        'Peminjam: ' + hasil.nama + '\n' +
+        'Buku: ' + hasil.judul + '\n' +
+        'Tanggal kembali: ' +
+        formatTanggal(hasil.tanggalKembali);
+    }
+
+    tampilPesan(
+      'pesanUtama',
+      pesan,
+      'success'
+    );
+
+    resetBuku();
+
+    if (mode === 'pinjam') {
+      siswaAktif = null;
+      document.getElementById('nisn').value = '';
+      document.getElementById('dataSiswa').style.display = 'none';
+    }
+
+  } catch (err) {
+    tampilPesan(
+      'pesanUtama',
+      err.message,
+      'error'
+    );
+
+  } finally {
+    sedangMemproses = false;
+    perbaruiTombol();
+  }
+}
+
+
+// =====================================================
+// RESET DATA BUKU
+// =====================================================
+
+function resetBuku() {
+  bukuAktif = null;
+
+  document.getElementById('kodeBuku').value = '';
+  document.getElementById('dataBuku').style.display = 'none';
+
+  sembunyikanPesan('pesanBuku');
+
+  perbaruiTombol();
+}
+
+
+// =====================================================
+// FORMAT TANGGAL
+// =====================================================
+
+function formatTanggal(tanggal) {
+  if (!tanggal) return '-';
+
+  const d = new Date(tanggal);
+
+  if (isNaN(d.getTime())) return String(tanggal);
+
+  return d.toLocaleDateString('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  });
+}
+
+
+// =====================================================
+// BERSIHKAN KAMERA SAAT HALAMAN DITUTUP
+// =====================================================
+
+window.addEventListener('beforeunload', () => {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+  }
+
+  if (qrScanner) {
+    try {
+      qrScanner.stop();
+    } catch (e) {}
+  }
+});
+
+</script>
+</body>
+</html>
+
