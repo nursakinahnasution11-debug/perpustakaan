@@ -274,11 +274,36 @@ async function bacaKartu() {
       }
     );
 
-    const teks = hasil.data.text;
-alert('HASIL OCR:\n' + teks);
-    // Bersihkan hasil OCR dan cari kelompok angka 10 digit
-    const angka = teks.replace(/[^0-9]/g, '');
-    const cocok = angka.match(/\d{10}/);
+    
+const teks = hasil.data.text;
+
+// Cari baris yang mengandung tulisan NISN
+const baris = teks.split('\n');
+const indeks = baris.findIndex(
+  b => /NISN/i.test(b)
+);
+
+let cocok = null;
+
+if (indeks !== -1) {
+  // Ambil angka dari baris NISN
+  let angkaNISN = baris[indeks].replace(/\D/g, '');
+
+  // Jika angka kurang dari 10 digit, periksa baris berikutnya
+  if (angkaNISN.length < 10 && baris[indeks + 1]) {
+    angkaNISN += baris[indeks + 1].replace(/\D/g, '');
+  }
+
+  cocok = angkaNISN.match(/\d{10}/);
+}
+
+if (!cocok) {
+  throw new Error('NISN belum terbaca. Coba posisikan kartu lebih jelas.');
+}
+
+document.getElementById('nisn').value = cocok[0];
+
+await prosesNISN();
 
     if (!cocok) {
       throw new Error(
